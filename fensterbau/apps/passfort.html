@@ -9,7 +9,7 @@
 <link rel="manifest" href="./passfort.webmanifest">
 <link rel="icon" href="./icon-passfort.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-passfort-180.png">
-<link rel="stylesheet" href="./fb.css?v=2026-11-09b">
+<link rel="stylesheet" href="./fb.css?v=2026-11-26h">
 <style>
   .ck { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
   .ck:first-child { border-top: 0; }
@@ -28,7 +28,7 @@
 <body>
 <main id="app"><div class="skel"></div></main>
 <script src="./vendor/supabase.js"></script>
-<script src="./fb-core.js?v=2026-11-09b"></script>
+<script src="./fb-core.js?v=2026-11-26h"></script>
 <script src="./vendor/qrcode.min.js" defer></script>
 <script src="./vendor/jspdf.umd.min.js" defer></script>
 <script>
@@ -84,7 +84,7 @@
     const w = document.createElement('div'); w.style.marginTop = '18px';
     w.innerHTML = `<h3 style="margin-bottom:6px">Wartungserinnerungen</h3><p class="small muted" style="margin-bottom:6px">Kunden tragen sich im Fensterpass selbst ein (mit Bestätigung per E-Mail). Bei Fälligkeit bekommen sie eine Erinnerung, ihr eine Übersicht.</p>` + (wl.length ? `<div class="list">${wl.map(x => { const p = byId[x.projekt_id], st = x.abgemeldet_at ? ['abgemeldet', ''] : !x.bestaetigt_at ? ['nicht bestätigt', ''] : x.naechste && x.naechste <= FB.today() ? ['fällig', 'crit'] : ['aktiv', 'ok']; return `<div class="item" style="cursor:default"><div class="grow"><b>${esc(x.name)} · ${esc(p?.nummer || '')}</b><span class="small muted">${esc(x.email)} · alle ${x.intervall_monate} Monate${x.naechste ? ' · nächste ' + fmtDate(x.naechste) : ''}${p?.kunde?.adresse ? ' · ' + esc(p.kunde.adresse) : ''}</span></div><span class="chip ${st[1]}">${st[0]}</span>${p ? `<a class="btn ghost sm" href="./planung.html#neu=${p.id}&art=wartung">Termin</a>` : ''}${FB.canAdmin() ? `<button class="btn danger sm" data-wd="${x.id}">Entfernen</button>` : ''}</div>`; }).join('')}</div>` : '<p class="small muted">Noch keine Anmeldungen.</p>');
     $('#body').append(w);
-    $$('[data-wd]').forEach(b => b.onclick = async () => { if (!(await FB.confirmDlg('Wartungserinnerung entfernen? Der Kunde bekommt dann keine Erinnerungen mehr.', 'Entfernen', true))) return; const { error } = await FB.sb.from('fb_wartung').delete().eq('id', b.dataset.wd); if (error) return toast(errText(error)); listView(); });
+    $$('[data-wd]').forEach(b => b.onclick = async () => { if (!(await FB.confirmDlg('Wartungserinnerung entfernen? Der Kunde bekommt dann keine Erinnerungen mehr.', 'Entfernen', true))) return; const ids = await FB.listProjektIdsFirma(); if (!ids.length) return; const { error } = await FB.sb.from('fb_wartung').delete().eq('id', b.dataset.wd).in('projekt_id', ids); if (error) return toast(errText(error)); listView(); });
   }
   function serviceSheet(s, byId) {
     const p = byId[s.projekt_id];

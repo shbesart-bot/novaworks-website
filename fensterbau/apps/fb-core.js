@@ -5,7 +5,7 @@
   const SB_KEY = 'sb_publishable_i5Lf1DJYMBVX0yQOW2_nKQ_bRBbDUD2';
   const FN = SB_URL + '/functions/v1/fb-konto';
   const FN_KUNDE = SB_URL + '/functions/v1/fb-kunde';
-  const VERSION = '2026-11-09b';
+  const VERSION = '2026-11-26h';
   const qs = new URLSearchParams(location.search);
   let demo = qs.get('demo') === '1';
   try { if (qs.get('demo') === '0') sessionStorage.removeItem('fb.demo'); else if (demo) sessionStorage.setItem('fb.demo', '1'); else demo = sessionStorage.getItem('fb.demo') === '1'; } catch {}
@@ -123,22 +123,35 @@
 
   /* ---------- Projekte ---------- */
   const FIELDS = 'id,firma_id,nummer,kunde,status,aufmass,abnahme,nacharbeit,abgeschlossen_at,pass_token,kunde_mail_at,bewertung_mail_at,created_at,updated_at,version';
+  async function listProjektIdsFirma() {
+    const firmaId = S.firma?.id;
+    if (!firmaId) return [];
+    const { data, error } = await sb.from('fb_projekte').select('id').eq('firma_id', firmaId).limit(10000);
+    if (error) throw error;
+    return data.map(p => p.id);
+  }
   async function listProjekte() {
     if (demo) return (await all('projekte')).map(([, v]) => v).sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
-    const pending = new Map((await all('outbox')).filter(([, o]) => o.kind === 'projekt').map(([, o]) => [o.row.id, o.row]));
+    const firmaId = S.firma?.id;
+    if (!firmaId) return [];
+    const pending = new Map((await all('outbox')).filter(([, o]) => o.kind === 'projekt' && o.row?.firma_id === firmaId).map(([, o]) => [o.row.id, o.row]));
     try {
-      const { data, error } = await sb.from('fb_projekte').select(FIELDS).order('updated_at', { ascending: false }).limit(500); if (error) throw error;
+      const { data, error } = await sb.from('fb_projekte').select(FIELDS).eq('firma_id', firmaId).order('updated_at', { ascending: false }).limit(500); if (error) throw error;
       for (const p of data) await put('projekte', p.id, p);
       const ids = new Set(data.map(p => p.id));
-      for (const [k] of await all('projekte')) if (!ids.has(k) && !pending.has(k)) await del('projekte', k);
+      if (data.length < 500) for (const [k, cached] of await all('projekte')) if (cached.firma_id === firmaId && !ids.has(k) && !pending.has(k)) await del('projekte', k);
       return [...data.map(p => pending.get(p.id) || p), ...[...pending.values()].filter(p => !ids.has(p.id))];
-    } catch { return (await all('projekte')).map(([, v]) => pending.get(v.id) || v).sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || '')); }
+    } catch { return (await all('projekte')).map(([, v]) => v).filter(v => v.firma_id === firmaId).map(v => pending.get(v.id) || v).sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || '')); }
   }
   async function getProjekt(id) {
-    const local = await get('projekte', id), ob = await get('outbox', 'p:' + id);
-    if (ob) return ob.row;
-    if (demo) return local || null;
-    try { const { data, error } = await sb.from('fb_projekte').select(FIELDS).eq('id', id).maybeSingle(); if (error) throw error; if (data) await put('projekte', id, data); return data; } catch { return local || null; }
+    const stored = await get('projekte', id);
+    if (demo) return stored || null;
+    const firmaId = S.firma?.id;
+    if (!firmaId) return null;
+    const ob = await get('outbox', 'p:' + id);
+    if (ob?.row?.firma_id === firmaId) return ob.row;
+    const local = stored?.firma_id === firmaId ? stored : null;
+    try { const { data, error } = await sb.from('fb_projekte').select(FIELDS).eq('id', id).eq('firma_id', firmaId).maybeSingle(); if (error) throw error; if (data) await put('projekte', id, data); return data; } catch { return local; }
   }
   function neuesProjekt() {
     return { id: uid(), firma_id: S.firma?.id, nummer: '', status: 'aufmass', kunde: { name: '', adresse: '', telefon: '', email: '', notiz: '' }, aufmass: { datum: today(), elemente: [] }, abnahme: {}, nacharbeit: [], abgeschlossen_at: null, pass_token: null, version: 0, _neu: true };
@@ -157,7 +170,7 @@
   }
   async function deleteProjekt(id) {
     if (demo) { await del('projekte', id); return; }
-    const { error } = await sb.from('fb_projekte').delete().eq('id', id); if (error) throw error;
+    const { error } = await sb.from('fb_projekte').delete().eq('id', id).eq('firma_id', S.firma.id); if (error) throw error;
     await del('projekte', id); await del('outbox', 'p:' + id);
   }
 
@@ -205,7 +218,10 @@
     if (demo) return setSync('ok', 'Demo');
     if (flushing) return flushing;
     flushing = (async () => {
-      const q = (await all('outbox')).sort((a, b) => (a[1].kind === 'file' ? 0 : 1) - (b[1].kind === 'file' ? 0 : 1) || a[1].at - b[1].at);
+      const firmaId = S.firma?.id;
+      if (!firmaId) return;
+      const belongsToFirma = o => o.kind === 'file' ? String(o.path || '').startsWith(firmaId + '/') : o.kind === 'projekt' && o.row?.firma_id === firmaId;
+      const q = (await all('outbox')).filter(([, o]) => belongsToFirma(o)).sort((a, b) => (a[1].kind === 'file' ? 0 : 1) - (b[1].kind === 'file' ? 0 : 1) || a[1].at - b[1].at);
       if (!q.length) return setSync('ok', 'Gespeichert');
       if (!navigator.onLine) return setSync('warn', `Offline · ${q.length} vorgemerkt`);
       setSync('', 'Speichert …');
@@ -227,7 +243,7 @@
           }
         } catch (e) { failed++; lastErr = e; }
       }
-      const left = (await all('outbox')).length;
+      const left = (await all('outbox')).filter(([, o]) => belongsToFirma(o)).length;
       if (!left) setSync('ok', 'Gespeichert');
       else if (!navigator.onLine || /fetch|network/i.test(String(lastErr?.message))) setSync('warn', `Offline · ${left} vorgemerkt`);
       else { setSync('warn', `${left} nicht gespeichert`); if (failed) toast(errText(lastErr)); }
@@ -289,19 +305,22 @@
   /* ---------- Service-Inbox und Team ---------- */
   async function listService() {
     if (demo) return ((await get('kv', 'service')) || []).sort((a, b) => b.created_at.localeCompare(a.created_at));
-    const { data, error } = await sb.from('fb_service').select('*').order('created_at', { ascending: false }).limit(300); if (error) throw error; return data;
+    const ids = await listProjektIdsFirma(); if (!ids.length) return [];
+    const { data, error } = await sb.from('fb_service').select('*').in('projekt_id', ids).order('created_at', { ascending: false }).limit(300); if (error) throw error; return data;
   }
   async function updateService(id, patch) {
     if (demo) { const l = (await get('kv', 'service')) || []; const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = { ...l[i], ...patch }; await put('kv', 'service', l); return; }
-    const { error } = await sb.from('fb_service').update(patch).eq('id', id); if (error) throw error;
+    const ids = await listProjektIdsFirma(); if (!ids.length) return;
+    const { error } = await sb.from('fb_service').update(patch).eq('id', id).in('projekt_id', ids); if (error) throw error;
   }
   async function deleteService(id) {
     if (demo) { await put('kv', 'service', ((await get('kv', 'service')) || []).filter(x => x.id !== id)); return; }
-    const { error } = await sb.from('fb_service').delete().eq('id', id); if (error) throw error;
+    const ids = await listProjektIdsFirma(); if (!ids.length) return;
+    const { error } = await sb.from('fb_service').delete().eq('id', id).in('projekt_id', ids); if (error) throw error;
   }
   async function listTeam() {
     if (demo) return [{ user_id: 'demo-user', name: 'Demo-Nutzer', email: 'demo@example.com', rolle: 'inhaber', aktiv: true }];
-    const { data, error } = await sb.from('fb_mitglieder').select('user_id,name,email,rolle,aktiv,created_at').order('created_at'); if (error) throw error; return data;
+    const { data, error } = await sb.from('fb_mitglieder').select('user_id,name,email,rolle,aktiv,created_at').eq('firma_id', S.firma.id).order('created_at'); if (error) throw error; return data;
   }
   async function saveFirma(patch) {
     if (demo) { const cur = (await get('kv', 'firma')) || {}; await put('kv', 'firma', { ...cur, ...patch }); Object.assign(S.firma, patch); return; }
@@ -316,10 +335,22 @@
   /* ---------- Termine (Montageplanung) und Wartungsliste ---------- */
   async function listTermine(von, bis) {
     if (demo) return ((await get('kv', 'termine')) || []).filter(t => t.datum >= von && t.datum <= bis).sort((a, b) => (a.datum + (a.von || '')).localeCompare(b.datum + (b.von || '')));
+    const firmaId = S.firma?.id;
+    if (!firmaId) return [];
+    const inRange = t => t.firma_id === firmaId && t.datum >= von && t.datum <= bis;
+    const cacheKey = 'termine:' + firmaId + ':' + von + ':' + bis;
     try {
-      const { data, error } = await sb.from('fb_termine').select('*').gte('datum', von).lte('datum', bis).order('datum').order('von', { nullsFirst: true }); if (error) throw error;
-      await put('kv', 'termine:' + von, data); return data;
-    } catch (e) { const c = await get('kv', 'termine:' + von); if (c) return c; throw e; }
+      const { data, error } = await sb.from('fb_termine').select('*').eq('firma_id', firmaId).gte('datum', von).lte('datum', bis).order('datum').order('von', { nullsFirst: true }); if (error) throw error;
+      await put('kv', cacheKey, data); return data;
+    } catch (e) {
+      let c = await get('kv', cacheKey);
+      if (!c) {
+        const legacy = await get('kv', 'termine:' + von);
+        if (legacy) { c = legacy.filter(inRange); if (c.length) await put('kv', cacheKey, c); }
+      }
+      if (c) return c.filter(inRange);
+      throw e;
+    }
   }
   async function saveTermin(t) {
     const row = { id: t.id || uid(), firma_id: S.firma.id, projekt_id: t.projekt_id || null, service_id: t.service_id || null, art: t.art, datum: t.datum, von: t.von || null, bis: t.bis || null, titel: t.titel || '', notiz: t.notiz || '', monteure: t.monteure || [], erledigt: !!t.erledigt };
@@ -328,11 +359,12 @@
   }
   async function deleteTermin(id) {
     if (demo) { await put('kv', 'termine', ((await get('kv', 'termine')) || []).filter(x => x.id !== id)); return; }
-    const { error } = await sb.from('fb_termine').delete().eq('id', id); if (error) throw error;
+    const { error } = await sb.from('fb_termine').delete().eq('id', id).eq('firma_id', S.firma.id); if (error) throw error;
   }
   async function listWartung() {
     if (demo) return (await get('kv', 'wartung')) || [];
-    const { data, error } = await sb.from('fb_wartung').select('id,projekt_id,name,email,intervall_monate,naechste,bestaetigt_at,abgemeldet_at,letzte_mail_at,created_at').order('naechste', { nullsFirst: false }); if (error) throw error; return data;
+    const ids = await listProjektIdsFirma(); if (!ids.length) return [];
+    const { data, error } = await sb.from('fb_wartung').select('id,projekt_id,name,email,intervall_monate,naechste,bestaetigt_at,abgemeldet_at,letzte_mail_at,created_at').in('projekt_id', ids).order('naechste', { nullsFirst: false }); if (error) throw error; return data;
   }
 
   /* ---------- Teilung und Öffnungsart je Position (für Zeichnung, Angebot, Bestellliste) ---------- */
@@ -392,11 +424,13 @@
   /* ---------- Angebote (online) und Rechnungen ---------- */
   async function listAngebote(projektId) {
     if (demo) return ((await get('kv', 'angebote')) || []).filter(a => a.projekt_id === projektId).sort((a, b) => b.created_at.localeCompare(a.created_at));
+    if (!(await listProjektIdsFirma()).includes(projektId)) return [];
     const { data, error } = await sb.from('fb_angebote').select('id,nr,email,gueltig_bis,created_at,geoeffnet_at,angenommen_at,angenommen_name,unterschrift_pfad,abgelehnt_at,abgelehnt_grund,zurueckgezogen_at,token,daten').eq('projekt_id', projektId).order('created_at', { ascending: false }); if (error) throw error; return data;
   }
   async function listAngeboteAlle() {
     if (demo) return (await get('kv', 'angebote')) || [];
-    const { data, error } = await sb.from('fb_angebote').select('id,projekt_id,nr,created_at,geoeffnet_at,angenommen_at,abgelehnt_at,zurueckgezogen_at,gueltig_bis,daten->summen').order('created_at', { ascending: false }).limit(3000); if (error) throw error; return data;
+    const ids = await listProjektIdsFirma(); if (!ids.length) return [];
+    const { data, error } = await sb.from('fb_angebote').select('id,projekt_id,nr,created_at,geoeffnet_at,angenommen_at,abgelehnt_at,zurueckgezogen_at,gueltig_bis,daten->summen').in('projekt_id', ids).order('created_at', { ascending: false }).limit(3000); if (error) throw error; return data;
   }
   async function angebotSenden(body) {
     if (demo) {
@@ -409,11 +443,12 @@
   }
   async function angebotZurueckziehen(id) {
     if (demo) { const l = (await get('kv', 'angebote')) || []; const a = l.find(x => x.id === id); if (a) a.zurueckgezogen_at = new Date().toISOString(); await put('kv', 'angebote', l); return; }
-    const { error } = await sb.from('fb_angebote').update({ zurueckgezogen_at: new Date().toISOString() }).eq('id', id); if (error) throw error;
+    const ids = await listProjektIdsFirma(); if (!ids.length) return;
+    const { error } = await sb.from('fb_angebote').update({ zurueckgezogen_at: new Date().toISOString() }).eq('id', id).in('projekt_id', ids); if (error) throw error;
   }
   async function listRechnungen(projektId) {
     if (demo) return ((await get('kv', 'rechnungen')) || []).filter(r => !projektId || r.projekt_id === projektId).sort((a, b) => a.created_at.localeCompare(b.created_at));
-    let q = sb.from('fb_rechnungen').select('*').order('created_at'); if (projektId) q = q.eq('projekt_id', projektId);
+    let q = sb.from('fb_rechnungen').select('*').eq('firma_id', S.firma.id).order('created_at'); if (projektId) q = q.eq('projekt_id', projektId);
     const { data, error } = await q.limit(5000); if (error) throw error; return data;
   }
   /* Rechnung anlegen: Nummer vergibt die Datenbank (fortlaufend, unveränderbar) */
@@ -432,7 +467,7 @@
   }
   async function rechnungUpdate(id, patch) {
     if (demo) { const l = (await get('kv', 'rechnungen')) || []; const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = { ...l[i], ...patch }; await put('kv', 'rechnungen', l); return l[i]; }
-    const { data, error } = await sb.from('fb_rechnungen').update(patch).eq('id', id).select('*').single(); if (error) throw error; return data;
+    const { data, error } = await sb.from('fb_rechnungen').update(patch).eq('id', id).eq('firma_id', S.firma.id).select('*').single(); if (error) throw error; return data;
   }
   async function rechnungPdfAblegen(rech, blob) {
     const path = `${S.firma.id}/rechnungen/${rech.id}.pdf`;
@@ -580,7 +615,7 @@ ${sto && D.storno_zu ? `<ram:InvoiceReferencedDocument><ram:IssuerAssignedID>${x
   if ('serviceWorker' in navigator && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
   window.FB = { S, sb, demo, VERSION, $, $$, esc, uid, today, fmtDate, fmtDT, errText, toast, sheet, confirmDlg, call, init, abo, canEdit, canAdmin,
-    listProjekte, getProjekt, neuesProjekt, saveProjekt, deleteProjekt, compress, saveFile, fileUrl, fileBlob, removeFile, flush, header, pdf, blobToDataUrl, sha256, passUrl, download, safeName,
+    listProjekte, listProjektIdsFirma, getProjekt, neuesProjekt, saveProjekt, deleteProjekt, compress, saveFile, fileUrl, fileBlob, removeFile, flush, header, pdf, blobToDataUrl, sha256, passUrl, download, safeName,
     adresseTeilen, xrechnungXml, girocodeText,
     nachtragPositionen, nachtraegeDialog,
     callKunde, listAngebote, listAngeboteAlle, angebotSenden, angebotZurueckziehen, listRechnungen, rechnungAnlegen, rechnungUpdate, rechnungPdfAblegen,
