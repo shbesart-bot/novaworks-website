@@ -196,8 +196,8 @@ async function login(e) {
   if (!sbClient()) { Cloud.error = 'Anmeldung gerade nicht möglich: Verbindungsbibliothek fehlt. Seite neu laden.'; render(); return; }
   const f = new FormData(e.target), btn = e.target.querySelector('button.primary');
   btn.disabled = true; btn.textContent = '…'; Cloud.error = '';
-  const { data, error } = await sbClient().auth.signInWithPassword({ email: f.get('email').trim(), password: f.get('password') });
-  if (error) { Cloud.error = error.message === 'Invalid login credentials' ? 'E-Mail oder Passwort falsch.' : error.message; render(); return; }
+  const { data, error } = await sbClient().auth.signInWithPassword({ email: f.get('email').trim().includes('@') ? f.get('email').trim() : f.get('email').trim().toLowerCase() + TABDOM, password: f.get('password') });
+  if (error) { Cloud.error = error.message === 'Invalid login credentials' ? 'Name, E-Mail oder Passwort falsch.' : /banned/i.test(error.message) ? 'Dieser Zugang ist gesperrt. Bitte bei der Leitung melden.' : error.message; render(); return; }
   await afterLogin(data.user);
 }
 async function afterLogin(user) {
@@ -220,12 +220,12 @@ async function afterLogin(user) {
   S.mode = 'cloud';
   if (!Cloud.hotels.some(h => h.id === S.hotelId)) S.hotelId = Cloud.hotels[0].id;
   if (Cloud.profile.role !== 'admin') { S.role = 'staff'; if (Cloud.profile.role === 'reception') S.staffTeam = 'Rezeption'; if (Cloud.profile.role === 'kitchen') S.staffTeam = 'Küche'; }
-  await loadAll(); subscribe(); render();
+  await tabStart(); await loadAll(); subscribe(); render();
 }
 async function logout() {
   if ((Outbox.jobs.length || scWait().length) && !confirm('Es gibt noch nicht gespeicherte Änderungen. Trotzdem abmelden?')) return;
   try { await Promise.race([pushEnd(), new Promise(ok => setTimeout(ok, 3000))]); } catch {}
-  setGeraet({ shared: false }); Person.now = Person.prev = null; Outbox.jobs = []; Base.clear(); Cloud.netError = ''; unsubscribe(); if (Pin.frei) try { await sbClient().rpc('hb_pin_sperren', { p_hotel: Pin.H }); } catch {} Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; await sbClient()?.auth.signOut(); Cloud.user = null; Cloud.ready = false; S = { ...seed(), lang: S.lang, mode: 'cloud' }; savePrefs(); render(); }
+  setGeraet({ shared: false, tablet: null }); Person.now = Person.prev = null; Outbox.jobs = []; Base.clear(); Cloud.netError = ''; unsubscribe(); if (Pin.frei) try { await sbClient().rpc('hb_pin_sperren', { p_hotel: Pin.H }); } catch {} Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; await sbClient()?.auth.signOut(); Cloud.user = null; Cloud.ready = false; S = { ...seed(), lang: S.lang, mode: 'cloud' }; savePrefs(); render(); }
 function useLocal() { S = Store.load(); S.mode = 'local'; localRoutines(); save(); render(); }
 
 // ---------- Laden
@@ -428,7 +428,7 @@ function loginPage() {
   return `<div class="loginwrap"><section class="card login">
     <h1>HausPilot</h1><p class="muted">Mit Ihrem GuestFlow-Mitarbeiterkonto anmelden. Alle Geräte Ihres Teams sehen dann denselben Stand.</p>
     ${Cloud.error ? `<div class="notice red">${esc(Cloud.error)}</div>` : ''}${Cloud.retryLogin ? `<button class="btn wide" onclick="cloudInit().then(render)">Erneut verbinden</button>` : ''}
-    <form onsubmit="login(event)"><div class="field"><label>E-Mail</label><input type="email" name="email" autocomplete="username" required></div>
+    <form onsubmit="login(event)"><div class="field"><label>E-Mail oder Name des Tablets</label><input type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
     <div class="field"><label>Passwort</label><input type="password" name="password" autocomplete="current-password" required></div>
     <button class="btn primary wide">Anmelden</button></form>
     <hr><button class="btn wide" onclick="useLocal()">Ohne Konto lokal testen</button><button class="linkbtn forgot" onclick="openGf('login')">Passwort vergessen? In GuestFlow zurücksetzen</button>
@@ -482,7 +482,7 @@ function render() {
   $('roleSelect').querySelector('option[value=owner]').disabled = !isAdmin();
   $('roleSelect').value = S.role;
   if (isShared() && Person.now && teamOf(Person.now.id) && !kitchen) S.staffTeam = teamOf(Person.now.id);
-  $('teamSelect').disabled = !!(isShared() && Person.now && teamOf(Person.now.id)); $('teamSelect').value = S.staffTeam || 'Rezeption';
+  $('teamSelect').disabled = !!geraet().tablet || !!(isShared() && Person.now && teamOf(Person.now.id)); $('teamSelect').value = S.staffTeam || 'Rezeption';
   $('teamSelect').style.display = S.role === 'staff' && !kitchen ? 'block' : 'none';
   $('langSelect').value = S.lang;
   $('viewRole').textContent = S.role === 'owner' ? tr('roleOwner') : tr('roleStaff') + ' · ' + S.staffTeam;
@@ -1405,7 +1405,7 @@ async function saveNews(e) { const f = formVals(e), done = busyForm(e); if (awai
 async function deleteNews(id) { if (await loeschOk(tr('confirmDelete')) && await act(c => c.from('staff_announcements').delete().eq('id', id), 'Gelöscht')) scheduleReload(); }
 function staffHome() {
   const nav = navFor().filter(k => k !== 'overview');
-  return head(greeting().replace(/\.$/, ''), `${esc(S.property)} · ${esc(S.staffTeam)}`) + dutyCards() + myRooms() + heroCard() + `<div class="tiles big">${nav.includes('menu') && !isAdmin() ? '' : kTile(true)}${nav.filter(k => k !== 'menu' || !isAdmin()).map(k => `<button class="tile" onclick="go('${k}')">${tr(k)}${badge(k)}</button>`).join('')}</div>` + newsCard();
+  return head(greeting().replace(/\.$/, ''), `${esc(S.property)} · ${esc(S.staffTeam)}`) + tabLeer() + dutyCards() + myRooms() + heroCard() + `<div class="tiles big">${nav.includes('menu') && !isAdmin() ? '' : kTile(true)}${nav.filter(k => k !== 'menu' || !isAdmin()).map(k => `<button class="tile" onclick="go('${k}')">${tr(k)}${badge(k)}</button>`).join('')}</div>` + newsCard();
 }
 
 // ---------- Restaurant: Reservierungen aus GuestFlow und eigene (Telefon, persönlich)
@@ -1740,14 +1740,14 @@ async function unlock(e) {
 }
 function lockNow() { if (!isShared()) return; Person.now = null; if (Asst.open) toggleAsst(false); drawLock(); }
 function shareDevice() {
-  if (isAdmin()) { alert('Dieses Gerät ist mit einem Leitungskonto angemeldet. Dann hätte jeder am Tablet Zugriff auf alles.\n\nBitte abmelden und mit einem Team-Konto anmelden. Danach kannst du das gemeinsame Tablet einschalten.'); return; }
+  if (isAdmin()) { alert('Dieses Gerät ist mit einem Leitungskonto angemeldet. Dann hätte jeder am Tablet Zugriff auf alles.\n\nLeg unter „PIN und Rechte“ einen Tablet-Zugang an und melde dieses Gerät damit an.'); return; }
   if (!confirm('Auf diesem Gerät ab jetzt vor jeder Nutzung eine PIN verlangen? Ausschalten geht nur durch Abmelden.')) return;
   setGeraet({ shared: true }); Person.now = Person.prev = null; render();
 }
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { Person.last = Date.now(); }, { passive: true }));
 setInterval(() => { if (isShared() && Person.now && Date.now() - Person.last > LOCK_MIN * 60000) lockNow(); }, 10000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && isShared() && Person.now && Date.now() - Person.last > LOCK_MIN * 60000) lockNow(); });
-function deviceNote() { if (!isCloud()) return ''; if (isShared()) return `<br><b>${esc(Person.now?.name || '')}</b> <button class="linkbtn" onclick="closeSheet();lockNow()">Person wechseln</button>`; return '<br><button class="linkbtn" onclick="shareDevice()">Als gemeinsames Tablet nutzen</button>'; }
+function deviceNote() { if (!isCloud()) return ''; if (geraet().tablet?.leer) return ''; if (isShared()) return `<br><b>${esc(Person.now?.name || '')}</b> <button class="linkbtn" onclick="closeSheet();lockNow()">Person wechseln</button>`; return '<br><button class="linkbtn" onclick="shareDevice()">Als gemeinsames Tablet nutzen</button>'; }
 function setTeamOf(id, team) { S.setup.teams = { ...(S.setup.teams || {}), [id]: team }; persist('settings'); addAudit('Team eines Mitarbeiters geändert'); toast(tr('saved_')); }
 
 // ---------- Listen einlesen (Excel, CSV oder einfügen)
@@ -3008,7 +3008,7 @@ const startGericht = new URLSearchParams(location.search).get('gericht');
 // ---------- v23: PIN für Inhaber-Ansicht und Löschen, Rechte der Mitarbeiter
 // Geprüft wird auf dem Server (hb_pin_*). Löhne, Zahlen und Personalmappe gibt der Server ohne PIN gar nicht heraus.
 const Pin = { H: '', gesetzt: false, fehlt: false, frei: false, rechte: {}, minuten: 10, storno: false, del: 0, weiter: 0, da: null };
-const PINKEY = H => 'hb-pin-' + H, ADMINDATEN = ['lohn', 'leit', 'month', 'report', 'closing'];
+const PINKEY = H => 'hb-pin-' + H, ADMINDATEN = ['lohn', 'leit', 'tablet', 'month', 'report', 'closing'];
 async function pinLaden(c, H) {
   const alt = Pin.H === H && Pin.frei; Object.assign(Pin, { H, gesetzt: false, fehlt: false, frei: false, rechte: {}, minuten: 10, storno: false, del: 0 }); let r; try { r = await c.rpc('hb_pin_stand', { p_hotel: H }); } catch (e) { r = { error: e }; }
   if (!r.error && r.data) { Object.assign(Pin, r.data, { frei: alt }); try { localStorage.setItem(PINKEY(H), JSON.stringify(r.data)); } catch {} return; }
@@ -3057,7 +3057,7 @@ function rechtePage() {
       ${Pin.fehlt ? '' : `<form onsubmit="pinSetzen(event)"><div class="formgrid">${g ? fld('Bisherige PIN', '<input name="alt" type="password" inputmode="numeric" maxlength="8" autocomplete="off" required>') : ''}${fld(g ? 'Neue PIN' : 'PIN, 4 bis 8 Ziffern', '<input name="neu" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="new-password" required>')}${fld('Noch einmal', '<input name="neu2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" required>')}</div><div class="btnrow"><button class="btn primary">${g ? 'PIN ändern' : 'PIN einschalten'}</button>${g ? '<button type="button" class="btn" onclick="pinSperren(\'Gesperrt.\')">Jetzt sperren</button><button type="button" class="linkbtn" onclick="pinAus()">PIN ausschalten</button>' : ''}</div></form><p class="muted">Nimm am besten 6 Ziffern und nicht dieselbe PIN wie zum Stempeln. Nach 5 falschen Versuchen gibt es eine Pause. Hast du sie vergessen, geht es mit dem Passwort deines Kontos.</p>`}</section>
     <form onsubmit="rechteSpeichern(event)"><section class="card gapb"><h2>Automatisch sperren</h2><div class="formgrid">${fld('Inhaber-Ansicht sperren, wenn niemand etwas macht', `<select name="minuten">${[5, 10, 20, 30].map(m => `<option value="${m}" ${m === Pin.minuten ? 'selected' : ''}>nach ${m} Minuten</option>`).join('')}</select>`)}</div><label class="check"><input type="checkbox" name="storno" value="1" ${Pin.storno ? 'checked' : ''}> Auch Stornos und Absagen nur mit PIN (Aufenthalte, Reservierungen, Bestellungen, Kegelbahn)</label></section>
     <section class="card gapb"><h2>Was sehen die Mitarbeiter?</h2><p>Haken weg heißt: Der Bereich ist für dieses Team nicht mehr da. Die Übersicht sieht jeder.</p><div class="scroll"><table class="roster rechte"><thead><tr><th>Bereich</th>${RTEAMS.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${alle.map(k => `<tr><th>${tr(k)}</th>${RTEAMS.map(t => `<td><input type="checkbox" name="r|${t}|${k}" value="1" aria-label="${tr(k)} für ${t}" ${teamNav(t).includes(k) ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="btnrow"><button class="btn primary" ${Pin.fehlt ? 'disabled' : ''}>Speichern</button><button type="button" class="btn" ${Pin.fehlt ? 'disabled' : ''} onclick="rechteStandard()">Zurück auf Standard</button></div><p class="muted">Lohnkosten, „Was bleibt übrig?“, Personalmappe, Auswertungen und Einstellungen sehen Mitarbeiter nie. Diese lassen sich hier auch nicht freigeben.</p></section></form>
-    <section class="card"><h2>So ist es wirklich sicher</h2><p>Dieses Gerät ist mit einem Leitungskonto angemeldet. Die PIN schützt es, wenn du kurz weggehst. Tablets und PCs, an denen vor allem Mitarbeiter arbeiten, meldest du besser mit einem Team-Konto an. Dann gibt auch der Server nur frei, was Mitarbeiter dürfen, und der Wechsel zu „Inhaber“ geht dort gar nicht.</p><button class="btn" onclick="openGf('users')">Team-Konto in GuestFlow anlegen</button></section>`;
+    ${tabKarte()}<section class="card"><h2>So ist es wirklich sicher</h2><p>Dein Konto ist nur für dich. Die PIN schützt es, wenn du kurz weggehst. Mitarbeiter-Geräte meldest du mit einem Tablet-Zugang an, nie mit deinem Konto. Trag Löhne nur hier unter „Lohnkosten“ ein und nicht in GuestFlow beim Personal, denn dort kann sie das ganze Team lesen.</p></section>`;
 }
 const pinFehler = r => r.grund === 'einfach' ? 'Diese PIN ist zu einfach. Nimm 4 bis 8 Ziffern, aber keine Reihe wie 1234 und nicht lauter gleiche.' : r.warten ? `Zu viele falsche Versuche. Bitte ${warteText(r.warten)} warten.` : 'Die bisherige PIN stimmt nicht.';
 async function pinSchreiben(neu, alt) {
@@ -3079,6 +3079,31 @@ async function pinNeu(e) {
   const f = formVals(e), pw = new FormData(e.target).get('pw'), m = document.getElementById('pinmsg'), rot = t => { m.innerHTML = `<div class="notice red">${esc(t)}</div>`; }, d = Pin.da; if (!d || d.busy) return; if (f.neu !== f.neu2) return rot('Die beiden PINs sind verschieden.'); d.busy = true; m.innerHTML = '<div class="notice">Einen Moment …</div>';
   try { const { error } = await sbClient().auth.signInWithPassword({ email: Cloud.user.email, password: pw }); if (error) { rot(error.message === 'Invalid login credentials' ? 'Das Passwort stimmt nicht.' : 'Anmeldung nicht möglich. Bitte noch einmal versuchen.'); return; } const r = await sbClient().rpc('hb_pin_setzen', { p_hotel: S.hotelId, p_neu: f.neu, p_alt: null }); if (r.error || !r.data) return rot('Nicht gespeichert. Bitte noch einmal versuchen.'); if (!r.data.ok) return rot(pinFehler(r.data)); addAudit('Inhaber-PIN mit dem Konto-Passwort neu gesetzt'); toast('Neue PIN gespeichert.'); Pin.frei = !!d.inhaber; if (!d.inhaber) sbClient().rpc('hb_pin_sperren', { p_hotel: S.hotelId }); Pin.weiter = Date.now(); pinWeg(true); } catch { rot('Keine Verbindung. Bitte noch einmal versuchen.'); } finally { d.busy = false; }
 }
+
+// ---------- v25: Zugänge für Mitarbeiter-Tablets (Function hb-tablet)
+const TABDOM = '@tablet.novaworks-it.de';
+async function tabCall(action, mehr = {}) { const { data, error } = await sbClient().functions.invoke('hb-tablet', { body: { action, hotelId: S.hotelId, ...mehr } }); if (error) { let m = ''; try { m = (await error.context.json()).error; } catch {} throw Error(m || 'Keine Verbindung. Bitte noch einmal versuchen.'); } return data; }
+LOAD.tablet = async () => (await tabCall('liste')).liste;
+// Nach der Anmeldung am Tablet: Bereich übernehmen und gleich nach der Stempel-PIN fragen, sobald es Mitarbeiter mit PIN gibt
+async function tabStart() {
+  const war = geraet().tablet; if (!Cloud.user?.email?.endsWith(TABDOM)) { if (war) setGeraet({ tablet: null }); return; }
+  let t; try { t = await tabCall('start'); } catch { if (war) S.staffTeam = war.team; return; } if (!t.tablet) return;
+  setGeraet({ tablet: { name: t.name, team: t.team, leer: !t.personen }, shared: t.personen > 0 }); if (!Person.now) S.staffTeam = t.team;
+}
+const tabLeer = () => geraet().tablet?.leer && Cloud.user?.email?.endsWith(TABDOM) ? '<div class="notice amber gapb"><b>Noch keine Mitarbeiter-PINs</b>Die Leitung legt sie in HausPilot unter „Stempeluhr“ an. Danach fragt dieses Tablet vor jeder Nutzung nach der PIN.</div>' : '';
+let tabNeu = null;
+function tabKarte() {
+  const kopf = '<section class="card gapb" id="tab"><h2>Mitarbeiter-Tablets</h2><p>Jedes Tablet bekommt einen eigenen Zugang. Damit sieht niemand Löhne, Zahlen oder die Personalmappe, und „Inhaber“ gibt es dort nicht. Geht ein Tablet verloren, sperrst du nur diesen Zugang.</p>';
+  if (Pin.fehlt) return kopf + '<div class="notice amber">Noch nicht freigeschaltet.</div></section>'; if (demoHotel()) return kopf + '<div class="notice">Im Beispiel-Hotel geht das nicht. Wähle oben dein echtes Hotel aus.</div></section>';
+  const n = tabNeu; return kopf + (n ? `<div class="notice green"><b>Zugang ist fertig</b>Am Tablet novaworks-it.de/guestflow/buero/ öffnen und anmelden mit:<br>Name: <b>${esc(n)}</b><br>Passwort: das, was du gerade festgelegt hast.<br>Danach bleibt das Tablet angemeldet.</div>` : '') + lazyBox(need('tablet'), 'tablet', l => l.map(t => `<div class="row"><div><b>${esc(t.name)}</b> <span class="tag ${t.gesperrt ? 'red' : 'green'}">${t.gesperrt ? 'gesperrt' : 'aktiv'}</span><small>${esc(t.team)} · Anmeldename: ${esc(t.login)}</small></div><div class="btnrow"><button class="btn" onclick="tabPw('${t.user_id}')">Neues Passwort</button><button class="btn" onclick="tabSperre('${t.user_id}')">${t.gesperrt ? 'Wieder freigeben' : 'Sperren'}</button></div></div>`).join('') || '<p class="muted">Noch kein Tablet angelegt.</p>') + `<div class="btnrow"><button class="btn primary" onclick="tabForm()">Tablet-Zugang anlegen</button></div><div id="entryForm"></div></section>`;
+}
+const tabPwFeld = () => fld('Passwort, mindestens 8 Zeichen', '<input name="p1" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>') + fld('Noch einmal', '<input name="p2" type="password" maxlength="72" autocomplete="new-password" required>');
+function tabForm() { tabNeu = null; openForm(`${fld('Name, zum Beispiel Küche', '<input name="name" maxlength="40" required>')}${fld('Bereich', `<select name="team">${RTEAMS.map(t => `<option>${t}</option>`).join('')}</select>`)}${tabPwFeld()}`, 'tabAnlegen(event)'); }
+function tabPw(id) { const t = Lazy.tablet?.data?.find(x => x.user_id === id); if (!t) return; openForm(`<p class="full"><b>Neues Passwort für „${esc(t.name)}“</b></p>${tabPwFeld()}`, `tabPwOk(event,'${id}')`); }
+const tabRoh = e => { const f = new FormData(e.target); return { name: (f.get('name') || '').trim(), team: f.get('team'), p1: f.get('p1'), p2: f.get('p2') }; }; // Passwörter nicht kürzen
+async function tabAnlegen(e) { e.preventDefault(); const f = tabRoh(e), done = busyForm(e); if (f.p1 !== f.p2) { toast('Die beiden Passwörter sind verschieden.'); return done(); } try { tabNeu = (await tabCall('anlegen', { name: f.name, team: f.team, passwort: f.p1 })).login; addAudit(`Tablet-Zugang angelegt: ${f.name}`); formTouched = false; delete Lazy.tablet; render(); toast('Zugang angelegt.'); } catch (x) { toast(x.message); done(); } }
+async function tabPwOk(e, id) { e.preventDefault(); const f = tabRoh(e), done = busyForm(e); if (f.p1 !== f.p2) { toast('Die beiden Passwörter sind verschieden.'); return done(); } try { await tabCall('passwort', { id, passwort: f.p1 }); addAudit('Passwort eines Tablets geändert'); formTouched = false; render(); toast('Neues Passwort gespeichert.'); } catch (x) { toast(x.message); done(); } }
+async function tabSperre(id) { const t = Lazy.tablet?.data?.find(x => x.user_id === id); if (!t) return; if (!confirm(t.gesperrt ? `Zugang „${t.name}“ wieder freigeben?` : `Zugang „${t.name}“ sperren? Das Tablet bekommt sofort keine Daten mehr.`)) return; try { await tabCall(t.gesperrt ? 'freigeben' : 'sperren', { id }); addAudit(`Tablet-Zugang ${t.gesperrt ? 'freigegeben' : 'gesperrt'}: ${t.name}`); await refresh('tablet'); toast(t.gesperrt ? 'Freigegeben.' : 'Gesperrt.'); } catch (x) { toast(x.message); } }
 
 // ---------- v22: Daten der Leitung (Übernahme, Geld, Personalmappe) in hb_leitung, nur für Admins des Hotels. Ohne Tabelle: nur auf diesem Gerät.
 const LTN = { ueb: s => ({ start: /^\d{4}-\d\d-\d\d$/.test(s?.start) ? s.start : '', ok: s?.ok || {}, weg: s?.weg || {}, own: Array.isArray(s?.own) ? s.own : [] }), geld: s => ({ fix: Array.isArray(s?.fix) ? s.fix : [], m: s?.m || {} }), akte: s => ({ l: Array.isArray(s?.l) ? s.l.filter(p => p?.id && p.name) : [] }) };
