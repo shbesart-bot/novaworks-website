@@ -196,12 +196,12 @@ async function login(e) {
   if (!sbClient()) { Cloud.error = 'Anmeldung gerade nicht möglich: Verbindungsbibliothek fehlt. Seite neu laden.'; render(); return; }
   const f = new FormData(e.target), btn = e.target.querySelector('button.primary');
   btn.disabled = true; btn.textContent = '…'; Cloud.error = '';
-  const { data, error } = await sbClient().auth.signInWithPassword({ email: f.get('email').trim().includes('@') ? f.get('email').trim() : f.get('email').trim().toLowerCase() + TABDOM, password: f.get('password') });
+  const { data, error } = await sbClient().auth.signInWithPassword({ email: f.get('email').trim().includes('@') ? f.get('email').trim() : f.get('email').trim().toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/\s+/g, '-') + TABDOM, password: f.get('password') });
   if (error) { Cloud.error = error.message === 'Invalid login credentials' ? 'Name, E-Mail oder Passwort falsch.' : /banned/i.test(error.message) ? 'Dieser Zugang ist gesperrt. Bitte bei der Leitung melden.' : error.message; render(); return; }
   await afterLogin(data.user);
 }
 async function afterLogin(user) {
-  Cloud.user = user;
+  Cloud.user = user; if (await kioskStart(user)) return;
   const c = sbClient();
   const [{ data: prof, error: e1 }, { data: acc, error: e2 }] = await Promise.all([
     c.from('profiles').select('id, full_name, role').eq('id', user.id).maybeSingle(),
@@ -224,12 +224,13 @@ async function afterLogin(user) {
 }
 async function logout() {
   if ((Outbox.jobs.length || scWait().length) && !confirm('Es gibt noch nicht gespeicherte Änderungen. Trotzdem abmelden?')) return;
-  try { await Promise.race([pushEnd(), new Promise(ok => setTimeout(ok, 3000))]); } catch {}
-  setGeraet({ shared: false, tablet: null }); Person.now = Person.prev = null; Outbox.jobs = []; Base.clear(); Cloud.netError = ''; unsubscribe(); if (Pin.frei) try { await sbClient().rpc('hb_pin_sperren', { p_hotel: Pin.H }); } catch {} Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; await sbClient()?.auth.signOut(); Cloud.user = null; Cloud.ready = false; S = { ...seed(), lang: S.lang, mode: 'cloud' }; savePrefs(); render(); }
+  if (!Cloud.kiosk) try { await Promise.race([pushEnd(), new Promise(ok => setTimeout(ok, 3000))]); } catch {}
+  setGeraet({ shared: false, tablet: null, kiosk: null }); Cloud.kiosk = false; Person.now = Person.prev = null; Outbox.jobs = []; Base.clear(); Cloud.netError = ''; unsubscribe(); if (Pin.frei) try { await sbClient().rpc('hb_pin_sperren', { p_hotel: Pin.H }); } catch {} Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; await sbClient()?.auth.signOut(); Cloud.user = null; Cloud.ready = false; S = { ...seed(), lang: S.lang, mode: 'cloud' }; savePrefs(); render(); }
 function useLocal() { S = Store.load(); S.mode = 'local'; localRoutines(); save(); render(); }
 
 // ---------- Laden
 async function loadAll() {
+  if (Cloud.kiosk) return;
   if (Outbox.jobs.length) { Outbox.reload = true; return; } // erst speichern, dann laden
   const seq = Outbox.seq, c = sbClient(), H = S.hotelId, since = new Date(Date.now() - 14 * 864e5).toISOString();
   Cloud.loading = true;
@@ -466,7 +467,8 @@ function render() {
   if (S.mode === 'cloud' && (!isAdmin() || pinZu())) S.role = 'staff';
   if (kitchen) S.staffTeam = 'Küche';
   const needLogin = S.mode !== 'local' && !Cloud.user;
-  document.body.classList.toggle('auth', needLogin);
+  if (!needLogin && Cloud.kiosk) { document.body.classList.add('auth', 'cloud', 'nurstempel'); document.documentElement.lang = S.lang; $('nav').innerHTML = $('tabbar').innerHTML = $('sheet').innerHTML = $('modeNote').innerHTML = ''; kioskRender($('content')); drawAsst(); drawLock(); return; }
+  document.body.classList.remove('nurstempel'); document.body.classList.toggle('auth', needLogin);
   document.body.classList.toggle('cloud', isCloud());
   if (needLogin || (isCloud() && !Cloud.ready)) {
     document.documentElement.lang = S.lang;
@@ -580,7 +582,7 @@ function setRoomNote(no, v) { const r = S.rooms.find(x => x.no === no); if (!r) 
 
 // ---------- Aufgaben
 let taskFilter = { status: 'open', team: 'all' };
-function visibleTasks() { return S.role === 'staff' ? S.tasks.filter(x => x.team === S.staffTeam) : S.tasks; }
+function visibleTasks() { return S.role === 'staff' && !buero() ? S.tasks.filter(x => x.team === S.staffTeam) : S.tasks; }
 function taskRow(x) {
   const od = isOverdue(x);
   const stTag = x.status === 'erledigt' ? 'green' : x.status === 'eskaliert' ? 'red' : '';
@@ -605,7 +607,7 @@ function tasksPage() {
     `<section class="card"><div id="taskForm"></div>${filt}${list.map(taskRow).join('') || emptyBox()}</section>`;
 }
 function showTaskForm(pre = {}) {
-  const team = pre.team || (S.role === 'staff' ? S.staffTeam : 'Rezeption');
+  const team = pre.team || wTeam();
   document.getElementById('taskForm').innerHTML = `<form class="formgrid boxed" onsubmit="addTask(event)">
     <div class="field"><label>${tr('title')}</label><input name="title" required maxlength="100" value="${esc(pre.title || '')}" autofocus></div>
     <div class="field"><label>${tr('assignee')}</label><select name="team">${TEAMS.map(t => `<option ${t === team ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
@@ -641,7 +643,7 @@ async function deleteTask(id) { if (!await loeschOk(tr('confirmDelete'))) return
 
 // ---------- Gästepostfach
 function inboxPage() {
-  if (S.role === 'staff' && S.staffTeam !== 'Rezeption') return head(tr('inboxTitle'), esc(S.property)) + `<section class="card">${emptyBox()}</section>`;
+  if (S.role === 'staff' && !['Rezeption', 'Büro'].includes(S.staffTeam)) return head(tr('inboxTitle'), esc(S.property)) + `<section class="card">${emptyBox()}</section>`;
   const list = [...S.inbox].sort((a, b) => (a.status === 'Erledigt') - (b.status === 'Erledigt') || String(b.received).localeCompare(String(a.received)));
   return head(tr('inboxTitle'), esc(S.property), `<button class="btn primary" onclick="showMsgForm()">+ ${tr('newRequest')}</button>`) +
     `<section class="card"><div id="msgForm"></div>${list.map(m => `<div class="row msg ${m.status === 'Erledigt' ? 'faded' : ''}" id="m-${esc(m.id)}"><div><b>${esc(m.subject)}</b>${m.example ? ` <span class="tag">${tr('example')}</span>` : ''}
@@ -698,7 +700,7 @@ function closeMsg(id) { const m = S.inbox.find(x => x.id === id); if (!m) return
 
 // ---------- Schichtübergabe
 const pendingHandovers = () => S.handovers.filter(h => !h.acceptedAt);
-const myTeam = () => S.role === 'staff' ? S.staffTeam : 'Inhaber';
+const myTeam = () => S.role === 'staff' ? wTeam() : 'Inhaber';
 function handoverSnapshot() {
   return {
     urgent: S.tasks.filter(t => isOpen(t) && (t.priority === 'Dringend' || t.status === 'eskaliert' || isOverdue(t))).map(t => `${t.title} (${t.team}${t.room ? ', ' + tr('room') + ' ' + t.room : ''})`),
@@ -1047,7 +1049,7 @@ function findStay(t, list) {
 }
 
 // ---------- Lage und nächste Schritte
-function myExceptions() { return exceptionsList().filter(e => may(e.go) && (S.role === 'owner' || e.go !== 'tasks' || e.text.startsWith(S.staffTeam))); }
+function myExceptions() { return exceptionsList().filter(e => may(e.go) && (S.role === 'owner' || buero() || e.go !== 'tasks' || e.text.startsWith(S.staffTeam))); }
 function nextSteps() {
   const out = [], today = ymd();
   if (may('rooms')) allStays().filter(s => s.from === today && s.status === 'erwartet' && s.room).sort((a, b) => String(parseInt(a.eta) || 99).padStart(2, '0').localeCompare(String(parseInt(b.eta) || 99).padStart(2, '0'))).forEach(s => {
@@ -1126,14 +1128,14 @@ function runCmd(raw) {
   let m;
   if ((m = /^erinner(?:e|n)?\b(?: mich)?(?: daran)?(.*)$/i.exec(t))) {
     const due = /\bum\b/i.test(m[1]) && !timeIn(m[1]) ? null : dueFrom(m[1]), title = tidy(stripWhen(m[1]).replace(/^\W*an (?:die|den|das|der|dem) /i, '')); if (!title) return no('Woran soll ich erinnern?'); if (!due) return no('Wann soll ich dich erinnern? Sag zum Beispiel: Erinnere mich um 15 Uhr an die Lieferung.');
-    const x = newTask({ title, desc: 'Erinnerung', team: S.role === 'staff' ? S.staffTeam : 'Rezeption', due: due.toISOString(), room: R.room?.no });
+    const x = newTask({ title, desc: 'Erinnerung', team: wTeam(), due: due.toISOString(), room: R.room?.no });
     return { say: `Ich erinnere dich ${whenDe(due)}: ${x.title}.`, undo: undoTask(x) };
   }
   if ((m = /^(?:(?:erstelle?|lege?|neue|mach|anlegen) )?(?:eine )?(?:neue )?aufgabe\b(?! .*\b(?:erledigt|fertig|abhaken)\b)(.*)$/i.exec(t))) {
     const urgent = /dringend|sofort|eilig/i.test(m[1]), due = dueFrom(m[1]), team = (/\b(?:für|an) (?:die |das |den |team )?(housekeeping|wartung|technik|hausmeister|rezeption|empfang|küche|frühstück|service|restaurant|reinigung)/i.exec(m[1]) || [])[1];
     const title = tidy(tidy(stripWhen(m[1].replace(/\b(?:für|an) (?:die |das |den |team )?(?:housekeeping|wartung|technik|hausmeister|rezeption|empfang|küche|frühstück|service|restaurant|reinigung)\b/i, ' ').replace(/^ ?an\b/i, ' '))));
     if (!title) return no('Was soll gemacht werden? Sag zum Beispiel: Aufgabe für Housekeeping, Handtücher in Zimmer 4.');
-    const x = newTask({ title, team: teamIn(team || '') || teamIn(title) || (S.role === 'staff' ? S.staffTeam : 'Rezeption'), room: R.room?.no, due: due?.toISOString(), urgent });
+    const x = newTask({ title, team: teamIn(team || '') || teamIn(title) || wTeam(), room: R.room?.no, due: due?.toISOString(), urgent });
     return { say: `Aufgabe für ${x.team} angelegt: ${x.title}${due ? ', fällig ' + whenDe(due) : ''}${urgent ? ', dringend' : ''}.`, undo: undoTask(x) };
   }
   if ((m = /^(?:schreib(?:e)? )?(?:in die )?übergabe[: ,]+(.+)$/i.exec(t)) && !question) { go('handover'); const el = document.querySelector('#content section.s4 [name=notes]'); if (el) { el.value = cap(m[1]); formTouched = true; } return no('Ich habe es in die Übergabe geschrieben. Bitte mit deinem Namen abschließen.'); }
@@ -1349,7 +1351,9 @@ const STAFFNAV = {
   Service: ['overview', 'resto', 'belegung', 'kegel', 'regulars', 'orders', 'menu', 'tasks', 'parties', 'handover', 'haccp', 'scanner', 'stock', 'service', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
   'Küche': ['overview', 'orders', 'resto', 'menu', 'haccp', 'scanner', 'stock', 'day_', 'tasks', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps', 'links']
 };
-const TABS = { owner: ['overview', 'day_', 'resto', 'tasks'], Rezeption: ['overview', 'day_', 'rooms', 'tasks'], Housekeeping: ['overview', 'rooms', 'tasks', 'service'], Wartung: ['overview', 'service', 'tasks', 'rooms'], 'Frühstück': ['overview', 'day_', 'orders', 'tasks'], Service: ['overview', 'resto', 'orders', 'tasks'], 'Küche': ['overview', 'orders', 'haccp', 'tasks'] };
+STAFFNAV['Büro'] = [...new Set([...STAFFNAV.Rezeption, ...Object.values(STAFFNAV).flat()])];
+const buero = () => S.role === 'staff' && S.staffTeam === 'Büro', wTeam = () => S.role === 'staff' && !buero() ? S.staffTeam : 'Rezeption'; // Aufgaben kennen kein Team „Büro“
+const TABS = { 'Büro': ['overview', 'day_', 'resto', 'tasks'], owner: ['overview', 'day_', 'resto', 'tasks'], Rezeption: ['overview', 'day_', 'rooms', 'tasks'], Housekeeping: ['overview', 'rooms', 'tasks', 'service'], Wartung: ['overview', 'service', 'tasks', 'rooms'], 'Frühstück': ['overview', 'day_', 'orders', 'tasks'], Service: ['overview', 'resto', 'orders', 'tasks'], 'Küche': ['overview', 'orders', 'haccp', 'tasks'] };
 function badgeN(k) {
   return { tasks: () => visibleTasks().filter(isOpen).length, inbox: () => S.inbox.filter(m => m.status !== 'Erledigt').length, handover: () => pendingHandovers().length, service: () => S.tickets.filter(t => t.status !== 'resolved').length, complaints: () => S.complaints.filter(c => c.status !== 'gelöst').length, orders: () => newOrders().length, wishes: () => S.wishes.filter(w => w.status === 'open').length, checks: () => (S.checks || []).length, resto: () => S.resv.filter(r => r.status === 'angefragt' && r.date >= ymd()).length }[k]?.() || 0;
 }
@@ -1528,8 +1532,9 @@ function orderIn(id) { if (confirm('Ist alles vollständig angekommen? Die Menge
 LOAD.times = async (c, H) => { const [e, t] = await Promise.all([c.from('employees').select('id, full_name, active, wochenstunden').eq('hotel_id', H).order('full_name'), c.from('time_entries').select('employee_id, entry_type, entry_time').eq('hotel_id', H).gte('entry_time', new Date(monday(0) + 'T00:00').toISOString()).order('entry_time').limit(5000)]); return { emp: must(e), times: must(t) }; };
 const monday = off => { const t = ymd(), d = new Date(t + 'T12:00').getDay() || 7; return plusDays(t, 1 - d + off * 7); };
 function workedMin(list) { let sum = 0, inn = null; list.forEach(x => { const at = new Date(x.entry_time); if (x.entry_type === 'in') inn = at; else if (inn) { sum += at - inn; inn = null; } }); return { min: Math.round((sum + (inn ? Date.now() - inn : 0)) / 60000), since: inn }; }
+const stampPad = () => `<section class="card clock"><h2>Kommen und Gehen</h2><p class="muted">PIN eingeben und stempeln. Die Uhr merkt selbst, ob du kommst oder gehst.</p><form onsubmit="stamp(event)"><input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="off" required aria-label="PIN"><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'C', 0, '⌫'].map(k => `<button type="button" class="btn" onclick="padKey('${k}')" ${k === 'C' ? 'aria-label="Alles löschen"' : k === '⌫' ? 'aria-label="Letzte Ziffer löschen"' : ''}>${k}</button>`).join('')}</div><button class="btn primary wide">Stempeln</button></form><div id="stampMsg" role="status" aria-live="polite"></div></section>`;
 function clockPage() {
-  const pad = `<section class="card clock"><h2>Kommen und Gehen</h2><p class="muted">PIN eingeben und stempeln. Die Uhr merkt selbst, ob du kommst oder gehst.</p><form onsubmit="stamp(event)"><input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="off" required aria-label="PIN"><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'C', 0, '⌫'].map(k => `<button type="button" class="btn" onclick="padKey('${k}')" ${k === 'C' ? 'aria-label="Alles löschen"' : k === '⌫' ? 'aria-label="Letzte Ziffer löschen"' : ''}>${k}</button>`).join('')}</div><button class="btn primary wide">Stempeln</button></form><div id="stampMsg" role="status" aria-live="polite"></div></section>`;
+  const pad = stampPad();
   if (!may('team')) return head(tr('clock'), esc(S.property)) + pad;
   const z = need('times');
   return head(tr('clock'), esc(S.property)) + `<div class="grid"><div class="s5">${pad}</div><section class="card s7"><h2>Diese Woche</h2>${lazyBox(z, 'times', d => d.emp.filter(e => e.active || d.times.some(t => t.employee_id === e.id)).map(e => { const w = workedMin(d.times.filter(t => t.employee_id === e.id)); return `<div class="row"><div><b>${esc(e.full_name)}</b><small>${Math.floor(w.min / 60)} Std. ${w.min % 60} Min.${e.wochenstunden ? ' von ' + qty(e.wochenstunden) + ' Std.' : ''}</small></div><span class="tag ${w.since ? 'green' : ''}">${w.since ? 'Da seit ' + fmt(w.since).split(', ').pop() : 'Nicht da'}</span></div>`; }).join('') || '<div class="empty">Noch keine Mitarbeiter mit PIN. Anlegen unter „Mitarbeiter“.</div>')}<p class="muted">Pausen und Korrekturen pflegst du in GuestFlow. <button class="linkbtn" onclick="openGf('personal')">Öffnen</button></p></section></div>`;
@@ -1733,7 +1738,7 @@ async function unlock(e) {
     const { data, error } = await sbClient().functions.invoke('hb-person', { body: { action: 'pruefen', hotelId: S.hotelId, pin } });
     if (error) { let m = ''; try { m = (await error.context.json()).error; } catch {} throw Error(m || 'Keine Verbindung. Bitte noch einmal versuchen.'); }
     const other = Person.prev && Person.prev !== data.id; Person.now = { id: data.id, name: data.name }; Person.prev = data.id; Person.last = Date.now();
-    const t = teamOf(data.id); if (Pin.frei) pinSperren(); if (t && Cloud.profile?.role !== 'kitchen') { S.role = 'staff'; S.staffTeam = t; }
+    const t = teamOf(data.id) || geraet().tablet?.team; if (Pin.frei) pinSperren(); if (t && Cloud.profile?.role !== 'kitchen') { S.role = 'staff'; S.staffTeam = t; }
     if (other || !editing()) { Asst.log = []; Asst.confirm = Asst.undo = null; if (other) S.page = 'overview'; render(); } else drawLock(); toast(`Hallo ${data.name.split(' ')[0]}`);
   } catch (x) { out.innerHTML = `<div class="notice red">${esc(x.message)}</div>`; }
   Person.busy = false;
@@ -1882,7 +1887,7 @@ function qrPage() {
 
 // ---------- Nachrichten aufs Handy
 const PUSHK = () => [
-  ...(S.role === 'owner' ? TEAMS : [S.staffTeam]).map(t => ['hb_aufgabe:' + t, 'Neue Aufgaben: ' + t]),
+  ...(S.role === 'owner' || buero() ? TEAMS : [S.staffTeam]).map(t => ['hb_aufgabe:' + t, 'Neue Aufgaben: ' + t]),
   ...(may('complaints') ? [['hb_beschwerde', 'Neue Beschwerden']] : []), ...(may('resto') ? [['hb_reservierung', 'Neue Tischreservierungen']] : []),
   ...(may('orders') ? [['bestellung', 'Bestellungen aus der Gäste-App']] : []), ...(may('wishes') || S.staffTeam === 'Housekeeping' ? [['gaestewunsch', 'Gästewünsche']] : []), ...(may('service') ? [['mangel', 'Gemeldete Mängel']] : []), ['sos', 'SOS-Notrufe von Gästen'], ['hb_dienst', 'Anfragen zum Einspringen'], ...(['admin', 'reception'].includes(Cloud.profile?.role) ? [['hb_dienst_leitung', 'Freie Schichten und Zusagen']] : [])
 ];
@@ -2240,7 +2245,7 @@ const crew = () => Lazy.crew?.hotel === S.hotelId ? Lazy.crew.data : null;
 const whoName = id => id && crew()?.leute.find(e => e.id === id)?.name || '';
 const meId = () => isShared() ? Person.now?.id || null : crew()?.mich || null;
 const isClean = t => t.team === 'Housekeeping' && t.room && /reinigen$/.test(t.title);
-const crewLead = () => cloudUp() && (S.role === 'owner' || S.staffTeam === 'Rezeption');
+const crewLead = () => cloudUp() && (S.role === 'owner' || ['Rezeption', 'Büro'].includes(S.staffTeam));
 const roomSort = (a, b) => String(a.room).localeCompare(String(b.room), 'de', { numeric: true });
 let crewEdit = false;
 function crewCard() {
@@ -2687,7 +2692,7 @@ function msSave() {
   if (t ? w === null || w < -60 || w > 250 : Ms.okay === null) { beep(false); toast(t ? 'Bitte die Temperatur eingeben.' : 'Bitte auswählen, ob alles in Ordnung ist.'); return; }
   if (!k) { toast('Bitte dein Kürzel eintragen.'); document.getElementById('mskz')?.focus(); return; } const bad = msBad(), mass = Ms.mass.trim(); if (bad && !mass) { beep(false); toast('Bitte antippen, was du gemacht hast.'); return; }
   if (!Person.now) setGeraet({ kz: k }); scPush({ k: 'temp', name: p.name, row: { punkt_id: p.id, wert: w, ok: !bad, massnahme: bad ? mass : null, kuerzel: k, erfasst_von: Cloud.user.id } });
-  p.erledigt++; p.offen = p.erledigt < p.soll; p.letzter = nowIso(); if (bad) { newTask({ title: `Nachmessen: ${p.name}`, desc: `Gemessen ${t ? qty(w) + ' ' + (p.einheit || '°C') : 'nicht in Ordnung'}, erlaubt ${t ? sollText(p) : 'in Ordnung'}. ${mass}`, team: S.role === 'staff' ? S.staffTeam : 'Küche', urgent: true, due: new Date(Date.now() + 3600e3).toISOString() }); addAudit(`Temperatur-Abweichung: ${p.name}`); }
+  p.erledigt++; p.offen = p.erledigt < p.soll; p.letzter = nowIso(); if (bad) { newTask({ title: `Nachmessen: ${p.name}`, desc: `Gemessen ${t ? qty(w) + ' ' + (p.einheit || '°C') : 'nicht in Ordnung'}, erlaubt ${t ? sollText(p) : 'in Ordnung'}. ${mass}`, team: S.role === 'staff' && !buero() ? S.staffTeam : 'Küche', urgent: true, due: new Date(Date.now() + 3600e3).toISOString() }); addAudit(`Temperatur-Abweichung: ${p.name}`); }
   const next = Lazy.haccp.data.find(x => x.offen && x.id !== p.id && !x.erledigt); beep(!bad); toast(bad ? 'Abweichung gespeichert. In einer Stunde bitte nachmessen, die Aufgabe steht in der Liste.' : `${p.name}: gespeichert`); Ms.id = null; if (next) messen(next.id); else render();
 }
 function haccpPage() {
@@ -3047,7 +3052,7 @@ async function loeschOk(text) { if (!confirm(text)) return false; if (!isCloud()
 const stornoOk = async text => Pin.gesetzt && Pin.storno ? loeschOk(text) : confirm(text);
 
 // ---------- Rechte: was jedes Team sieht. Bereiche der Leitung lassen sich nicht freigeben.
-const RTEAMS = ['Rezeption', 'Housekeeping', 'Wartung', 'Frühstück', 'Service', 'Küche'];
+const RTEAMS = ['Büro', 'Rezeption', 'Housekeeping', 'Wartung', 'Frühstück', 'Service', 'Küche'];
 const RALLE = () => [...new Set(RTEAMS.flatMap(t => STAFFNAV[t]))].filter(k => k !== 'overview').sort((a, b) => { const l = NAVGROUPS.flatMap(g => g[1]); return l.indexOf(a) - l.indexOf(b); });
 const teamNav = t => { const r = Pin.rechte?.[t], std = STAFFNAV[t] || STAFFNAV.Rezeption; if (!isCloud() || !Array.isArray(r)) return std; const alle = RALLE(); return ['overview', ...std.filter(k => k !== 'overview' && r.includes(k)), ...alle.filter(k => r.includes(k) && !std.includes(k))]; };
 function rechtePage() {
@@ -3093,17 +3098,44 @@ async function tabStart() {
 const tabLeer = () => geraet().tablet?.leer && Cloud.user?.email?.endsWith(TABDOM) ? '<div class="notice amber gapb"><b>Noch keine Mitarbeiter-PINs</b>Die Leitung legt sie in HausPilot unter „Stempeluhr“ an. Danach fragt dieses Tablet vor jeder Nutzung nach der PIN.</div>' : '';
 let tabNeu = null;
 function tabKarte() {
-  const kopf = '<section class="card gapb" id="tab"><h2>Mitarbeiter-Tablets</h2><p>Jedes Tablet bekommt einen eigenen Zugang. Damit sieht niemand Löhne, Zahlen oder die Personalmappe, und „Inhaber“ gibt es dort nicht. Geht ein Tablet verloren, sperrst du nur diesen Zugang.</p>';
+  const kopf = '<section class="card gapb" id="tab"><h2>Mitarbeiter-Tablets</h2><p>Jedes Tablet bekommt einen eigenen Zugang. Der Bereich „Stempeluhr“ kann nur stempeln. Löhne, Zahlen und die Personalmappe sieht dort niemand, und „Inhaber“ gibt es dort nicht. Geht ein Tablet verloren, sperrst du nur diesen Zugang.</p>';
   if (Pin.fehlt) return kopf + '<div class="notice amber">Noch nicht freigeschaltet.</div></section>'; if (demoHotel()) return kopf + '<div class="notice">Im Beispiel-Hotel geht das nicht. Wähle oben dein echtes Hotel aus.</div></section>';
-  const n = tabNeu; return kopf + (n ? `<div class="notice green"><b>Zugang ist fertig</b>Am Tablet novaworks-it.de/guestflow/buero/ öffnen und anmelden mit:<br>Name: <b>${esc(n)}</b><br>Passwort: das, was du gerade festgelegt hast.<br>Danach bleibt das Tablet angemeldet.</div>` : '') + lazyBox(need('tablet'), 'tablet', l => l.map(t => `<div class="row"><div><b>${esc(t.name)}</b> <span class="tag ${t.gesperrt ? 'red' : 'green'}">${t.gesperrt ? 'gesperrt' : 'aktiv'}</span><small>${esc(t.team)} · Anmeldename: ${esc(t.login)}</small></div><div class="btnrow"><button class="btn" onclick="tabPw('${t.user_id}')">Neues Passwort</button><button class="btn" onclick="tabSperre('${t.user_id}')">${t.gesperrt ? 'Wieder freigeben' : 'Sperren'}</button></div></div>`).join('') || '<p class="muted">Noch kein Tablet angelegt.</p>') + `<div class="btnrow"><button class="btn primary" onclick="tabForm()">Tablet-Zugang anlegen</button></div><div id="entryForm"></div></section>`;
+  const n = tabNeu; return kopf + (n ? `<div class="notice green"><b>Zugang ist fertig</b>Am Tablet novaworks-it.de/guestflow/buero/ öffnen und anmelden mit:<br>${[n].flat().map(x => `Name: <strong>${esc(x)}</strong>`).join('<br>')}<br>Passwort: das, was du gerade festgelegt hast.<br>Danach bleibt das Tablet angemeldet.</div>` : '') + lazyBox(need('tablet'), 'tablet', l => l.map(t => `<div class="row"><div><b>${esc(t.name)}</b> <span class="tag ${t.gesperrt ? 'red' : 'green'}">${t.gesperrt ? 'gesperrt' : 'aktiv'}</span><small>${esc(t.team)}${t.team === 'Stempeluhr' ? ' · kann nur stempeln' : ''} · Anmeldename: ${esc(t.login)}</small></div><div class="btnrow"><button class="btn" onclick="tabPw('${t.user_id}')">Neues Passwort</button><button class="btn" onclick="tabSperre('${t.user_id}')">${t.gesperrt ? 'Wieder freigeben' : 'Sperren'}</button></div></div>`).join('') || '<p class="muted">Noch kein Tablet angelegt.</p>') + `<div class="btnrow">${Lazy.tablet?.data && tabFehlt(Lazy.tablet.data).length > 1 ? `<button class="btn primary" onclick="tabSatzForm()">${tabFehlt(Lazy.tablet.data).join(', ').replace(/, ([^,]*)$/, ' und $1')} anlegen</button>` : ''}<button class="btn" onclick="tabForm()">Einzelnen Zugang anlegen</button></div><div id="entryForm"></div></section>`;
 }
 const tabPwFeld = () => fld('Passwort, mindestens 8 Zeichen', '<input name="p1" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>') + fld('Noch einmal', '<input name="p2" type="password" maxlength="72" autocomplete="new-password" required>');
-function tabForm() { tabNeu = null; openForm(`${fld('Name, zum Beispiel Küche', '<input name="name" maxlength="40" required>')}${fld('Bereich', `<select name="team">${RTEAMS.map(t => `<option>${t}</option>`).join('')}</select>`)}${tabPwFeld()}`, 'tabAnlegen(event)'); }
-function tabPw(id) { const t = Lazy.tablet?.data?.find(x => x.user_id === id); if (!t) return; openForm(`<p class="full"><b>Neues Passwort für „${esc(t.name)}“</b></p>${tabPwFeld()}`, `tabPwOk(event,'${id}')`); }
+function tabForm() { tabNeu = null; openForm(`${fld('Name, zum Beispiel Küche', '<input name="name" maxlength="40" required>')}${fld('Bereich', `<select name="team">${[...RTEAMS, 'Stempeluhr'].map(t => `<option>${t}</option>`).join('')}</select>`)}${tabPwFeld()}`, 'tabAnlegen(event)'); }
+function tabPw(id) { const t = Lazy.tablet?.data?.find(x => x.user_id === id); if (!t) return; openForm(`<p class="ganz"><b>Neues Passwort für „${esc(t.name)}“</b></p>${tabPwFeld()}`, `tabPwOk(event,'${id}')`); }
 const tabRoh = e => { const f = new FormData(e.target); return { name: (f.get('name') || '').trim(), team: f.get('team'), p1: f.get('p1'), p2: f.get('p2') }; }; // Passwörter nicht kürzen
 async function tabAnlegen(e) { e.preventDefault(); const f = tabRoh(e), done = busyForm(e); if (f.p1 !== f.p2) { toast('Die beiden Passwörter sind verschieden.'); return done(); } try { tabNeu = (await tabCall('anlegen', { name: f.name, team: f.team, passwort: f.p1 })).login; addAudit(`Tablet-Zugang angelegt: ${f.name}`); formTouched = false; delete Lazy.tablet; render(); toast('Zugang angelegt.'); } catch (x) { toast(x.message); done(); } }
 async function tabPwOk(e, id) { e.preventDefault(); const f = tabRoh(e), done = busyForm(e); if (f.p1 !== f.p2) { toast('Die beiden Passwörter sind verschieden.'); return done(); } try { await tabCall('passwort', { id, passwort: f.p1 }); addAudit('Passwort eines Tablets geändert'); formTouched = false; render(); toast('Neues Passwort gespeichert.'); } catch (x) { toast(x.message); done(); } }
 async function tabSperre(id) { const t = Lazy.tablet?.data?.find(x => x.user_id === id); if (!t) return; if (!confirm(t.gesperrt ? `Zugang „${t.name}“ wieder freigeben?` : `Zugang „${t.name}“ sperren? Das Tablet bekommt sofort keine Daten mehr.`)) return; try { await tabCall(t.gesperrt ? 'freigeben' : 'sperren', { id }); addAudit(`Tablet-Zugang ${t.gesperrt ? 'freigegeben' : 'gesperrt'}: ${t.name}`); await refresh('tablet'); toast(t.gesperrt ? 'Freigegeben.' : 'Gesperrt.'); } catch (x) { toast(x.message); } }
+
+// ---------- v26: Tablet nur zum Stempeln. Dieses Konto hat keinen Hotelzugang, der Server gibt ihm keine Daten.
+async function kioskStart(user) {
+  Cloud.kiosk = false; if (!user.email?.endsWith(TABDOM)) return false; let t; const war = geraet().kiosk;
+  try { t = await tabCall('start'); } catch (e) { if (/gesperrt/.test(e.message)) { setGeraet({ kiosk: null }); Cloud.error = e.message; await sbClient().auth.signOut(); Cloud.user = null; render(); return true; } if (!war) return false; t = { team: 'Stempeluhr', ...war }; }
+  if (t.team !== 'Stempeluhr') { setGeraet({ kiosk: null }); return false; }
+  setGeraet({ kiosk: { hotelId: t.hotelId, hotel: t.hotel }, shared: false, tablet: null }); Cloud.kiosk = true; Cloud.ready = false; Cloud.error = ''; Cloud.retryLogin = false; Cloud.profile = { role: 'guest' }; Cloud.hotels = [{ id: t.hotelId, name: t.hotel }]; S.mode = 'cloud'; S.role = 'staff'; S.hotelId = t.hotelId; savePrefs(); render(); return true;
+}
+function kioskRender(c) {
+  if (document.getElementById('kiosk')) return; closeSheet(); // nicht neu zeichnen, sonst verschwindet eine halb getippte PIN
+  c.innerHTML = `<div class="kiosk" id="kiosk"><header><h1>${esc(Cloud.hotels[0]?.name || '')}</h1><b id="kioskZeit"></b><span id="kioskTag"></span></header>${stampPad()}<button class="linkbtn" onclick="kioskAb()">Gerät abmelden</button><div id="kioskAb"></div></div>`; kioskUhr();
+}
+function kioskUhr() { const z = document.getElementById('kioskZeit'); if (!z) return; const d = new Date(); z.textContent = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); document.getElementById('kioskTag').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
+setInterval(kioskUhr, 5000);
+setInterval(async () => { if (!Cloud.kiosk || !Cloud.user) return; try { await tabCall('start'); } catch (e) { if (/gesperrt/.test(e.message)) logout(); } }, 10 * 60000);
+// Abmelden nur mit dem Passwort dieses Tablets, sonst könnte es jeder im Vorbeigehen
+function kioskAb() { const el = document.getElementById('kioskAb'); el.innerHTML = el.innerHTML ? '' : `<form class="card" onsubmit="kioskAbOk(event)"><div class="field"><label>Passwort dieses Tablets</label><input name="pw" type="password" autocomplete="off" required></div><button class="btn primary">Abmelden</button><div id="kioskMsg" role="status"></div></form>`; el.querySelector('input')?.focus(); }
+async function kioskAbOk(e) { e.preventDefault(); const pw = new FormData(e.target).get('pw'); let r; try { r = await sbClient().auth.signInWithPassword({ email: Cloud.user.email, password: pw }); } catch (x) { r = { error: x }; } if (r.error) { document.getElementById('kioskMsg').innerHTML = `<div class="notice red">${r.error.message === 'Invalid login credentials' ? 'Das Passwort stimmt nicht.' : 'Keine Verbindung. Bitte noch einmal versuchen.'}</div>`; return; } logout(); }
+
+// Mehrere Tablets auf einmal
+const TABSATZ = ['Büro', 'Küche', 'Housekeeping', 'Stempeluhr'], tabFehlt = l => TABSATZ.filter(t => !l.some(x => x.team === t));
+function tabSatzForm() { tabNeu = null; const l = tabFehlt(Lazy.tablet?.data || []); openForm(`<div class="field ganz"><label>Diese Zugänge anlegen</label>${l.map(t => `<label class="check"><input type="checkbox" name="t|${t}" checked> ${t}</label>`).join('')}</div>${tabPwFeld()}<p class="muted ganz">Das Passwort gilt zuerst für alle. Du kannst es danach für jedes Tablet einzeln ändern.</p>`, 'tabSatzOk(event)'); }
+async function tabSatzOk(e) {
+  e.preventDefault(); const f = new FormData(e.target), l = TABSATZ.filter(t => f.get('t|' + t)), done = busyForm(e); if (!l.length) { toast('Bitte mindestens einen Zugang ankreuzen.'); return done(); } if (f.get('p1') !== f.get('p2')) { toast('Die beiden Passwörter sind verschieden.'); return done(); }
+  const gut = []; let fehler = ''; for (const t of l) { try { gut.push((await tabCall('anlegen', { name: t, team: t, passwort: f.get('p1') })).login); addAudit(`Tablet-Zugang angelegt: ${t}`); } catch (x) { fehler = `${t}: ${x.message}`; break; } }
+  if (gut.length) { tabNeu = gut; formTouched = false; delete Lazy.tablet; render(); } else done(); toast(fehler || (gut.length === 1 ? 'Zugang angelegt.' : `${gut.length} Zugänge angelegt.`));
+}
 
 // ---------- v22: Daten der Leitung (Übernahme, Geld, Personalmappe) in hb_leitung, nur für Admins des Hotels. Ohne Tabelle: nur auf diesem Gerät.
 const LTN = { ueb: s => ({ start: /^\d{4}-\d\d-\d\d$/.test(s?.start) ? s.start : '', ok: s?.ok || {}, weg: s?.weg || {}, own: Array.isArray(s?.own) ? s.own : [] }), geld: s => ({ fix: Array.isArray(s?.fix) ? s.fix : [], m: s?.m || {} }), akte: s => ({ l: Array.isArray(s?.l) ? s.l.filter(p => p?.id && p.name) : [] }) };
