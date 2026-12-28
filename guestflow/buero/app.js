@@ -21,7 +21,7 @@ const V3TXT = {
     removeExamples: 'Beispieldaten entfernen', examplesRemoved: 'Beispieldaten entfernt', example: 'Beispiel', storageInfo: 'Speicher', lastSaved: 'Zuletzt gespeichert',
     taskFromMsg: 'Aufgabe aus Gästeanfrage', statusChanged: 'Status geändert', requestAdded: 'Gästeanfrage erfasst', handoverDone: 'Übergabe abgeschlossen', handoverAccepted: 'Übergabe angenommen',
     phone: 'Telefon', email: 'E-Mail', walkin: 'Persönlich', whatsapp: 'WhatsApp', confirmDelete: 'Wirklich löschen?', open_: 'Offen', none: '—',
-    day_: 'Tagesliste', service: 'Wartung', complaints: 'Beschwerden', lost: 'Fundsachen', routines: 'Routinen', saved_: 'Gespeichert', wishes: 'Gästewünsche', channels: 'Buchungsportale', resto: 'Reservierungen', orders: 'Bestellungen', menu: 'Speisekarte', recht: 'Recht aktuell', lohn: 'Lohnkosten', ueb: 'Übernahme', geld: 'Was bleibt übrig?', akte: 'Personalmappe', rechte: 'PIN und Rechte', parties: 'Feiern', haccp: 'Temperaturen', stock: 'Lager', clock: 'Stempeluhr', roster: 'Dienstplan', team: 'Mitarbeiter', closing: 'Tagesabschluss', more: 'Mehr in GuestFlow', apps: 'Programme', plan: 'Vorschau', import: 'Listen einlesen', ready: 'Startklar', scanner: 'Scanner', schulung: 'Schulungen', kegel: 'Kegelbahn', belegung: 'Belegungsplan', links: 'Verbindungen', push: 'Nachrichten', checks: 'Prüftermine', regulars: 'Stammgäste', month: 'Monatsauswertung', scan: 'Zimmer scannen', qr: 'QR-Codes', sheet: 'Notfallblatt',
+    day_: 'Tagesliste', service: 'Wartung', complaints: 'Beschwerden', lost: 'Fundsachen', routines: 'Routinen', saved_: 'Gespeichert', wishes: 'Gästewünsche', channels: 'Buchungsportale', resto: 'Reservierungen', orders: 'Bestellungen', menu: 'Speisekarte', recht: 'Recht aktuell', lohn: 'Lohnkosten', ueb: 'Übernahme', geld: 'Was bleibt übrig?', akte: 'Personalmappe', rechte: 'PIN und Rechte', parties: 'Feiern', haccp: 'Temperaturen', stock: 'Lager', clock: 'Stempeluhr', roster: 'Dienstplan', team: 'Mitarbeiter', closing: 'Tagesabschluss', more: 'Mehr in GuestFlow', apps: 'Programme', plan: 'Vorschau', import: 'Listen einlesen', ready: 'Startklar', scanner: 'Scanner', schulung: 'Schulungen', kegel: 'Kegelbahn', belegung: 'Belegungsplan', links: 'Verbindungen', push: 'Nachrichten', checks: 'Prüftermine', regulars: 'Stammgäste', month: 'Monatsauswertung', zettel: 'Stundenzettel', woche: 'Wochenbericht', mhd: 'Haltbarkeit und Verlust', scan: 'Zimmer scannen', qr: 'QR-Codes', sheet: 'Notfallblatt',
     contact: 'Kontakt (Telefon/E-Mail des Hauses)', reception: 'Rezeption besetzt bis', notConfigured: 'noch nicht eingetragen'
   },
   en: {
@@ -37,7 +37,7 @@ const V3TXT = {
     removeExamples: 'Remove sample data', examplesRemoved: 'Sample data removed', example: 'Sample', storageInfo: 'Storage', lastSaved: 'Last saved',
     taskFromMsg: 'Task from guest request', statusChanged: 'Status changed', requestAdded: 'Guest request logged', handoverDone: 'Handover completed', handoverAccepted: 'Handover accepted',
     phone: 'Phone', email: 'Email', walkin: 'In person', whatsapp: 'WhatsApp', confirmDelete: 'Really delete?', open_: 'Open', none: '—',
-    day_: 'Day list', service: 'Maintenance', complaints: 'Complaints', lost: 'Lost & found', routines: 'Routines', saved_: 'Saved', wishes: 'Guest requests', channels: 'Booking channels', resto: 'Reservations', orders: 'Orders', menu: 'Menu', recht: 'Legal updates', lohn: 'Payroll costs', ueb: 'Takeover', geld: 'What is left?', akte: 'Staff files', rechte: 'PIN and access', parties: 'Events', haccp: 'HACCP', stock: 'Stock', clock: 'Time clock', roster: 'Roster', team: 'Staff', closing: 'Daily closing', more: 'More in GuestFlow', apps: 'Programs', plan: 'Forecast', import: 'Import lists', ready: 'Setup check', scanner: 'Scanner', schulung: 'Training', kegel: 'Bowling lane', belegung: 'Day plan', links: 'Connections', push: 'Notifications', checks: 'Inspections', regulars: 'Regular guests', month: 'Monthly report', scan: 'Scan room', qr: 'QR codes', sheet: 'Emergency sheet',
+    day_: 'Day list', service: 'Maintenance', complaints: 'Complaints', lost: 'Lost & found', routines: 'Routines', saved_: 'Saved', wishes: 'Guest requests', channels: 'Booking channels', resto: 'Reservations', orders: 'Orders', menu: 'Menu', recht: 'Legal updates', lohn: 'Payroll costs', ueb: 'Takeover', geld: 'What is left?', akte: 'Staff files', rechte: 'PIN and access', parties: 'Events', haccp: 'HACCP', stock: 'Stock', clock: 'Time clock', roster: 'Roster', team: 'Staff', closing: 'Daily closing', more: 'More in GuestFlow', apps: 'Programs', plan: 'Forecast', import: 'Import lists', ready: 'Setup check', scanner: 'Scanner', schulung: 'Training', kegel: 'Bowling lane', belegung: 'Day plan', links: 'Connections', push: 'Notifications', checks: 'Inspections', regulars: 'Regular guests', month: 'Monthly report', zettel: 'Timesheets', woche: 'Weekly report', mhd: 'Expiry and waste', scan: 'Scan room', qr: 'QR codes', sheet: 'Emergency sheet',
     contact: 'Contact (property phone/email)', reception: 'Reception staffed until', notConfigured: 'not set yet'
   },
   uk: { day_: 'Список на день', service: 'Ремонт', complaints: 'Скарги', lost: 'Знайдені речі', routines: 'Регулярні завдання', rooms: 'Номери', saved_: 'Збережено', wishes: 'Побажання гостей', channels: 'Портали бронювання', resto: 'Бронювання столиків', orders: 'Замовлення', menu: 'Меню', parties: 'Святкування', stock: 'Склад', clock: 'Облік часу', roster: 'Графік змін', team: 'Працівники', closing: 'Закриття дня', apps: 'Програми', plan: 'Прогноз', import: 'Імпорт списків', ready: 'Готовність', scanner: 'Сканер', schulung: 'Навчання', kegel: 'Кегельбан', belegung: 'План зайнятості', links: 'З’єднання', push: 'Сповіщення', checks: 'Перевірки', regulars: 'Постійні гості', month: 'Звіт за місяць', sheet: 'Аварійний аркуш' },
@@ -176,18 +176,24 @@ const Cloud = { user: null, profile: null, hotels: [], ready: false, error: '', 
 const isCloud = () => S.mode === 'cloud' && !!Cloud.user && !!S.hotelId;
 const isAdmin = () => !isCloud() || Cloud.profile?.role === 'admin';
 function sbClient() {
-  if (!sb && window.supabase?.createClient) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, storageKey: 'hotelbuero-auth' } });
+  if (!sb && window.supabase?.createClient) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, storageKey: 'hotelbuero-auth' }, global: { fetch: async (u, o) => { const r = await fetch(u, o); if (r.status === 401 && String(u?.url || u).includes('/functions/v1/')) r.clone().json().then(j => { if (/Nicht angemeldet|Ungültige Anmeldung/.test(j?.error)) sitzungWeg(); }).catch(() => {}); return r; } } });
   return sb;
 }
 const roomId = no => (S.rooms.find(r => r.no === no) || {}).id || null;
 const roomNo = id => (S.rooms.find(r => r.id === id) || {}).no || '';
 
 // ---------- Anmeldung
+// Die Anmeldung wurde auf dem Server beendet, zum Beispiel weil sich dasselbe Konto woanders abgemeldet hat: gleich neu anmelden lassen.
+async function sitzungWeg() {
+  if (sitzungWeg.an) return; sitzungWeg.an = true;
+  try { await sbClient().auth.signOut({ scope: 'local' }); } catch {}
+  unsubscribe(); Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; Cloud.user = null; Cloud.ready = false; Cloud.kiosk = false; Cloud.error = 'Deine Anmeldung ist abgelaufen. Bitte einmal neu anmelden.'; sitzungWeg.an = false; render();
+}
 async function cloudInit() {
   const c = sbClient();
   if (!c) { Cloud.error = 'Supabase-Bibliothek nicht geladen (keine Internetverbindung?)'; return; }
   const { data } = await c.auth.getSession();
-  if (data?.session) await afterLogin(data.session.user);
+  if (data?.session) { let weg = false; try { const { error } = await c.auth.getUser(); weg = !!error && (error.status === 401 || error.status === 403 || error.name === 'AuthSessionMissingError'); } catch {} if (weg) await sitzungWeg(); else await afterLogin(data.session.user); }
   if (!Cloud.listening) c.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') { Cloud.user = null; unsubscribe(); render(); } });
   Cloud.listening = true;
 }
@@ -199,6 +205,21 @@ async function login(e) {
   const { data, error } = await sbClient().auth.signInWithPassword({ email: f.get('email').trim().includes('@') ? f.get('email').trim() : f.get('email').trim().toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/\s+/g, '-') + TABDOM, password: f.get('password') });
   if (error) { Cloud.error = error.message === 'Invalid login credentials' ? 'Name, E-Mail oder Passwort falsch.' : /banned/i.test(error.message) ? 'Dieser Zugang ist gesperrt. Bitte bei der Leitung melden.' : error.message; render(); return; }
   await afterLogin(data.user);
+}
+// ---------- v27: andere Hotels ausblenden (nur auf diesem Gerät, gelöscht wird nichts). Ohne eigene Auswahl zeigt HausPilot nur das eigene Haus.
+const HOTELKEY = 'hb-hotels';
+const hotelWahl = () => { try { const l = JSON.parse(localStorage.getItem(HOTELKEY)); return Array.isArray(l) ? l : null; } catch { return null; } };
+function hotelsSichtbar() { const alle = Cloud.alle || [], w = hotelWahl(), l = alle.filter(h => w ? w.includes(h.id) : same(h.name) === same(KB.name)); return l.length ? l : alle; }
+function hotelsKarte() {
+  if (!isCloud() || !isAdmin() || (Cloud.alle || []).length < 2) return '';
+  return `<section class="card s6" id="hotels"><h2>Angezeigte Hotels</h2><p>Haken weg heißt: Das Hotel ist in HausPilot auf diesem Gerät nicht mehr zu sehen. Gelöscht wird nichts, in GuestFlow läuft es weiter.</p>${Cloud.alle.map(h => `<label class="check"><input type="checkbox" ${Cloud.hotels.some(x => x.id === h.id) ? 'checked' : ''} onchange="hotelZeigen('${h.id}', this.checked)"> ${esc(h.name)}</label>`).join('')}</section>`;
+}
+async function hotelZeigen(id, an) {
+  const l = Cloud.hotels.map(h => h.id).filter(x => x !== id); if (an) l.push(id);
+  if (!l.length) { toast('Mindestens ein Hotel muss sichtbar bleiben.'); return render(); }
+  if (!l.includes(S.hotelId) && Outbox.jobs.length) { toast('Bitte warten, bis alles gespeichert ist.'); return render(); }
+  try { localStorage.setItem(HOTELKEY, JSON.stringify(l)); } catch {} Cloud.hotels = hotelsSichtbar(); S.properties = Cloud.hotels.map(h => h.name);
+  if (!l.includes(S.hotelId)) await switchHotel(Cloud.hotels[0].name); else render(); toast(an ? 'Hotel wird wieder angezeigt.' : 'Hotel ausgeblendet.');
 }
 async function afterLogin(user) {
   Cloud.user = user; if (await kioskStart(user)) return;
@@ -212,10 +233,10 @@ async function afterLogin(user) {
   }
   Cloud.retryLogin = false;
   Cloud.profile = prof || { role: 'guest' };
-  Cloud.hotels = (acc || []).map(a => a.hotels).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  Cloud.alle = (acc || []).map(a => a.hotels).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name)); Cloud.hotels = hotelsSichtbar();
   if (!['staff', 'kitchen', 'reception', 'admin'].includes(Cloud.profile.role) || !Cloud.hotels.length) {
     Cloud.error = 'Dieses Konto hat keinen Team-Zugang zu einem Hotel. Bitte im GuestFlow-Admin unter Mitarbeiter freischalten.';
-    await c.auth.signOut(); Cloud.user = null; render(); return;
+    await c.auth.signOut({ scope: 'local' }); Cloud.user = null; render(); return;
   }
   S.mode = 'cloud';
   if (!Cloud.hotels.some(h => h.id === S.hotelId)) S.hotelId = Cloud.hotels[0].id;
@@ -225,7 +246,7 @@ async function afterLogin(user) {
 async function logout() {
   if ((Outbox.jobs.length || scWait().length) && !confirm('Es gibt noch nicht gespeicherte Änderungen. Trotzdem abmelden?')) return;
   if (!Cloud.kiosk) try { await Promise.race([pushEnd(), new Promise(ok => setTimeout(ok, 3000))]); } catch {}
-  setGeraet({ shared: false, tablet: null, kiosk: null }); Cloud.kiosk = false; Person.now = Person.prev = null; Outbox.jobs = []; Base.clear(); Cloud.netError = ''; unsubscribe(); if (Pin.frei) try { await sbClient().rpc('hb_pin_sperren', { p_hotel: Pin.H }); } catch {} Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; await sbClient()?.auth.signOut(); Cloud.user = null; Cloud.ready = false; S = { ...seed(), lang: S.lang, mode: 'cloud' }; savePrefs(); render(); }
+  setGeraet({ shared: false, tablet: null, kiosk: null }); Cloud.kiosk = false; Person.now = Person.prev = null; Outbox.jobs = []; Base.clear(); Cloud.netError = ''; unsubscribe(); if (Pin.frei) try { await sbClient().rpc('hb_pin_sperren', { p_hotel: Pin.H }); } catch {} Object.assign(Pin, { H: '', gesetzt: false, frei: false }); for (const k of Object.keys(Lazy)) delete Lazy[k]; await sbClient()?.auth.signOut({ scope: 'local' }); Cloud.user = null; Cloud.ready = false; S = { ...seed(), lang: S.lang, mode: 'cloud' }; savePrefs(); render(); }
 function useLocal() { S = Store.load(); S.mode = 'local'; localRoutines(); save(); render(); }
 
 // ---------- Laden
@@ -502,14 +523,14 @@ function render() {
 function go(p) { S.page = p; Object.keys(Lazy).forEach(k => { if (Date.now() - (Lazy[k].at || 0) > 20000 && Lazy[k].data !== undefined && k.split('|')[0] === ({ settings: 'report', clock: 'times', ueb: 'leit', geld: 'leit', akte: 'leit', roster: may('team') ? 'roster' : 'myshifts' }[p] || p)) delete Lazy[k]; }); render(); window.scrollTo(0, 0); }
 function head(title, sub = '', actions = '') { return `<div class="pagehead"><div><h1>${title}</h1><p>${sub}</p></div>${actions}</div>`; }
 function pageHtml() {
-  const pages = { overview: S.role === 'owner' ? overview : staffHome, wishes: wishesPage, channels: channelsPage, resto: restoPage, orders: ordersPage, menu: menuPage, recht: rechtPage, lohn: lohnPage, ueb: uebPage, geld: geldPage, akte: aktePage, rechte: rechtePage, parties: partiesPage, haccp: haccpPage, stock: stockPage, clock: clockPage, roster: rosterPage, team: teamPage, closing: closingPage, more: morePage, apps: appsPage, plan: planPage, sheet: sheetPage, import: importPage, ready: readyPage, links: linksPage, scanner: scannerPage, etiketten: etikettenPage, invliste: invlistePage, tempblatt: tempblattPage, schulung: schulungPage, nachweis: nachweisPage, kegel: kegelPage, belegung: belegungPage, push: pushPage, checks: checksPage, regulars: regularsPage, month: monthPage, scan: scanPage, qr: qrPage, rooms: roomsPage, tasks: tasksPage, inbox: inboxPage, handover: handoverPage, reports: reportsPage, setup: setupPage, scenario: scenarioPage, day_: dayPage, service: servicePage, complaints: complaintsPage, lost: lostPage, routines: routinesPage, knowledge: knowledgePage, settings: settingsPage };
+  const pages = { overview: S.role === 'owner' ? overview : staffHome, wishes: wishesPage, channels: channelsPage, resto: restoPage, orders: ordersPage, menu: menuPage, recht: rechtPage, lohn: lohnPage, ueb: uebPage, geld: geldPage, akte: aktePage, rechte: rechtePage, parties: partiesPage, haccp: haccpPage, stock: stockPage, clock: clockPage, roster: rosterPage, team: teamPage, closing: closingPage, more: morePage, apps: appsPage, plan: planPage, sheet: sheetPage, import: importPage, ready: readyPage, links: linksPage, scanner: scannerPage, etiketten: etikettenPage, invliste: invlistePage, tempblatt: tempblattPage, schulung: schulungPage, nachweis: nachweisPage, kegel: kegelPage, belegung: belegungPage, push: pushPage, checks: checksPage, regulars: regularsPage, month: monthPage, zettel: zettelPage, woche: wochePage, mhd: mhdPage, scan: scanPage, qr: qrPage, rooms: roomsPage, tasks: tasksPage, inbox: inboxPage, handover: handoverPage, reports: reportsPage, setup: setupPage, scenario: scenarioPage, day_: dayPage, service: servicePage, complaints: complaintsPage, lost: lostPage, routines: routinesPage, knowledge: knowledgePage, settings: settingsPage };
   return (pages[S.page] || pages.overview)();
 }
 const emptyBox = () => `<div class="empty">${tr('empty')}</div>`;
 
 // ---------- Abweichungen (berechnet aus echten Daten)
 function exceptionsList() {
-  const list = isCloud() ? [...dutyAlerts(), ...(cloudUp() && may('belegung') ? planAlerts() : []), ...(cloudUp() ? [...v17Alerts(), ...karteAlerts(), ...rechtAlerts(), ...leitAlerts()] : [])] : [];
+  const list = isCloud() ? [...dutyAlerts(), ...(cloudUp() && may('belegung') ? planAlerts() : []), ...(cloudUp() ? [...v30Alerts(), ...v17Alerts(), ...karteAlerts(), ...rechtAlerts(), ...leitAlerts()] : [])] : [];
   S.tasks.filter(isOverdue).forEach(t => list.push({ level: 'red', title: `${tr('overdue')}: ${t.title}`, text: `${t.team}${t.room ? ' · ' + tr('room') + ' ' + t.room : ''} · ${tr('due')} ${fmt(t.due)}`, go: 'tasks' }));
   S.tasks.filter(t => t.status === 'eskaliert').forEach(t => list.push({ level: 'red', title: `${tr('escalated')}: ${t.title}`, text: `${t.team}${t.room ? ' · ' + tr('room') + ' ' + t.room : ''}`, go: 'tasks' }));
   S.tasks.filter(t => isOpen(t) && t.priority === 'Dringend' && !isOverdue(t) && t.status !== 'eskaliert').forEach(t => list.push({ level: 'amber', title: `${tr('critical')}: ${t.title}`, text: `${t.team}${t.room ? ' · ' + tr('room') + ' ' + t.room : ''}`, go: 'tasks' }));
@@ -1041,7 +1062,7 @@ const dayName = d => d === ymd() ? 'heute' : d === plusDays(ymd(), 1) ? 'morgen'
 const teamIn = t => /housekeeping|reinigung|zimmermädchen|putz|handt[uü]ch|bettw|staubsaug/i.test(t) ? 'Housekeeping' : /wartung|technik|hausmeister|reparier/i.test(t) ? 'Wartung' : /küche|koch/i.test(t) ? 'Küche' : /frühstück/i.test(t) ? 'Frühstück' : /\bservice\b|kellner|restaurant/i.test(t) ? 'Service' : /rezeption|empfang/i.test(t) ? 'Rezeption' : null;
 const STATUSW = [['blocked', /gesperrt|sperren|\bsperr/i], ['inspect', /kontroll|gereinigt|geputzt|fertig/i], ['cleaning', /in reinigung|in arbeit|wird (?:gerade )?(?:gereinigt|geputzt)/i], ['dirty', /schmutzig|dreckig|zu reinigen|nicht sauber|muss (?:noch )?(?:gereinigt|geputzt) werden|(?:reinigen|putzen)$/i], ['departure', /abreise/i], ['occupied', /belegt/i], ['clean', /sauber|\bfrei\b|freigeben|bezugsfertig/i]];
 function statusIn(t) { for (const k of ['cleaning', 'dirty']) if (STATUSW.find(x => x[0] === k)[1].test(t)) return k; return STATUSW.find(([, re]) => re.test(t))?.[0] || null; }
-const PAGES = { clock: /stempel|zeiterfassung/i, roster: /dienstplan|schichten/i, closing: /tagesabschluss|kassenabschluss/i, resto: /reservierung|tische/i, orders: /bestellung/i, menu: /speisekarte/i, ueb: /übernahme/i, geld: /bleibt übrig|gewinn/i, rechte: /\bpin\b|rechte der|berechtigung/i, akte: /personalmappe|personalakte/i, lohn: /lohnkosten|personalkosten|lohnrechner|lohn ?kalkulator/i, recht: /mindestlohn|minijob|gesetz|recht aktuell|rechtlich|vorschrift/i, haccp: /haccp|temperatur/i, plan: /vorschau|personalplanung/i, month: /monatsauswertung|monatsbericht|auswertung/i, checks: /prüftermin|prüfung|wartungsplan/i, regulars: /stammg[aä]st/i, import: /listen? einlesen|import/i, ready: /startklar|systemcheck/i, links: /verbindung/i, scanner: /scanner/i, schulung: /schulung|unterweisung/i, kegel: /kegel/i, belegung: /belegung/i, push: /nachrichten einstellen|push/i, sheet: /notfallblatt/i, stock: /lager|bestand/i, parties: /feiern/i, wishes: /wünsche/i, channels: /portal|booking|kanäle/i, team: /mitarbeiter/i, overview: /übersicht|startseite/i, day_: /tagesliste|anreise|abreise/i, rooms: /zimmer/i, tasks: /aufgaben/i, inbox: /postfach|anfragen|nachrichten/i, handover: /übergabe/i, service: /wartung|mängel/i, complaints: /beschwerden/i, lost: /fundsachen/i, routines: /routinen/i, reports: /berichte?/i, knowledge: /wissen/i, setup: /einrichtung/i, settings: /einstellungen/i };
+const PAGES = { clock: /stempel|zeiterfassung/i, roster: /dienstplan|schichten/i, closing: /tagesabschluss|kassenabschluss/i, resto: /reservierung|tische/i, orders: /bestellung/i, menu: /speisekarte/i, ueb: /übernahme/i, geld: /bleibt übrig|gewinn/i, rechte: /\bpin\b|rechte der|berechtigung/i, akte: /personalmappe|personalakte/i, lohn: /lohnkosten|personalkosten|lohnrechner|lohn ?kalkulator/i, recht: /mindestlohn|minijob|gesetz|recht aktuell|rechtlich|vorschrift/i, haccp: /haccp|temperatur/i, plan: /vorschau|personalplanung/i, zettel: /stundenzettel|stundenliste|lohnbüro/i, woche: /wochenbericht/i, mhd: /haltbar|\bmhd\b|weggeworfen|verlustliste/i, month: /monatsauswertung|monatsbericht|auswertung/i, checks: /prüftermin|prüfung|wartungsplan/i, regulars: /stammg[aä]st/i, import: /listen? einlesen|import/i, ready: /startklar|systemcheck/i, links: /verbindung/i, scanner: /scanner/i, schulung: /schulung|unterweisung/i, kegel: /kegel/i, belegung: /belegung/i, push: /nachrichten einstellen|push/i, sheet: /notfallblatt/i, stock: /lager|bestand/i, parties: /feiern/i, wishes: /wünsche/i, channels: /portal|booking|kanäle/i, team: /mitarbeiter/i, overview: /übersicht|startseite/i, day_: /tagesliste|anreise|abreise/i, rooms: /zimmer/i, tasks: /aufgaben/i, inbox: /postfach|anfragen|nachrichten/i, handover: /übergabe/i, service: /wartung|mängel/i, complaints: /beschwerden/i, lost: /fundsachen/i, routines: /routinen/i, reports: /berichte?/i, knowledge: /wissen/i, setup: /einrichtung/i, settings: /einstellungen/i };
 const words = s => s.toLowerCase().replace(/[^\wäöüß ]/g, ' ').split(' ').filter(w => w.length > 2 && !/^(die|der|das|den|dem|und|ist|sind|für|von|vom|zum|zur|mit|aufgabe|erledigt|fertig|herr|frau|familie|was|wie|steht|über|hat|haben|wird)$/.test(w));
 function findStay(t, list) {
   const r = findRoom(t); if (r.room) return list.filter(s => s.room === r.room.no); if (r.asked) return [];
@@ -1337,19 +1358,19 @@ document.addEventListener('keydown', e => { if (e.ctrlKey && e.code === 'Space')
 const NAVGROUPS = [
   ['Heute', ['overview', 'day_', 'belegung', 'tasks', 'handover', 'inbox', 'wishes', 'sheet']],
   ['Hotel', ['rooms', 'service', 'checks', 'lost', 'complaints', 'regulars', 'channels']],
-  ['Restaurant', ['resto', 'kegel', 'orders', 'menu', 'parties', 'haccp', 'scanner', 'stock']],
+  ['Restaurant', ['resto', 'kegel', 'orders', 'menu', 'parties', 'haccp', 'scanner', 'stock', 'mhd']],
   ['Team', ['clock', 'roster', 'team', 'schulung', 'knowledge', 'push']],
   ['Programme', ['apps', 'links', 'more']],
-  ['Leitung', ['ueb', 'geld', 'lohn', 'akte', 'rechte', 'recht', 'ready', 'plan', 'month', 'closing', 'import', 'routines', 'reports', 'setup', 'scenario', 'settings']]
+  ['Leitung', ['ueb', 'geld', 'lohn', 'akte', 'rechte', 'recht', 'ready', 'plan', 'zettel', 'woche', 'month', 'closing', 'import', 'routines', 'reports', 'setup', 'scenario', 'settings']]
 ];
-const CLOUDONLY = ['rechte', 'ueb', 'geld', 'akte', 'lohn', 'recht', 'scanner', 'schulung', 'kegel', 'belegung', 'links', 'ready', 'plan', 'month', 'import', 'push', 'checks', 'regulars', 'wishes', 'channels', 'orders', 'menu', 'parties', 'haccp', 'stock', 'clock', 'roster', 'team', 'closing', 'more'];
+const CLOUDONLY = ['rechte', 'ueb', 'geld', 'akte', 'lohn', 'recht', 'scanner', 'schulung', 'kegel', 'belegung', 'links', 'ready', 'plan', 'zettel', 'woche', 'mhd', 'month', 'import', 'push', 'checks', 'regulars', 'wishes', 'channels', 'orders', 'menu', 'parties', 'haccp', 'stock', 'clock', 'roster', 'team', 'closing', 'more'];
 const STAFFNAV = {
   Rezeption: ['overview', 'day_', 'belegung', 'kegel', 'tasks', 'rooms', 'inbox', 'wishes', 'resto', 'orders', 'parties', 'handover', 'service', 'complaints', 'lost', 'regulars', 'checks', 'scanner', 'stock', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'sheet', 'apps', 'links'],
   Housekeeping: ['overview', 'rooms', 'tasks', 'service', 'lost', 'scanner', 'stock', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
   Wartung: ['overview', 'service', 'checks', 'tasks', 'rooms', 'scanner', 'stock', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  'Frühstück': ['overview', 'day_', 'tasks', 'orders', 'haccp', 'scanner', 'stock', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  Service: ['overview', 'resto', 'belegung', 'kegel', 'regulars', 'orders', 'menu', 'tasks', 'parties', 'handover', 'haccp', 'scanner', 'stock', 'service', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  'Küche': ['overview', 'orders', 'resto', 'menu', 'haccp', 'scanner', 'stock', 'day_', 'tasks', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps', 'links']
+  'Frühstück': ['overview', 'day_', 'tasks', 'orders', 'haccp', 'scanner', 'stock', 'mhd', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
+  Service: ['overview', 'resto', 'belegung', 'kegel', 'regulars', 'orders', 'menu', 'tasks', 'parties', 'handover', 'haccp', 'scanner', 'stock', 'mhd', 'service', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
+  'Küche': ['overview', 'orders', 'resto', 'menu', 'haccp', 'scanner', 'stock', 'mhd', 'day_', 'tasks', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps', 'links']
 };
 STAFFNAV['Büro'] = [...new Set([...STAFFNAV.Rezeption, ...Object.values(STAFFNAV).flat()])];
 const buero = () => S.role === 'staff' && S.staffTeam === 'Büro', wTeam = () => S.role === 'staff' && !buero() ? S.staffTeam : 'Rezeption'; // Aufgaben kennen kein Team „Büro“
@@ -1380,11 +1401,11 @@ function need(key) {
 async function refresh(key) {
   const H = S.hotelId, arg = key.split('|');
   try { const data = await LOAD[arg[0]](sbClient(), H, arg[1]); if (H !== S.hotelId) return; Lazy[key] = { hotel: H, data, at: Date.now() }; }
-  catch (e) { console.warn(key, e); if (H === S.hotelId) Lazy[key] = { ...Lazy[key], hotel: H, error: true }; }
+  catch (e) { console.warn(key, e); if (H === S.hotelId) Lazy[key] = { ...Lazy[key], hotel: H, error: noFn(e) || ['PGRST205', '42P01'].includes(e?.code) ? 'fehlt' : true }; }
   safeRender();
 }
 const must = r => { if (r.error) throw r.error; return r.data; };
-function lazyBox(z, key, html) { return z.data !== undefined ? (z.error ? `<div class="notice red">Aktualisieren fehlgeschlagen. Der Stand kann alt sein. <button class="linkbtn" onclick="refresh('${key}')">Neu laden</button></div>` : '') + html(z.data) : z.error ? `<div class="notice red">Das konnte nicht geladen werden. <button class="linkbtn" onclick="Lazy['${key}'].error=false;refresh('${key}');render()">Noch einmal versuchen</button></div>` : '<div class="empty">Wird geladen …</div>'; }
+function lazyBox(z, key, html) { return z.error === 'fehlt' && z.data === undefined ? '<div class="notice amber">Dieser Bereich ist noch nicht freigeschaltet. Dafür fehlt noch ein Teil in der Datenbank.</div>' : z.data !== undefined ? (z.error ? `<div class="notice red">Aktualisieren fehlgeschlagen. Der Stand kann alt sein. <button class="linkbtn" onclick="refresh('${key}')">Neu laden</button></div>` : '') + html(z.data) : z.error ? `<div class="notice red">Das konnte nicht geladen werden. <button class="linkbtn" onclick="Lazy['${key}'].error=false;refresh('${key}');render()">Noch einmal versuchen</button></div>` : '<div class="empty">Wird geladen …</div>'; }
 // Direkt speichern (nicht über die Warteschlange): ohne Netz sagt die App das sofort
 async function act(run, msg, ...keys) {
   let r; try { r = await run(sbClient(), S.hotelId); } catch (e) { r = { error: e }; }
@@ -1511,7 +1532,7 @@ let stockSearch = '';
 LOAD.stock = async (c, H) => { const [i, b] = await Promise.all([c.rpc('inventur_liste', { p_hotel: H }), c.from('einkauf_bestellungen').select('id, status, positionen, created_at, lieferanten(name, email)').eq('hotel_id', H).in('status', ['entwurf', 'gesendet']).order('created_at', { ascending: false }).limit(50)]); return { items: must(i) || [], orders: must(b) || [] }; };
 function stockPage() {
   const z = need('stock'), low = i => i.mindest > 0 && i.bestand <= i.mindest;
-  return head(tr('stock'), 'Entnehmen, zählen, nachbestellen', canDelete() ? `<div class="btnrow"><button class="btn" onclick="Imp.kind='lager';Imp.rows=Imp.res=null;go('import')">Liste einlesen</button><button class="btn primary" onclick="showStockItem()">+ Artikel</button></div>` : '') + `<div id="entryForm"></div>${lazyBox(z, 'stock', d => `<section class="card"><input class="search" id="stockq" placeholder="Artikel oder Lagerplatz suchen" value="${esc(stockSearch)}" oninput="stockSearch=this.value;filterRows(this,'#stockrows .row')"><div id="stockrows">${[...d.items].sort((a, b) => low(b) - low(a) || a.name.localeCompare(b.name)).map(i => `<div class="row" data-q="${esc((i.name + ' ' + (i.lagerplatz || '')).toLowerCase())}" ${stockSearch && !(i.name + ' ' + (i.lagerplatz || '')).toLowerCase().includes(stockSearch.toLowerCase()) ? 'hidden' : ''}><div><b>${esc(i.name)}</b><small>${qty(i.bestand)} ${esc(i.einheit)}${i.mindest > 0 ? ' · mindestens ' + qty(i.mindest) : ''}${i.lagerplatz ? ' · ' + esc(i.lagerplatz) : ''}${i.lieferant ? ' · ' + esc(i.lieferant) : ''}</small></div><div class="btnrow">${low(i) ? '<span class="tag red">Knapp</span>' : ''}<button class="btn primary" onclick="stockForm('${esc(i.id)}','take')">Entnehmen</button><button class="btn" onclick="stockForm('${esc(i.id)}','count')">Zählen</button><button class="btn" onclick="stockForm('${esc(i.id)}','order')">Bestellen</button></div></div>`).join('') || '<div class="empty">Noch keine Artikel angelegt.</div>'}</div></section>
+  return head(tr('stock'), 'Entnehmen, zählen, nachbestellen', canDelete() ? `<div class="btnrow"><button class="btn" onclick="go('mhd')">Haltbarkeit</button><button class="btn" onclick="Imp.kind='lager';Imp.rows=Imp.res=null;go('import')">Liste einlesen</button><button class="btn primary" onclick="showStockItem()">+ Artikel</button></div>` : '') + `<div id="entryForm"></div>${lazyBox(z, 'stock', d => `<section class="card"><input class="search" id="stockq" placeholder="Artikel oder Lagerplatz suchen" value="${esc(stockSearch)}" oninput="stockSearch=this.value;filterRows(this,'#stockrows .row')"><div id="stockrows">${[...d.items].sort((a, b) => low(b) - low(a) || a.name.localeCompare(b.name)).map(i => `<div class="row" data-q="${esc((i.name + ' ' + (i.lagerplatz || '')).toLowerCase())}" ${stockSearch && !(i.name + ' ' + (i.lagerplatz || '')).toLowerCase().includes(stockSearch.toLowerCase()) ? 'hidden' : ''}><div><b>${esc(i.name)}</b><small>${qty(i.bestand)} ${esc(i.einheit)}${i.mindest > 0 ? ' · mindestens ' + qty(i.mindest) : ''}${i.lagerplatz ? ' · ' + esc(i.lagerplatz) : ''}${i.lieferant ? ' · ' + esc(i.lieferant) : ''}</small></div><div class="btnrow">${low(i) ? '<span class="tag red">Knapp</span>' : ''}<button class="btn primary" onclick="stockForm('${esc(i.id)}','take')">Entnehmen</button><button class="btn" onclick="stockForm('${esc(i.id)}','count')">Zählen</button><button class="btn" onclick="stockForm('${esc(i.id)}','order')">Bestellen</button></div></div>`).join('') || '<div class="empty">Noch keine Artikel angelegt.</div>'}</div></section>
     <section class="card gap"><h2>Offene Bestellungen</h2>${d.orders.map(o => `<div class="row"><div><b>${esc(o.lieferanten?.name || 'Ohne Lieferant')}</b><small>${o.positionen.map(p => `${qty(p.menge)} ${esc(p.einheit || '')} ${esc(p.name)}`).join(', ')}</small></div><div class="btnrow"><span class="tag">${o.status === 'entwurf' ? 'Entwurf' : 'Bestellt'}</span>${canDelete() || (S.role === 'staff' && mayBook()) ? (o.status === 'entwurf' ? `${o.lieferanten?.email ? `<button class="btn" onclick="mailOrder('${esc(o.id)}')">In E-Mail öffnen</button>` : ''}<button class="btn primary" onclick="orderSent('${esc(o.id)}')">Ist bestellt</button>` : `<button class="btn primary" onclick="orderIn('${esc(o.id)}')">Ware ist da</button>`) : ''}</div></div>`).join('') || '<div class="empty">Keine offenen Bestellungen</div>'}</section>`)}`;
 }
 function filterRows(el, sel) { const q = el.value.toLowerCase(); document.querySelectorAll(sel).forEach(r => r.hidden = !!q && !r.dataset.q.includes(q)); }
@@ -1537,8 +1558,53 @@ function clockPage() {
   const pad = stampPad();
   if (!may('team')) return head(tr('clock'), esc(S.property)) + pad;
   const z = need('times');
-  return head(tr('clock'), esc(S.property)) + `<div class="grid"><div class="s5">${pad}</div><section class="card s7"><h2>Diese Woche</h2>${lazyBox(z, 'times', d => d.emp.filter(e => e.active || d.times.some(t => t.employee_id === e.id)).map(e => { const w = workedMin(d.times.filter(t => t.employee_id === e.id)); return `<div class="row"><div><b>${esc(e.full_name)}</b><small>${Math.floor(w.min / 60)} Std. ${w.min % 60} Min.${e.wochenstunden ? ' von ' + qty(e.wochenstunden) + ' Std.' : ''}</small></div><span class="tag ${w.since ? 'green' : ''}">${w.since ? 'Da seit ' + fmt(w.since).split(', ').pop() : 'Nicht da'}</span></div>`; }).join('') || '<div class="empty">Noch keine Mitarbeiter mit PIN. Anlegen unter „Mitarbeiter“.</div>')}<p class="muted">Pausen und Korrekturen pflegst du in GuestFlow. <button class="linkbtn" onclick="openGf('personal')">Öffnen</button></p></section></div>`;
+  return head(tr('clock'), esc(S.property)) + nichtDaKarte() + (z.data ? maKarte(z.data) : '') + `<div class="grid gap noprint"><div class="s5">${pad}</div><section class="card s7"><h2>Diese Woche</h2>${lazyBox(z, 'times', d => d.emp.filter(e => e.active || d.times.some(t => t.employee_id === e.id)).map(e => { const w = workedMin(d.times.filter(t => t.employee_id === e.id)); return `<div class="row"><div><b>${esc(e.full_name)}</b><small>${Math.floor(w.min / 60)} Std. ${w.min % 60} Min.${e.wochenstunden ? ' von ' + qty(e.wochenstunden) + ' Std.' : ''}</small></div><span class="tag ${w.since ? 'green' : ''}">${w.since ? 'Da seit ' + fmt(w.since).split(', ').pop() : 'Nicht da'}</span></div>`; }).join('') || '<div class="empty">Noch keine Mitarbeiter mit PIN. </div>')}${canDelete() ? '<button class="btn" onclick="go(\'zettel\')">Stundenzettel und Zeiten nachtragen</button>' : ''}</section></div>`;
 }
+// ---------- v28: Mitarbeiter und Stempel-Codes direkt bei der Stempeluhr. Codes erzeugt der Server, sie sind nur einmal lesbar und werden nirgends gespeichert.
+const Codes = { H: '', l: [], busy: false };
+const codeVon = id => Codes.H === S.hotelId ? Codes.l.find(x => x.id === id) : null;
+async function personCall(body) { const { data, error } = await sbClient().functions.invoke('hb-person', { body: { hotelId: S.hotelId, ...body } }); if (error) { let m = ''; try { m = (await error.context.json()).error; } catch {} throw Error(m || 'Keine Verbindung. Bitte noch einmal versuchen.'); } return data; }
+function maDaten(l) { if (Codes.H !== S.hotelId) Object.assign(Codes, { H: S.hotelId, l: [] }); l.forEach(x => { Codes.l = Codes.l.filter(y => y.id !== x.id); Codes.l.push(x); }); ['team', 'crew'].forEach(k => delete Lazy[k]); formTouched = false; }
+function maKarte(d) {
+  if (!canDelete()) return '';
+  const an = d.emp.filter(e => e.active).sort((a, b) => a.full_name.localeCompare(b.full_name, 'de', { numeric: true })), aus = d.emp.filter(e => !e.active), neu = an.filter(e => codeVon(e.id)), b = Codes.busy ? 'disabled' : '';
+  return `${neu.length ? `<section class="card papersheet codes"><h2>${neu.length === 1 ? 'Neuer Stempel-Code' : neu.length + ' neue Stempel-Codes'}</h2><p class="noprint"><b>Bitte jetzt drucken.</b> Die Codes sind nur zu sehen, bis du „Fertig“ drückst oder HausPilot schließt. Danach hilft nur ein neuer Code.</p><div class="scroll"><table class="paper"><thead><tr><th>Mitarbeiter</th><th>Code</th><th>Name / Unterschrift</th></tr></thead><tbody>${neu.map(e => `<tr><td data-cn="${esc(e.id)}">${esc(e.full_name)}</td><td><b class="code">${esc(codeVon(e.id).pin)}</b></td><td></td></tr>`).join('')}</tbody></table></div><div class="btnrow noprint"><button class="btn primary" onclick="window.print()">Drucken</button><button class="btn" onclick="maFertig()">Fertig</button></div></section>` : ''}
+  <section class="card gap noprint" id="ma"><h2>Mitarbeiter und Codes</h2>${an.length ? '<p class="muted">Name antippen, ändern, fertig. Er wird sofort gespeichert, der Code bleibt gleich.</p>' : `<p>Noch keine Mitarbeiter. Lege gleich 20 Zugänge mit 6-stelligem Code an und trage die Namen später ein.</p>`}
+    <div class="btnrow gapb">${an.length ? '' : `<button class="btn primary" ${b} onclick="maViele(20)">20 Zugänge mit Code anlegen</button>`}<button class="btn ${an.length ? 'primary' : ''}" ${b} onclick="maNeu()">+ Mitarbeiter</button>${an.length ? `<button class="btn" ${b} onclick="maMehr()">Mehrere anlegen</button>` : ''}</div><div id="entryForm"></div>
+    ${an.map(e => `<form class="row marow" onsubmit="event.preventDefault();this.name1.blur()"><input name="name1" maxlength="80" aria-label="Name" value="${esc(e.full_name)}" onchange="maName('${esc(e.id)}',this)"><div class="btnrow"><button type="button" class="btn" ${b} onclick="maCode('${esc(e.id)}')">Neuer Code</button><button type="button" class="btn danger" ${b} onclick="maWeg('${esc(e.id)}')">Löschen</button></div></form>`).join('')}
+    ${aus.length ? `<details><summary>Ausgeschieden (${aus.length})</summary><p class="muted">Der Code ist gesperrt. Gestempelte Zeiten bleiben erhalten.</p>${aus.map(e => `<div class="row"><b>${esc(e.full_name)}</b><button class="btn" onclick="maZurueck('${esc(e.id)}')">Wieder aktivieren</button></div>`).join('')}</details>` : ''}</section>`;
+}
+function maFertig() { if (!confirm('Hast du die Codes gedruckt oder aufgeschrieben? Danach sind sie nicht mehr zu sehen.')) return; Codes.l = []; render(); }
+function maNeu() { openForm(fld('Vor- und Nachname', '<input name="name" required maxlength="80">', 'wide'), 'maNeuOk(event)'); }
+function maMehr() { openForm(fld('Wie viele Zugänge?', '<input name="n" type="number" min="1" max="50" value="5" required>'), 'maMehrOk(event)'); }
+async function maNeuOk(e) { const f = formVals(e); await maAnlegen([f.name], busyForm(e)); }
+async function maMehrOk(e) { const f = formVals(e); await maViele(Math.min(50, Math.max(1, +f.n || 1)), busyForm(e)); }
+async function maViele(n, done) { const da = new Set((Lazy.times?.data?.emp || []).map(e => e.full_name.toLowerCase())), l = []; for (let i = 1; l.length < n; i++) if (!da.has('mitarbeiter ' + i)) l.push('Mitarbeiter ' + i); await maAnlegen(l, done); }
+async function maAnlegen(namen, done) {
+  if (Codes.busy) return; let gut = false; Codes.busy = true; if (!done) render();
+  try { const H = S.hotelId, d = await personCall({ action: 'anlegen', personen: namen }); if (H !== S.hotelId) return; if (!d.neu.length) { toast('Diesen Namen gibt es schon. Bitte einen anderen eintragen.'); return; } gut = true; maDaten(d.neu); addAudit(d.neu.length === 1 ? `Mitarbeiter angelegt: ${d.neu[0].name}` : `${d.neu.length} Stempel-Zugänge angelegt`); document.querySelector('#entryForm form')?.remove(); toast(d.neu.length === 1 ? 'Angelegt. Der Code steht oben.' : `${d.neu.length} Zugänge angelegt. Bitte die Codes drucken.`); await refresh('times'); window.scrollTo(0, 0); }
+  catch (x) { toast(x.message); delete Lazy.times; } finally { Codes.busy = false; if (gut || !done) render(); else done(); }
+}
+async function maName(id, el) {
+  const e = Lazy.times?.data?.emp.find(x => x.id === id), n = el.value.trim(); if (!e) return; if (!n) { el.value = e.full_name; formTouched = false; return; } if (n === e.full_name) { formTouched = false; return; }
+  let r; try { r = await sbClient().from('employees').update({ full_name: n }).eq('id', id).select('id'); } catch (x) { r = { error: x }; }
+  if (r.error || !r.data?.length) { toast('Name nicht gespeichert. Bitte noch einmal versuchen.'); el.value = e.full_name; formTouched = false; return; }
+  const alt = e.full_name; e.full_name = n; ['team', 'crew'].forEach(k => delete Lazy[k]); formTouched = false; const c = document.querySelector(`[data-cn="${CSS.escape(id)}"]`); if (c) c.textContent = n; addAudit(`Mitarbeiter umbenannt: ${alt} → ${n}`); toast('Name gespeichert');
+}
+async function maCode(id) {
+  const e = Lazy.times?.data?.emp.find(x => x.id === id); if (!e || Codes.busy || !confirm(`Neuen Code für ${e.full_name} erzeugen? Der alte gilt dann nicht mehr.`)) return; Codes.busy = true;
+  try { const d = await personCall({ action: 'code', employeeId: id }); maDaten([{ id, pin: d.pin }]); addAudit(`Neuer Stempel-Code: ${e.full_name}`); toast('Der neue Code steht oben.'); window.scrollTo(0, 0); } catch (x) { toast(x.message); } Codes.busy = false; render();
+}
+async function maWeg(id) {
+  const e = Lazy.times?.data?.emp.find(x => x.id === id); if (!e || !await loeschOk(`${e.full_name} löschen? Der Code gilt sofort nicht mehr. Gibt es schon gestempelte Zeiten oder Nachweise, bleiben sie erhalten und die Person steht unter „Ausgeschieden“.`)) return;
+  const c = sbClient(); let weg = false; try {
+    const q = await Promise.all(['time_entries', 'schulungen', 'abwesenheiten', 'stundenkonto_korrekturen'].map(t => c.from(t).select('employee_id').eq('employee_id', id).limit(1))); q.forEach(r => { if (r.error) throw r.error; });
+    if (!q.some(r => r.data.length)) { const r = await c.from('employees').delete().eq('id', id); if (r.error && r.error.code !== '23503') throw r.error; weg = !r.error; }
+    if (!weg) { const r = await c.from('employees').update({ active: false }).eq('id', id).select('id'); if (r.error || !r.data.length) throw r.error || Error(); }
+  } catch { toast('Nicht gelöscht. Bitte die Verbindung prüfen und noch einmal versuchen.'); return; }
+  Codes.l = Codes.l.filter(x => x.id !== id); maDaten([]); addAudit(`Mitarbeiter ${weg ? 'gelöscht' : 'ausgeschieden'}: ${e.full_name}`); toast(weg ? 'Gelöscht' : 'Ausgeschieden. Die gestempelten Zeiten bleiben gespeichert.'); await refresh('times'); render();
+}
+async function maZurueck(id) { if (await act(c => c.from('employees').update({ active: true }).eq('id', id).select('id'), 'Wieder aktiv, der alte Code gilt wieder.', 'times')) delete Lazy.team; }
 function padKey(k) { const p = document.getElementById('pin'); p.value = k === 'C' ? '' : k === '⌫' ? p.value.slice(0, -1) : (p.value + k).slice(0, 6); }
 async function stamp(e) {
   e.preventDefault(); const p = document.getElementById('pin'), pin = p.value, out = document.getElementById('stampMsg'), b = e.target.querySelector('.primary'); p.value = ''; b.disabled = true; let text, ok = false;
@@ -1889,7 +1955,7 @@ function qrPage() {
 const PUSHK = () => [
   ...(S.role === 'owner' || buero() ? TEAMS : [S.staffTeam]).map(t => ['hb_aufgabe:' + t, 'Neue Aufgaben: ' + t]),
   ...(may('complaints') ? [['hb_beschwerde', 'Neue Beschwerden']] : []), ...(may('resto') ? [['hb_reservierung', 'Neue Tischreservierungen']] : []),
-  ...(may('orders') ? [['bestellung', 'Bestellungen aus der Gäste-App']] : []), ...(may('wishes') || S.staffTeam === 'Housekeeping' ? [['gaestewunsch', 'Gästewünsche']] : []), ...(may('service') ? [['mangel', 'Gemeldete Mängel']] : []), ['sos', 'SOS-Notrufe von Gästen'], ['hb_dienst', 'Anfragen zum Einspringen'], ...(['admin', 'reception'].includes(Cloud.profile?.role) ? [['hb_dienst_leitung', 'Freie Schichten und Zusagen']] : [])
+  ...(may('orders') ? [['bestellung', 'Bestellungen aus der Gäste-App']] : []), ...(may('wishes') || S.staffTeam === 'Housekeeping' ? [['gaestewunsch', 'Gästewünsche']] : []), ...(may('service') ? [['mangel', 'Gemeldete Mängel']] : []), ['sos', 'SOS-Notrufe von Gästen'], ['hb_dienst', 'Anfragen zum Einspringen'], ...(['admin', 'reception'].includes(Cloud.profile?.role) ? [['hb_dienst_leitung', 'Freie Schichten und Zusagen'], ['hb_nicht_da', 'Jemand hat Dienst und ist nicht eingestempelt']] : []), ...(may('mhd') ? [['hb_mhd', 'Ware läuft bald ab (morgens)']] : []), ...(Cloud.profile?.role === 'admin' ? [['hb_woche', 'Wochenbericht am Montag']] : [])
 ];
 const pushSub = async () => { const r = await Promise.race([navigator.serviceWorker.ready, new Promise((_, n) => setTimeout(() => n(Error('Bitte die App neu laden und noch einmal versuchen.')), 6000))]); return [r, await r.pushManager.getSubscription()]; };
 LOAD.push = async (c, H) => {
@@ -2548,7 +2614,7 @@ async function scFlush() {
   if (ScQ.busy || !cloudUp()) return; ScQ.busy = true; let got = false;
   try {
     for (let j; (j = scWait().at(-1));) {
-      let r; try { r = await Promise.race([j.k === 'temp' ? sbClient().from('haccp_eintraege').insert({ ...j.row, id: j.ref, hotel_id: j.hotel, created_at: j.at }) : sbClient().rpc('hb_scan_buchen', { p_hotel: j.hotel, p_ref: j.ref, p_art: j.art, p_item: j.item, p_menge: j.menge, p_barcode: j.code || null, p_platz: j.platz || null }), new Promise((_, n) => setTimeout(() => n(Error('network timeout')), 12000))]); } catch (e) { r = { error: e }; }
+      let r; try { r = await Promise.race([j.k === 'mhd' ? sbClient().from('hb_mhd').insert({ ...j.row, id: j.ref, hotel_id: j.hotel }) : j.k === 'temp' ? sbClient().from('haccp_eintraege').insert({ ...j.row, id: j.ref, hotel_id: j.hotel, created_at: j.at }) : sbClient().rpc('hb_scan_buchen', { p_hotel: j.hotel, p_ref: j.ref, p_art: j.art, p_item: j.item, p_menge: j.menge, p_barcode: j.code || null, p_platz: j.platz || null }), new Promise((_, n) => setTimeout(() => n(Error('network timeout')), 12000))]); } catch (e) { r = { error: e }; }
       const m = r.error?.message || '';
       if (r.error && (/fetch|network|load failed|jwt/i.test(m) || !navigator.onLine)) break;
       if (r.error && r.error.code !== '23505') { j.st = 'fehler'; j.err = /row-level|permission/i.test(m) ? 'Dafür fehlt die Berechtigung.' : m; beep(false); toast(`${j.name}: ${j.err}`); }
@@ -2556,7 +2622,7 @@ async function scFlush() {
       got = true; scqSave();
     }
   } finally { ScQ.busy = false; }
-  if (got && !scWait().length) { ['stock', 'haccp'].forEach(k => { if (Lazy[k]?.data) refresh(k); }); }
+  if (got && !scWait().length) { ['stock', 'haccp', 'mhd'].forEach(k => { if (Lazy[k]?.data) refresh(k); }); }
   if (['scanner', 'haccp'].includes(S.page) && !document.querySelector('#entryForm form') && document.activeElement?.id !== 'scanq') render();
 }
 addEventListener('online', () => scFlush()); setInterval(() => { if (scWait().length) scFlush(); }, 15000);
@@ -2598,7 +2664,7 @@ async function scanned(raw, alt = '') {
 // Beim nächsten Scan wird der vorige Artikel mitgespeichert
 function scLeave() { const i = scItem(); if (!i) return true; if (Sc.val === '' || Sc.val === '-') { toast(`${i.name}: nicht gespeichert, weil keine Menge da steht.`); Sc.item = null; return true; } return scSave(true); }
 const cntToday = i => i.zuletzt_gezaehlt && Date.now() - new Date(i.zuletzt_gezaehlt) < 12 * 3600e3;
-function scPick(id) { const i = scItems().find(x => x.id === id); if (!i) return; Sc.item = id; Sc.neu = ''; Sc.q = ''; Sc.dazu = Sc.mode === 'inventur' && cntToday(i) && !!Sc.platz && same(i.lagerplatz || '') !== same(Sc.platz); Sc.val = Sc.mode === 'inventur' ? '' : Sc.mode === 'bestellen' ? qty(i.bestellmenge ?? Math.max(i.mindest * 2 - i.bestand, 1)).replace(/\./g, '') : '1'; Sc.preset = true; render(); document.getElementById('scmain')?.scrollIntoView({ block: 'nearest' }); }
+function scPick(id) { const i = scItems().find(x => x.id === id); if (!i) return; Sc.item = id; Sc.mhd = ''; Sc.neu = ''; Sc.q = ''; Sc.dazu = Sc.mode === 'inventur' && cntToday(i) && !!Sc.platz && same(i.lagerplatz || '') !== same(Sc.platz); Sc.val = Sc.mode === 'inventur' ? '' : Sc.mode === 'bestellen' ? qty(i.bestellmenge ?? Math.max(i.mindest * 2 - i.bestand, 1)).replace(/\./g, '') : '1'; Sc.preset = true; render(); document.getElementById('scmain')?.scrollIntoView({ block: 'nearest' }); }
 function scMode(m) { if (!scLeave()) return; Sc.mode = m; Sc.item = null; Sc.neu = ''; render(); }
 function numKey(k) {
   const o = S.page === 'haccp' ? Ms : Sc; let v = o.preset && k !== '±' && k !== '⌫' ? '' : o.val; o.preset = false;
@@ -2612,14 +2678,15 @@ function scSave(quiet) {
   if (Sc.mode === 'entnahme' && n > i.bestand && navigator.onLine) { beep(false); toast(`Laut Bestand sind nur ${qty(i.bestand)} ${i.einheit} da. Bitte zuerst zählen.`); return false; }
   const add = Sc.mode === 'inventur' && Sc.dazu, menge = Math.round((add ? i.bestand + n : n) * 100) / 100;
   scPush({ art: Sc.mode, item: i.id, name: i.name, einheit: i.einheit, menge, platz: Sc.mode === 'inventur' && !add ? Sc.platz : '' });
+  if (Sc.mode === 'eingang' && Sc.mhd) { scPush({ k: 'mhd', name: i.name, row: { item_id: i.id, name: i.name.slice(0, 100), menge: n, einheit: i.einheit.slice(0, 20), mhd: Sc.mhd } }); Sc.mhd = ''; }
   if (Sc.mode === 'inventur') { i.bestand = menge; i.zuletzt_gezaehlt = nowIso(); if (Sc.platz && !add) i.lagerplatz = Sc.platz; } else if (Sc.mode === 'eingang') i.bestand += n; else if (Sc.mode === 'entnahme') i.bestand = Math.max(0, i.bestand - n);
   Sc.item = null; Sc.val = ''; if (!quiet) { beep(); render(); } return true;
 }
 function scannerPage() {
   const z = need('stock'), pz = need('plaetze'), i = scItem(), m = SCMODE[Sc.mode], d = z.data;
-  const log = ScQ.list.filter(j => j.k !== 'temp' && j.art !== 'code' && j.hotel === S.hotelId).slice(0, 12);
+  const log = ScQ.list.filter(j => !j.k && j.art !== 'code' && j.hotel === S.hotelId).slice(0, 12);
   const main = () => {
-    if (i) return `<section class="card scmain" id="scmain"><h2>${esc(i.name)}</h2><p class="muted">Bestand ${qty(i.bestand)} ${esc(i.einheit)}${i.mindest > 0 ? ` · mindestens ${qty(i.mindest)}` : ''}${i.lagerplatz ? ' · ' + esc(i.lagerplatz) : ''}${i.lieferant ? ' · ' + esc(i.lieferant) : ''}</p>${Sc.mode === 'inventur' && cntToday(i) ? `<div class="notice amber">Heute schon gezählt: ${qty(i.bestand)} ${esc(i.einheit)}.<div class="btnrow"><button class="btn ${Sc.dazu ? 'primary' : ''}" onclick="Sc.dazu=true;render()">Dazuzählen</button><button class="btn ${Sc.dazu ? '' : 'primary'}" onclick="Sc.dazu=false;render()">Ersetzen</button></div></div>` : ''}<p><b>${m[2]}</b></p>${numPad(false, i.einheit)}<div class="btnrow scbtns"><button class="btn primary big" onclick="scSave()">${m[1]}</button><button class="btn big" onclick="Sc.item=null;render()">Abbrechen</button></div><p class="muted">Du kannst auch gleich den nächsten Artikel scannen, dann wird dieser gespeichert. Denselben noch einmal scannen zählt eins dazu.</p></section>`;
+    if (i) return `<section class="card scmain" id="scmain"><h2>${esc(i.name)}</h2><p class="muted">Bestand ${qty(i.bestand)} ${esc(i.einheit)}${i.mindest > 0 ? ` · mindestens ${qty(i.mindest)}` : ''}${i.lagerplatz ? ' · ' + esc(i.lagerplatz) : ''}${i.lieferant ? ' · ' + esc(i.lieferant) : ''}</p>${Sc.mode === 'inventur' && cntToday(i) ? `<div class="notice amber">Heute schon gezählt: ${qty(i.bestand)} ${esc(i.einheit)}.<div class="btnrow"><button class="btn ${Sc.dazu ? 'primary' : ''}" onclick="Sc.dazu=true;render()">Dazuzählen</button><button class="btn ${Sc.dazu ? '' : 'primary'}" onclick="Sc.dazu=false;render()">Ersetzen</button></div></div>` : ''}<p><b>${m[2]}</b></p>${numPad(false, i.einheit)}${Sc.mode === 'eingang' ? `<div class="field mhdin"><label>Haltbar bis (freiwillig)</label><input type="date" value="${esc(Sc.mhd || '')}" onchange="Sc.mhd=this.value;this.blur()"></div>` : ''}<div class="btnrow scbtns"><button class="btn primary big" onclick="scSave()">${m[1]}</button><button class="btn big" onclick="Sc.item=null;render()">Abbrechen</button></div><p class="muted">Du kannst auch gleich den nächsten Artikel scannen, dann wird dieser gespeichert. Denselben noch einmal scannen zählt eins dazu.</p></section>`;
     if (Sc.neu) return `<section class="card scmain highlight" id="scmain"><h2>Neuer Barcode</h2><p>${esc(Sc.neu)}</p><p class="muted">Zu welchem Artikel gehört er? Das musst du nur einmal machen.</p>${scSearch(x => `scAssign('${esc(x.id)}')`, 'Zuordnen')}<div class="btnrow"><button class="btn primary" onclick="scNew()">Neuen Artikel anlegen</button><button class="btn" onclick="Sc.neu='';render()">Abbrechen</button></div></section>`;
     return `<section class="card scmain" id="scmain"><div class="scready"><span class="scdot"></span><div><h2>Bereit zum Scannen</h2><p class="muted">${Sc.mode === 'inventur' ? 'Zuerst den Lagerplatz scannen, dann die Artikel.' : 'Einfach den Artikel scannen.'} Kein Feld antippen.</p></div></div>${'BarcodeDetector' in window ? `<button class="btn" onclick="camScan()">${Sc.cam ? 'Kamera aus' : 'Mit der Kamera scannen'}</button><video id="camv" class="cam" playsinline muted ${Sc.cam ? '' : 'hidden'}></video>` : ''}${scSearch(x => `scPick('${esc(x.id)}')`, 'Auswählen')}</section>`;
   };
@@ -2777,6 +2844,127 @@ function v17Alerts() {
   const out = [], h = new Date().getHours();
   if (may('haccp') && h >= 11) { const n = (fresh('haccp', 300000).data || []).filter(p => p.offen && (!p.erledigt || h >= 18)).length; if (n) out.push({ level: h >= 15 ? 'red' : 'amber', title: `Temperaturen offen: ${cnt(n, 'Messung', 'Messungen')}`, text: 'Heute noch eintragen', go: 'haccp' }); }
   if (canDelete() && may('schulung')) { const d = fresh('schulung', 600000).data; trData(); if (d && window.SCHULUNG) { const p = d.personen.filter(x => trFor(x.id).some(t => trStand(x.id, t.id).c === 'red')); if (p.length) out.push({ level: 'amber', title: `Schulungen fällig bei ${cnt(p.length, 'Person', 'Personen')}`, text: listDe(p.slice(0, 4).map(x => x.name)) + (p.length > 4 ? ' …' : ''), go: 'schulung' }); } }
+  return out;
+}
+
+// ================================================================
+// v30: Stundenzettel, Wochenbericht, Alarm „nicht da“, Haltbarkeit und Verlust
+// ================================================================
+const hStd = m => (m / 60).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), uhr = d => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }), tagLang = s => new Date(s + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' });
+// ---------- Stundenzettel
+const Zt = { mon: '', wer: '', alle: false };
+const zPause = () => { try { return localStorage.getItem('hb-zettel-pause') === '1'; } catch { return false; } };
+LOAD.zettel = async (c, H, m) => must(await c.rpc('hb_stundenzettel', { p_hotel: H, p_monat: m + '-01' }));
+// Eine Schicht zählt zu dem Tag, an dem sie beginnt. Fehlt das Ausstempeln, zählt sie nicht und wird rot angezeigt.
+function zettelRechnen(d, abzug) {
+  const mon = d.von.slice(0, 7), ft = new Set(d.feiertage);
+  return d.leute.map(p => {
+    const l = d.stempel.filter(x => x[1] === p.id), tage = new Map(), T = k => { if (!tage.has(k)) tage.set(k, { tag: k, teile: [], offen: [], min: 0, pause: 0, auto: 0, nacht: 0, so: 0, ft: 0 }); return tage.get(k); }; let vor = null;
+    l.forEach((x, i) => {
+      if (x[2] !== 'in') return; const a = new Date(x[3]), n = l[i + 1], b = n?.[2] === 'out' ? new Date(n[3]) : null; let k = ymd(a);
+      if (!b || b - a >= 16 * 3600e3) { if (Date.now() - a > 16 * 3600e3 || n) T(k).offen.push({ id: x[0], von: a }); else T(k).laeuft = a; vor = null; return; }
+      if (vor && vor.k !== k && a - vor.b < 3 * 3600e3) k = vor.k; const t = T(k); if (vor?.k === k) t.pause += Math.round((a - vor.b) / 6e4); t.teile.push([a, b]); vor = { k, b };
+      const min = Math.round((b - a) / 6e4); t.min += min; for (let j = 0; j < min; j++) { const z = new Date(+a + j * 6e4), h = z.getHours(); if (h >= 20 || h < 6) t.nacht++; if (ft.has(ymd(z))) t.ft++; else if (z.getDay() === 0) t.so++; }
+    });
+    d.abw.filter(x => x[0] === p.id).forEach(x => { T(x[1]).abw = x[2]; T(x[1]).halb = x[3]; });
+    const L = [...tage.values()].filter(t => t.tag.startsWith(mon)).sort((a, b) => a.tag.localeCompare(b.tag)); L.forEach(t => { const soll = t.min > 540 ? 45 : t.min > 360 ? 30 : 0; t.fehlt = Math.max(0, soll - t.pause); if (abzug) { t.auto = t.fehlt; t.min -= t.auto; } });
+    const s = k => L.reduce((n, t) => n + t[k], 0), ab = a => L.reduce((n, t) => n + (t.abw === a ? t.halb ? .5 : 1 : 0), 0);
+    return { ...p, tage: L, n: L.filter(t => t.teile.length).length, min: s('min'), nacht: s('nacht'), so: s('so'), ft: s('ft'), urlaub: ab('urlaub'), krank: ab('krank'), offen: L.reduce((n, t) => n + t.offen.length, 0), ohnePause: L.filter(t => t.fehlt && !abzug).length };
+  });
+}
+const zMon = () => Zt.mon || ymd().slice(0, 7), zName = m => new Date(m + '-15T12:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+function zettelPage() {
+  if (!isAdmin()) return nurChef(); const m = zMon(), key = 'zettel|' + m;
+  return head(tr('zettel'), `${esc(S.property)} · ${zName(m)}`, `<div class="btnrow noprint"><input type="month" class="mini" aria-label="Monat" value="${m}" max="${ymd().slice(0, 7)}" onchange="if(this.value){Zt.mon=this.value;render()}"><button class="btn" onclick="zCsv()">Liste fürs Lohnbüro</button><button class="btn" onclick="zCsv(true)">Alle Tage</button><button class="btn primary" onclick="zDruck()">Alle drucken</button></div>`) + `<div id="entryForm"></div>` + lazyBox(need(key), key, d => {
+    const ab = zPause(), L = zettelRechnen(d, ab), off = L.reduce((n, p) => n + p.offen, 0), one = L.find(p => p.id === Zt.wer), op = L.filter(p => p.ohnePause);
+    if (!L.length) return '<div class="empty">Noch keine Mitarbeiter. Lege sie unter „Stempeluhr“ an.</div>';
+    return `${m === ymd().slice(0, 7) ? '<div class="notice amber noprint">Der Monat läuft noch. Gib die Liste erst nach dem letzten Tag weiter.</div>' : ''}${off ? `<div class="notice red noprint">${off}× wurde nicht ausgestempelt. Diese Schichten zählen erst, wenn du das Ende nachträgst.</div>` : ''}${op.length ? `<div class="notice amber noprint">Bei ${cnt(op.length, 'Person', 'Personen')} fehlt an manchen Tagen die gestempelte Pause: ${esc(listDe(op.slice(0, 4).map(p => p.name)))}.</div>` : ''}
+    <section class="card"><h2>Übersicht ${zName(m)}</h2><div class="scroll"><table class="paper"><thead><tr><th>Name</th><th class="r">Tage</th><th class="r">Stunden</th><th class="r">Nacht 20–6</th><th class="r">Sonntag</th><th class="r">Feiertag</th><th class="r">Urlaub</th><th class="r">Krank</th></tr></thead><tbody>${L.map(p => `<tr class="${p.offen ? 'badrow' : ''}"><td><button class="linkbtn" onclick="Zt.wer='${esc(p.id)}';render()">${esc(p.name)}</button></td><td class="r">${p.n}</td><td class="r"><b>${hStd(p.min)}</b></td><td class="r">${hStd(p.nacht)}</td><td class="r">${hStd(p.so)}</td><td class="r">${hStd(p.ft)}</td><td class="r">${qty(p.urlaub)}</td><td class="r">${qty(p.krank)}</td></tr>`).join('')}</tbody></table></div><label class="check noprint"><input type="checkbox" ${ab ? 'checked' : ''} onchange="zPauseAn(this.checked)"> Gesetzliche Pause abziehen, wenn keine gestempelt wurde (30 Minuten über 6 Stunden, 45 über 9)</label><p class="muted">${ab ? 'Fehlende Pausen sind abgezogen. Das ist nur richtig, wenn die Pause wirklich genommen wurde.' : 'Es zählt genau, was gestempelt wurde.'} Nacht, Sonntag und Feiertag stecken schon in den Stunden und sind ohne Pausenabzug. Feiertage in Hessen.</p></section>
+    ${(Zt.alle ? L.filter(p => p.tage.length) : one ? [one] : []).map(p => zBlatt(p, m)).join('') || (Zt.alle ? '' : '<p class="muted noprint">Tippe auf einen Namen, um die einzelnen Tage zu sehen.</p>')}`; });
+}
+function zBlatt(p, m) {
+  return `<section class="card gap zblatt"><h2>${esc(p.name)} · ${zName(m)}</h2><div class="btnrow noprint gapb"><button class="btn" onclick="zNeu('${esc(p.id)}')">+ Zeit nachtragen</button></div><div class="scroll"><table class="paper"><thead><tr><th>Tag</th><th>Beginn</th><th>Ende</th><th class="r">Pause</th><th class="r">Stunden</th><th>Bemerkung</th></tr></thead><tbody>${p.tage.map(t => `<tr class="${t.offen.length ? 'badrow' : ''}"><td>${tagLang(t.tag)}</td><td>${t.teile.length ? uhr(t.teile[0][0]) : t.offen.length ? uhr(t.offen[0].von) : t.laeuft ? uhr(t.laeuft) : ''}</td><td>${t.teile.length ? uhr(t.teile.at(-1)[1]) : ''}</td><td class="r">${t.teile.length ? t.pause + t.auto + ' Min.' + (t.auto ? '*' : '') : ''}</td><td class="r">${t.teile.length ? hStd(t.min) : ''}</td><td>${[t.abw && cap(t.abw) + (t.halb ? ' (halber Tag)' : ''), t.laeuft && 'arbeitet gerade'].filter(Boolean).map(esc).join(', ')}${t.offen.map(o => `<span class="txt-red">Ende fehlt (Beginn ${uhr(o.von)})</span> <button class="linkbtn noprint" onclick="zEnde('${esc(p.id)}','${esc(o.id)}','${o.von.toISOString()}')">Nachtragen</button>`).join(' ')}</td></tr>`).join('') || '<tr><td colspan="6">Nichts gestempelt</td></tr>'}</tbody><tfoot><tr><th colspan="4">Summe an ${cnt(p.n, 'Tag', 'Tagen')}</th><th class="r">${hStd(p.min)}</th><th></th></tr></tfoot></table></div>${p.tage.some(t => t.auto) ? '<p class="muted">* gesetzliche Pause abgezogen</p>' : ''}<p class="zsign">Datum, Unterschrift Mitarbeiter: ______________________ &nbsp; Leitung: ______________________</p></section>`;
+}
+function zPauseAn(an) { try { localStorage.setItem('hb-zettel-pause', an ? '1' : '0'); } catch {} render(); }
+function zDruck() { Zt.alle = true; render(); setTimeout(() => { window.print(); Zt.alle = false; render(); }, 60); }
+function zCsv(tage) {
+  const m = zMon(), d = Lazy['zettel|' + m]?.data; if (!d) return; const L = zettelRechnen(d, zPause()), off = L.reduce((n, p) => n + p.offen, 0); if (off && !confirm(`${off}× fehlt das Ausstempeln. Diese Stunden fehlen in der Liste. Trotzdem speichern?`)) return;
+  csvDownload(tage ? [['Name', 'Datum', 'Beginn', 'Ende', 'Pause Minuten', 'Stunden', 'Bemerkung'], ...L.flatMap(p => p.tage.map(t => [p.name, longDate(t.tag), t.teile.length ? uhr(t.teile[0][0]) : '', t.teile.length ? uhr(t.teile.at(-1)[1]) : '', t.teile.length ? t.pause + t.auto : '', t.teile.length ? hStd(t.min) : '', [t.abw && cap(t.abw), t.offen.length && 'Ende fehlt'].filter(Boolean).join(', ')]))] : [['Name', 'Monat', 'Arbeitstage', 'Stunden', 'davon Nacht 20-6 Uhr', 'davon Sonntag', 'davon Feiertag', 'Urlaubstage', 'Krankheitstage'], ...L.map(p => [p.name, m, p.n, hStd(p.min), hStd(p.nacht), hStd(p.so), hStd(p.ft), qty(p.urlaub), qty(p.krank)])], `stunden-${m}${tage ? '-tage' : ''}.csv`); addAudit(`Stundenliste ${m} gespeichert`);
+}
+const dtl = d => { const x = new Date(d); return ymd(x) + 'T' + x.toTimeString().slice(0, 5); };
+function zEnde(emp, id, von) { openForm(`<input type="hidden" name="emp" value="${emp}"><input type="hidden" name="in" value="${id}">` + fld(`Beginn war ${uhr(new Date(von))} Uhr. Wann war Schluss?`, `<input type="datetime-local" name="bis" required min="${dtl(von)}" max="${dtl(Date.now())}" value="${ymd(new Date(von))}T">`, 'wide'), 'zSave(event)'); }
+function zNeu(emp) { const p = (Lazy['zettel|' + zMon()]?.data?.leute || []).find(x => x.id === emp); openForm(`<input type="hidden" name="emp" value="${emp}">` + fld(`${esc(p?.name || '')}: gekommen`, `<input type="datetime-local" name="von" required max="${dtl(Date.now())}">`) + fld('Gegangen', `<input type="datetime-local" name="bis" required max="${dtl(Date.now())}">`), 'zSave(event)'); }
+async function zSave(e) {
+  const f = formVals(e), done = busyForm(e), m = zMon(), iso = v => v ? new Date(v).toISOString() : null, n = (Lazy['zettel|' + m]?.data?.leute || []).find(x => x.id === f.emp)?.name || '';
+  if (await act(async (c, H) => { const r = await c.rpc('hb_zeit_nachtragen', { p_hotel: H, p_emp: f.emp, p_bis: iso(f.bis), p_von: iso(f.von), p_in: f.in || null }); return r.error ? r : { data: true }; }, 'Zeit nachgetragen', 'zettel|' + m)) { addAudit(`Arbeitszeit nachgetragen: ${n}, ${f.von ? f.von.replace('T', ' ') + ' bis ' : 'Ende '}${f.bis.replace('T', ' ')}`); delete Lazy.times; } else done();
+}
+
+// ---------- Wochenbericht
+let wocheOff = -1;
+LOAD.woche = async (c, H, mo) => { const [a, b] = await Promise.all([c.rpc('hb_bericht', { p_hotel: H, p_von: mo, p_bis: plusDays(mo, 6) }), c.rpc('hb_bericht', { p_hotel: H, p_von: plusDays(mo, -7), p_bis: plusDays(mo, -1) })]); return { a: must(a), b: must(b) }; };
+function wochePage() {
+  if (!isAdmin()) return nurChef(); const mo = monday(wocheOff), key = 'woche|' + mo, z1 = n => (+n).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  return head(tr('woche'), `${esc(S.property)} · ${longDate(mo)} bis ${longDate(plusDays(mo, 6))}`, `<div class="btnrow noprint"><button class="btn" onclick="wocheOff--;render()">Vorige</button><button class="btn" ${wocheOff >= 0 ? 'disabled' : ''} onclick="wocheOff++;render()">Nächste</button><button class="btn" onclick="window.print()">${tr('print')}</button></div>`) + lazyBox(need(key), key, ({ a, b }) => {
+    const std = x => x.stunden.reduce((n, s) => n + +s.stunden, 0), occ = x => x.zimmer ? x.zimmernaechte / (x.zimmer * x.tage) * 100 : null, pc = x => x === null ? '—' : z1(x) + ' %', k = (l, v, w) => `<div class="kpi"><b>${v}</b><small>${l}</small><small>Vorwoche ${w}</small></div>`, row = (l, v, page, rot) => `<div class="row"><b>${page ? `<button class="linkbtn" onclick="go('${page}')">${l}</button>` : l}</b><span class="${rot ? 'txt-red' : ''}">${v}</span></div>`;
+    const kurz = [], v = (l, x, y) => { if (+y > 0 && +x > 0 && wocheOff < 0) { const p = Math.round((x / y - 1) * 100); if (Math.abs(p) >= 5) kurz.push(`${l} ${Math.abs(p)} % ${p > 0 ? 'höher' : 'niedriger'} als in der Vorwoche`); } };
+    if (a.abschluesse === b.abschluesse) v('Kasse', a.kasse, b.kasse); v('Arbeitsstunden', std(a), std(b)); if (a.abschluesse < a.tage) kurz.push(a.abschluesse ? `Tagesabschluss fehlt an ${cnt(a.tage - a.abschluesse, 'Tag', 'Tagen')}` : 'In dieser Woche gibt es keinen Tagesabschluss'); if (a.stempel_offen) kurz.push(`${a.stempel_offen}× nicht ausgestempelt`); if (+a.verlust > 0) kurz.push(`Ware für ${eur(a.verlust)} weggeworfen`);
+    const max = Math.max(1, ...a.kasse_tage.map(x => +x[1]));
+    return `${wocheOff >= 0 ? '<div class="notice amber">Die Woche läuft noch. Gezählt wird bis heute.</div>' : ''}<section class="card gapb highlight"><h2>Kurz gesagt</h2>${kurz.length ? `<ul>${kurz.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p>Nichts Auffälliges.</p>'}</section>
+    <div class="kpis six">${k('Kasse', eur(a.kasse), eur(b.kasse))}${k('Gestempelte Stunden', z1(std(a)), z1(std(b)))}${k('Auslastung Zimmer', pc(occ(a)), pc(occ(b)))}${k('Gästenächte', a.gaestenaechte, b.gaestenaechte)}${k('Gäste im Restaurant', a.restaurant, b.restaurant)}${k('Wareneinsatz', eur(a.waren), eur(b.waren))}</div>
+    <div class="grid"><section class="card s6"><h2>Kasse je Tag</h2>${a.kasse_tage.map(x => `<div class="row wbar"><b>${tagLang(x[0])}</b><i style="width:${Math.round(x[1] / max * 45)}%"></i><span>${eur(x[1])}</span></div>`).join('') || '<div class="empty">Keine Tagesabschlüsse</div>'}</section>
+    <section class="card s6"><h2>Stunden je Mitarbeiter</h2>${a.stunden.map(x => row(esc(x.name), `${z1(x.stunden)}${x.soll ? ' von ' + z1(x.soll) : ''} Std.`)).join('') || '<div class="empty">Nichts gestempelt</div>'}<button class="btn noprint" onclick="go('zettel')">Stundenzettel öffnen</button></section>
+    <section class="card s6"><h2>Personal und Ware</h2>${row('Nicht zum Dienst eingestempelt', a.nicht_da + '×')}${row('Krankgemeldet', cnt(a.krank, 'Person', 'Personen'))}${row('Weggeworfene Ware', `${a.verlust_n}×, ${eur(a.verlust)}`, 'mhd')}${row('Läuft in 7 Tagen ab oder ist abgelaufen', cnt(a.mhd, 'Artikel', 'Artikel'), 'mhd', a.mhd)}</section>
+    <section class="card s6"><h2>Offen</h2>${row('Aufgaben', `${a.aufgaben_fertig} erledigt, ${a.aufgaben_offen} jetzt offen`, 'tasks')}${row('Mängel', `${a.maengel} neu, ${a.maengel_offen} jetzt offen`, 'service')}${row('Beschwerden', a.beschwerden + ' neu', 'complaints')}</section></div><p class="muted">Die Kasse kommt aus euren Tagesabschlüssen. Eine Nachricht am Montag schaltest du unter „Nachrichten“ ein.</p>`; });
+}
+
+// ---------- Alarm: jemand hat Dienst, ist aber nicht eingestempelt. Der Server prüft alle 5 Minuten.
+const nLeit = () => cloudUp() && !Cloud.kiosk && ['admin', 'reception'].includes(Cloud.profile?.role);
+LOAD.nichtda = async (c, H) => must(await c.rpc('hb_nicht_da_stand', { p_hotel: H })) || { liste: [] };
+const nichtDa = () => nLeit() ? fresh('nichtda', 90000).data?.liste || [] : [];
+async function nichtWatch() { if (!nLeit() || document.hidden && !onPc()) return; const H = S.hotelId, alt = JSON.stringify(Lazy.nichtda?.data); try { const data = await LOAD.nichtda(sbClient(), H); if (H !== S.hotelId) return; Lazy.nichtda = { hotel: H, data, at: Date.now() }; if (JSON.stringify(data) !== alt && ['overview', 'clock'].includes(S.page)) safeRender(); } catch {} }
+setInterval(nichtWatch, 60000);
+function nichtDaKarte() {
+  if (!nLeit()) return ''; const l = nichtDa(), d = Lazy.nichtda?.data; let h = '';
+  if (l.length) h += `<section class="card highlight gapb noprint"><h2>Hat Dienst, ist aber nicht eingestempelt</h2>${l.map(p => { const n = waNum(p.telefon); return `<div class="row"><div><b>${esc(p.name)}</b><small>Dienst ${esc(p.von)} bis ${esc(p.bis)} Uhr</small></div><div class="btnrow">${n ? `<a class="btn primary" href="tel:+${n}">Anrufen</a>` : ''}<button class="btn" onclick="showSick(${esc(JSON.stringify(p.name))})">Krankmelden</button><button class="btn" onclick="nichtOk('${esc(p.id)}','${esc(p.schluessel)}')">Erledigt</button></div></div>`; }).join('')}</section>`;
+  if (canDelete() && d?.leitung) {
+    const m = /^\d+$/.test(S.setup.nichtda ?? '') ? +S.setup.nichtda : 10, f = [!d.plan && ['Im Dienstplan steht noch keine Schicht.', 'roster', 'Zum Dienstplan'], !d.stempelt && ['In den letzten 14 Tagen hat niemand gestempelt. Der Alarm beginnt mit dem ersten Stempeln.', '', ''], !d.push && ['Noch kein Handy bekommt die Nachricht. Öffne HausPilot auf deinem Handy und schalte dort die Nachrichten ein.', 'push', 'Nachrichten']].filter(Boolean);
+    h += `<section class="card gap noprint" id="nichtda"><h2>Alarm „nicht da“</h2><p>Wer laut Dienstplan arbeitet, aber nicht eingestempelt ist, wird der Leitung gemeldet.</p>${fld('Melden nach', `<select onchange="nichtMin(this.value)">${[[5, '5 Minuten'], [10, '10 Minuten'], [15, '15 Minuten'], [30, '30 Minuten'], [0, 'Aus']].map(([v, t]) => `<option value="${v}" ${v === m ? 'selected' : ''}>${t}</option>`).join('')}</select>`)}${m ? f.map(x => `<div class="notice amber">${x[0]}${x[1] ? ` <button class="linkbtn" onclick="go('${x[1]}')">${x[2]}</button>` : ''}</div>`).join('') || '<div class="notice green">Der Alarm ist aktiv.</div>' : ''}</section>`;
+  }
+  return h;
+}
+function nichtMin(v) { S.setup.nichtda = String(v); persist('settings'); addAudit(v === '0' ? 'Alarm „nicht da“ ausgeschaltet' : `Alarm „nicht da“ nach ${v} Minuten`); toast(tr('saved_')); render(); }
+async function nichtOk(id, k) { if (await act(async (c, H) => { const r = await c.rpc('hb_nicht_da_ok', { p_hotel: H, p_emp: id, p_beginn: k }); return r.error ? r : { data: true }; }, 'Erledigt', 'nichtda')) addAudit('Meldung „nicht da“ erledigt'); }
+
+// ---------- Haltbarkeit und Verlust
+const GRUND = { abgelaufen: 'Abgelaufen', verdorben: 'Verdorben', bruch: 'Kaputt oder heruntergefallen', zuviel: 'Zu viel gekocht oder übrig', sonstiges: 'Anderer Grund' };
+LOAD.mhd = async (c, H) => { const ab = ymd().slice(0, 8) + '01', vor = plusDays(ab, -1).slice(0, 8) + '01', [a, b] = await Promise.all([c.from('hb_mhd').select('*').eq('hotel_id', H).eq('status', 'da').order('mhd').limit(500), c.from('hb_verlust').select('*').eq('hotel_id', H).gte('tag', vor).order('created_at', { ascending: false }).limit(1000)]); return { da: must(a), weg: must(b) }; };
+const mhdTage = d => Math.round((new Date(d + 'T12:00Z') - new Date(ymd() + 'T12:00Z')) / 864e5), mhdText = n => n < -1 ? `seit ${-n} Tagen abgelaufen` : n === -1 ? 'gestern abgelaufen' : n === 0 ? 'läuft heute ab' : n === 1 ? 'läuft morgen ab' : `noch ${n} Tage`;
+function mhdPage() {
+  need('stock');
+  return head(tr('mhd'), 'Zuerst verbrauchen, was zuerst abläuft', `<div class="btnrow noprint"><button class="btn" onclick="showVerlust()">Weggeworfen eintragen</button><button class="btn primary" onclick="showMhd()">+ Haltbarkeit</button></div>`) + scNote() + `<div id="entryForm"></div>` + lazyBox(fresh('mhd'), 'mhd', d => {
+    const mon = ymd().slice(0, 7), W = d.weg.filter(x => x.tag.startsWith(mon)), V = d.weg.filter(x => !x.tag.startsWith(mon)), sum = l => l.reduce((n, x) => n + +(x.wert || 0), 0), ohne = W.filter(x => x.wert == null).length, top = Object.entries(W.reduce((o, x) => { (o[x.name] ||= [0, 0]); o[x.name][0]++; o[x.name][1] += +(x.wert || 0); return o; }, {})).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0]).slice(0, 5);
+    return `<section class="card"><h2>Haltbarkeit</h2>${d.da.map(x => { const n = mhdTage(x.mhd); return `<div class="row"><div><b>${esc(x.name)}</b><small>${qty(x.menge)} ${esc(x.einheit)} · bis ${longDate(x.mhd)}</small></div><div class="btnrow"><span class="tag ${n < 0 ? 'red' : n <= 3 ? 'amber' : 'green'}">${mhdText(n)}</span><button class="btn" onclick="mhdFertig('${esc(x.id)}')">Aufgebraucht</button><button class="btn" onclick="showVerlust('${esc(x.id)}')">Wegwerfen</button></div></div>`; }).join('') || '<div class="empty">Noch nichts eingetragen. Am schnellsten geht es beim Wareneingang im Scanner, dort gibt es das Feld „Haltbar bis“.</div>'}</section>
+    <div class="grid gap"><section class="card s6"><h2>Diesen Monat weggeworfen: ${W.length}×${isAdmin() ? ', ' + eur(sum(W)) : ''}</h2>${isAdmin() ? `<p class="muted">Vormonat ${V.length}×, ${eur(sum(V))}${ohne ? ` · ${ohne}× ohne Preis, das fehlt in der Summe` : ''}</p>` : ''}${top.map(([n, x]) => `<div class="row"><b>${esc(n)}</b><span>${x[0]}×${isAdmin() && x[1] ? ', ' + eur(x[1]) : ''}</span></div>`).join('') || '<div class="empty">Nichts</div>'}</section>
+    <section class="card s6"><h2>Zuletzt eingetragen</h2>${d.weg.slice(0, 20).map(x => `<div class="row"><div><b>${esc(x.name)}</b><small>${tagLang(x.tag)} · ${qty(x.menge)} ${esc(x.einheit)} · ${GRUND[x.grund] || ''}${x.notiz ? ' · ' + esc(x.notiz) : ''}</small></div>${canDelete() ? `<button class="btn" onclick="verlustZurueck('${esc(x.id)}')">Zurücknehmen</button>` : ''}</div>`).join('') || '<div class="empty">Nichts</div>'}</section></div>`; });
+}
+const artListe = () => `<datalist id="artl">${scItems().map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>`, artFind = n => scItems().find(i => same(i.name) === same(n));
+function artEinheit(el) { const i = artFind(el.value), u = el.form.elements.einheit; if (i) { u.value = i.einheit; u.readOnly = true; } else u.readOnly = false; }
+const artFelder = (n = 'Artikel') => fld(n, `<input name="name" required maxlength="100" list="artl" autocomplete="off" oninput="artEinheit(this)">${artListe()}`) + fld('Menge', '<input name="menge" inputmode="decimal" required value="1">') + fld('Einheit', '<input name="einheit" required maxlength="20" value="Stück">');
+function showMhd() { openForm(artFelder() + fld('Haltbar bis', '<input type="date" name="mhd" required>'), 'saveMhd(event)'); }
+async function saveMhd(e) { const f = formVals(e), n = num(f.menge), i = artFind(f.name); if (!(n > 0)) { toast('Bitte eine gültige Menge eingeben.'); return; } const done = busyForm(e); if (!await act((c, H) => c.from('hb_mhd').insert({ hotel_id: H, item_id: i?.id || null, name: i?.name || f.name, menge: n, einheit: i?.einheit || f.einheit, mhd: f.mhd }), 'Haltbarkeit eingetragen', 'mhd')) done(); }
+function mhdFertig(id) { act(c => c.from('hb_mhd').update({ status: 'verbraucht', erledigt_at: nowIso() }).eq('id', id).eq('status', 'da').select('id'), 'Aufgebraucht', 'mhd'); }
+function showVerlust(id) {
+  const x = id && Lazy.mhd?.data?.da.find(y => y.id === id), g = fld('Warum?', `<select name="grund">${Object.entries(GRUND).map(([k, t]) => `<option value="${k}" ${x && mhdTage(x.mhd) < 0 && k === 'abgelaufen' ? 'selected' : !x && k === 'zuviel' ? 'selected' : ''}>${t}</option>`).join('')}</select>`) + fld('Notiz (freiwillig)', '<input name="notiz" maxlength="200">'), r = `<input type="hidden" name="ref" value="${newRef()}">`;
+  openForm(r + (x ? `<input type="hidden" name="mhd" value="${esc(x.id)}">` + fld(`${esc(x.name)}: wie viel wird weggeworfen? (${esc(x.einheit)})`, `<input name="menge" inputmode="decimal" required value="${qty(x.menge).replace(/\./g, '')}">`) : artFelder('Was wurde weggeworfen?')) + g, 'saveVerlust(event)');
+}
+async function saveVerlust(e) {
+  const f = formVals(e), x = f.mhd && Lazy.mhd?.data?.da.find(y => y.id === f.mhd), n = num(f.menge), i = x ? null : artFind(f.name); if (!(n > 0)) { toast('Bitte eine gültige Menge eingeben.'); return; } if (x && n > +x.menge) { toast(`Eingetragen sind nur ${qty(x.menge)} ${x.einheit}.`); return; } const done = busyForm(e);
+  if (await act((c, H) => c.rpc('hb_verlust_buchen', { p_hotel: H, p_ref: f.ref, p_item: x ? x.item_id : i?.id || null, p_name: x ? x.name : f.name, p_menge: n, p_einheit: x ? x.einheit : f.einheit, p_grund: f.grund, p_notiz: f.notiz || null, p_mhd: x ? x.id : null }), 'Eingetragen und vom Bestand abgezogen', 'mhd', 'stock')) addAudit(`Weggeworfen: ${x ? x.name : f.name}`); else done();
+}
+async function verlustZurueck(id) { if (await loeschOk('Diesen Eintrag zurücknehmen? Die Menge kommt wieder in den Bestand.')) act(async c => { const r = await c.rpc('hb_verlust_zurueck', { p_id: id }); return r.error ? r : { data: true }; }, 'Zurückgenommen', 'mhd', 'stock'); }
+function v30Alerts() {
+  const out = nichtDa().map(p => ({ level: 'red', title: `Nicht eingestempelt: ${p.name}`, text: `Dienst seit ${p.von} Uhr`, go: 'clock', key: 'nd' + p.id + p.schluessel }));
+  if (may('mhd')) { const l = fresh('mhd', 300000).data?.da || [], a = l.filter(x => mhdTage(x.mhd) < 0), b = l.filter(x => { const n = mhdTage(x.mhd); return n >= 0 && n <= 3; }), t = q => listDe(q.slice(0, 3).map(x => x.name)) + (q.length > 3 ? ' …' : ''); if (a.length) out.push({ level: 'red', title: `Abgelaufen: ${cnt(a.length, 'Artikel', 'Artikel')}`, text: t(a), go: 'mhd' }); if (b.length) out.push({ level: 'amber', title: `Läuft bald ab: ${cnt(b.length, 'Artikel', 'Artikel')}`, text: t(b), go: 'mhd' }); }
   return out;
 }
 
@@ -3013,7 +3201,7 @@ const startGericht = new URLSearchParams(location.search).get('gericht');
 // ---------- v23: PIN für Inhaber-Ansicht und Löschen, Rechte der Mitarbeiter
 // Geprüft wird auf dem Server (hb_pin_*). Löhne, Zahlen und Personalmappe gibt der Server ohne PIN gar nicht heraus.
 const Pin = { H: '', gesetzt: false, fehlt: false, frei: false, rechte: {}, minuten: 10, storno: false, del: 0, weiter: 0, da: null };
-const PINKEY = H => 'hb-pin-' + H, ADMINDATEN = ['lohn', 'leit', 'tablet', 'month', 'report', 'closing'];
+const PINKEY = H => 'hb-pin-' + H, ADMINDATEN = ['lohn', 'leit', 'tablet', 'month', 'zettel', 'woche', 'report', 'closing'];
 async function pinLaden(c, H) {
   const alt = Pin.H === H && Pin.frei; Object.assign(Pin, { H, gesetzt: false, fehlt: false, frei: false, rechte: {}, minuten: 10, storno: false, del: 0 }); let r; try { r = await c.rpc('hb_pin_stand', { p_hotel: H }); } catch (e) { r = { error: e }; }
   if (!r.error && r.data) { Object.assign(Pin, r.data, { frei: alt }); try { localStorage.setItem(PINKEY(H), JSON.stringify(r.data)); } catch {} return; }
@@ -3095,7 +3283,7 @@ async function tabStart() {
   let t; try { t = await tabCall('start'); } catch { if (war) S.staffTeam = war.team; return; } if (!t.tablet) return;
   setGeraet({ tablet: { name: t.name, team: t.team, leer: !t.personen }, shared: t.personen > 0 }); if (!Person.now) S.staffTeam = t.team;
 }
-const tabLeer = () => geraet().tablet?.leer && Cloud.user?.email?.endsWith(TABDOM) ? '<div class="notice amber gapb"><b>Noch keine Mitarbeiter-PINs</b>Die Leitung legt sie in HausPilot unter „Stempeluhr“ an. Danach fragt dieses Tablet vor jeder Nutzung nach der PIN.</div>' : '';
+const tabLeer = () => geraet().tablet?.leer && Cloud.user?.email?.endsWith(TABDOM) ? '<div class="notice amber gapb"><b>Noch keine Mitarbeiter-PINs</b>Die Leitung legt sie in HausPilot unter Team, „Mitarbeiter“ an. Danach fragt dieses Tablet vor jeder Nutzung nach der PIN.</div>' : '';
 let tabNeu = null;
 function tabKarte() {
   const kopf = '<section class="card gapb" id="tab"><h2>Mitarbeiter-Tablets</h2><p>Jedes Tablet bekommt einen eigenen Zugang. Der Bereich „Stempeluhr“ kann nur stempeln. Löhne, Zahlen und die Personalmappe sieht dort niemand, und „Inhaber“ gibt es dort nicht. Geht ein Tablet verloren, sperrst du nur diesen Zugang.</p>';
@@ -3113,7 +3301,7 @@ async function tabSperre(id) { const t = Lazy.tablet?.data?.find(x => x.user_id 
 // ---------- v26: Tablet nur zum Stempeln. Dieses Konto hat keinen Hotelzugang, der Server gibt ihm keine Daten.
 async function kioskStart(user) {
   Cloud.kiosk = false; if (!user.email?.endsWith(TABDOM)) return false; let t; const war = geraet().kiosk;
-  try { t = await tabCall('start'); } catch (e) { if (/gesperrt/.test(e.message)) { setGeraet({ kiosk: null }); Cloud.error = e.message; await sbClient().auth.signOut(); Cloud.user = null; render(); return true; } if (!war) return false; t = { team: 'Stempeluhr', ...war }; }
+  try { t = await tabCall('start'); } catch (e) { if (/gesperrt/.test(e.message)) { setGeraet({ kiosk: null }); Cloud.error = e.message; await sbClient().auth.signOut({ scope: 'local' }); Cloud.user = null; render(); return true; } if (!war) return false; t = { team: 'Stempeluhr', ...war }; }
   if (t.team !== 'Stempeluhr') { setGeraet({ kiosk: null }); return false; }
   setGeraet({ kiosk: { hotelId: t.hotelId, hotel: t.hotel }, shared: false, tablet: null }); Cloud.kiosk = true; Cloud.ready = false; Cloud.error = ''; Cloud.retryLogin = false; Cloud.profile = { role: 'guest' }; Cloud.hotels = [{ id: t.hotelId, name: t.hotel }]; S.mode = 'cloud'; S.role = 'staff'; S.hotelId = t.hotelId; savePrefs(); render(); return true;
 }
@@ -3449,7 +3637,7 @@ function resetScenario() { S.tasks = S.tasks.filter(x => !x.id.startsWith('SIM-'
 // ---------- Einstellungen
 function settingsPage() {
   const kb = Math.round((localStorage.getItem(STORE_KEY) || '').length / 1024);
-  return head(tr('settingsTitle'), isCloud() ? '' : tr('accessNote')) + `<div class="grid">
+  return head(tr('settingsTitle'), isCloud() ? '' : tr('accessNote')) + `<div class="grid">${hotelsKarte()}
     ${isCloud() ? `<section class="card s6"><h2>${tr('rooms')}</h2><p>${S.rooms.length} Zimmer aus GuestFlow: ${esc(S.rooms.map(r => r.no).join(', '))}</p><p class="muted">Neue Zimmer kannst du als Liste einlesen. Ändern geht in GuestFlow unter „Zimmer &amp; Preise“.</p>${canDelete() ? `<button class="btn" onclick="Imp.kind='zimmer';Imp.rows=Imp.res=null;go('import')">Zimmer einlesen</button>` : ''}</section>` : `<section class="card s6"><h2>${tr('rooms')}</h2><form onsubmit="saveRooms(event)"><div class="field"><label>${tr('roomList')}</label><textarea name="rooms" rows="3">${esc(S.rooms.map(r => r.no).join(', '))}</textarea></div><button class="btn primary">${tr('saveRooms')}</button></form>
       <p class="muted">Vorhandene Zimmer behalten ihren Status. Neue Zimmer starten als „${tr('st_clean')}“.</p></section>`}
     <section class="card s6"><h2>${tr('settingsTitle')}</h2>
