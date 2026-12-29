@@ -139,3 +139,9 @@ body:is([data-page=scanner],[data-page=haccp],[data-page=schulung]) #asst{displa
 
 .wbar i{height:10px;border-radius:5px;background:var(--green);margin-left:auto;margin-right:10px}.zsign{margin-top:22px}.mhdin{margin:10px 0}
 @media print{.zblatt{break-before:page}.zblatt .linkbtn{display:none}.paper .linkbtn{color:#000;text-decoration:none}}
+
+.fplan{margin:6px 0}.fplan summary{cursor:pointer;font-weight:600}.linktag{border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+
+.navmehr{color:var(--muted);margin-top:6px}.wtage{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}.wtage input{width:18px;height:18px;min-height:0;vertical-align:middle}.mwahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px}
+
+.kalz{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}.kalqr svg{width:200px;height:200px}.kalz ol{padding-left:20px}.kalz li{margin:6px 0}.reinb th,.reinb td{padding:3px 4px;font-size:11px;text-align:center}.reinb td:first-child,.reinb th:first-child{text-align:left;min-width:150px}.mehrk{margin:14px 0}.mehrk summary{cursor:pointer;font-weight:600;padding:10px 0}@media(max-width:640px){.kalz{grid-template-columns:1fr}}@media print{.kalz{break-inside:avoid;grid-template-columns:170px 1fr;margin-bottom:18mm}.kalqr svg{width:170px;height:170px}}

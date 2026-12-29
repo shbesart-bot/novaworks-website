@@ -1,3 +1,6 @@
+const ABGLEICH = window !== top && /[?&]abgleich=1/.test(location.search); if (ABGLEICH) window.setInterval = () => 0; // unsichtbar im Dienstplan-Fenster, siehe abgleichStart
+const HINTERGRUND = window === top && /[?&]hintergrund=1/.test(location.search), ECHTTAKT = window.setInterval.bind(window), Hin_ruht = () => HINTERGRUND && Hin.vorn; // unsichtbares Fenster am Büro-PC, siehe hinTakt
+if (HINTERGRUND) window.setInterval = (f, ms) => ECHTTAKT(() => { if (!Hin_ruht()) f(); }, ms);
 const LANG=['de','en','uk','ar','sq'];const TXT={de:{roleOwner:'Inhaber',roleStaff:'Mitarbeiter',overview:'Übersicht',tasks:'Aufgaben',inbox:'Gästepostfach',handover:'Übergabe',reports:'Berichte',features:'Funktionen',knowledge:'Teamwissen',settings:'Einstellungen',localOnly:'Lokaler Browser-Speicher',localTitle:'Lokale App · noch nicht mit Hotelsystemen verbunden',localText:'Keine E-Mails, Buchungen, Schlüsselcodes oder Zahlungen werden ausgelöst. Daten bleiben in diesem Browser.',foot:'Lokaler Test · Rollenumschaltung ist eine Vorschau und kein Zugriffsschutz.',hello:'Betriebsübersicht',open:'Offene Aufgaben',messages:'Offene Nachrichten',issues:'Prüfpunkte',accepted:'Übergabe angenommen',exceptions:'Abweichungszentrale',room:'Zimmerstatus widersprüchlich',payment:'Zahlungsstatus unklar',key:'keyBoy-Antwort fehlt',activity:'Aktivitätsprotokoll',create:'Aufgabe anlegen',title:'Titel',desc:'Beschreibung',assignee:'Zuständigkeit',priority:'Priorität',add:'Speichern',cancel:'Abbrechen',complete:'Erledigen',escalate:'Eskaliert',ready:'Bereit',critical:'Dringend',inboxTitle:'Gästepostfach',draft:'Entwurf vorbereiten',handoverTitle:'Schichtübergabe',accept:'Übergabe annehmen',reportTitle:'Betriebsberichte',day:'Tagesübersicht',week:'Wochenübersicht',export:'Datensicherung exportieren',restore:'Demo-Datensicherung wiederherstellen',featureTitle:'Modulverwaltung',featureDesc:'Einzeln vorsehen oder abwählen. In dieser App keine Live-Aktivierung.',planned:'Vorgemerkt',off:'Aus',knowledgeTitle:'Mehrsprachiges Teamwissen',settingsTitle:'Einstellungen',hotel:'Hotel / Haus',language:'Sprache',role:'Ansicht',reset:'Demo zurücksetzen',saved:'Lokal gespeichert',demo:'DEMO',taskAdded:'Neue Demo-Aufgabe angelegt',drafted:'Antwortentwurf vorgemerkt',restored:'Datensicherung eingelesen',resetDone:'Lokale Demo-Daten zurückgesetzt',downloaded:'Demo-Datensicherung heruntergeladen',empty:'Keine offenen Einträge',exported:'Datensicherung erstellt'},en:{roleOwner:'Owner',roleStaff:'Employee',overview:'Overview',tasks:'Tasks',inbox:'Guest inbox',handover:'Handover',reports:'Reports',features:'Features',knowledge:'Team knowledge',settings:'Settings',localOnly:'Local browser storage',localTitle:'Local app · not connected to hotel systems',localText:'No emails, bookings, key codes, or payments are triggered. Data stays in this browser.',foot:'MVP · role switch is a preview, not access control.',hello:'Operations overview',open:'Open tasks',messages:'Open messages',issues:'Checks',accepted:'Handover accepted',exceptions:'Exception center',room:'Room status mismatch',payment:'Payment status unclear',key:'No keyBoy response',activity:'Activity log',create:'Create task',title:'Title',desc:'Description',assignee:'Assigned team',priority:'Priority',add:'Save',cancel:'Cancel',complete:'Complete',escalate:'Escalate',ready:'Ready',critical:'Urgent',inboxTitle:'Guest inbox',draft:'Prepare draft',handoverTitle:'Shift handover',accept:'Accept handover',reportTitle:'Operations reports',day:'Daily view',week:'Weekly view',export:'Export backup',restore:'Restore demo backup',featureTitle:'Module controls',featureDesc:'Select or deselect modules. No live activation in this app.',planned:'Planned',off:'Off',knowledgeTitle:'Multilingual team knowledge',settingsTitle:'Settings',hotel:'Property',language:'Language',role:'View',reset:'Reset demo',saved:'Saved locally',demo:'DEMO',taskAdded:'Demo task created',drafted:'Reply draft prepared',restored:'Backup imported',resetDone:'Local demo data reset',downloaded:'Demo backup downloaded',empty:'Nothing open',exported:'Backup created'},uk:{roleOwner:'Власник',roleStaff:'Працівник',overview:'Огляд',tasks:'Завдання',inbox:'Повідомлення гостей',handover:'Передача зміни',reports:'Звіти',features:'Функції',knowledge:'Знання команди',settings:'Налаштування',localOnly:'Локальне сховище браузера',localTitle:'Локальний застосунок · без з’єднання із системами готелю',localText:'Листи, бронювання, коди й платежі не виконуються. Дані залишаються в цьому браузері.',foot:'MVP · перемикання ролей є демонстрацією, а не захистом доступу.',hello:'Огляд роботи',open:'Відкриті завдання',messages:'Відкриті повідомлення',issues:'Перевірки',accepted:'Передачу прийнято',exceptions:'Центр відхилень',room:'Статус номера різниться',payment:'Статус оплати неясний',key:'Немає відповіді keyBoy',activity:'Журнал дій',create:'Створити завдання',title:'Назва',desc:'Опис',assignee:'Відповідальний',priority:'Пріоритет',add:'Зберегти',cancel:'Скасувати',complete:'Завершити',escalate:'Передати',ready:'Готово',critical:'Терміново',inboxTitle:'Повідомлення гостей',draft:'Підготувати чернетку',handoverTitle:'Передача зміни',accept:'Прийняти передачу',reportTitle:'Звіти роботи',day:'Денний огляд',week:'Тижневий огляд',export:'Експорт резервної копії',restore:'Відновити демо-копію',featureTitle:'Керування модулями',featureDesc:'Окремо вибирайте або вимикайте. Без запуску в реальній системі.',planned:'Заплановано',off:'Вимкнено',knowledgeTitle:'Багатомовні знання команди',settingsTitle:'Налаштування',hotel:'Готель',language:'Мова',role:'Перегляд',reset:'Скинути демо',saved:'Збережено локально',demo:'ДЕМО',taskAdded:'Демо-завдання створено',drafted:'Чернетку відповіді підготовлено',restored:'Резервну копію імпортовано',resetDone:'Локальні дані демо скинуто',downloaded:'Демо-копію завантажено',empty:'Немає відкритих справ',exported:'Резервну копію створено'},ar:{roleOwner:'المالك',roleStaff:'الموظف',overview:'نظرة عامة',tasks:'المهام',inbox:'رسائل الضيوف',handover:'تسليم الوردية',reports:'التقارير',features:'الميزات',knowledge:'معرفة الفريق',settings:'الإعدادات',localOnly:'تخزين محلي في المتصفح',localTitle:'تطبيق محلي · غير متصل بأنظمة الفندق',localText:'لا يتم إرسال رسائل أو حجوزات أو رموز أو مدفوعات حقيقية. تبقى البيانات في هذا المتصفح.',foot:'نسخة أولية · تبديل الدور للعرض فقط وليس حماية وصول.',hello:'نظرة على التشغيل',open:'المهام المفتوحة',messages:'الرسائل المفتوحة',issues:'نقاط التحقق',accepted:'تم قبول التسليم',exceptions:'مركز الاستثناءات',room:'اختلاف حالة الغرفة',payment:'حالة الدفع غير واضحة',key:'لا يوجد رد من keyBoy',activity:'سجل النشاط',create:'إنشاء مهمة',title:'العنوان',desc:'الوصف',assignee:'الفريق المسؤول',priority:'الأولوية',add:'حفظ',cancel:'إلغاء',complete:'إكمال',escalate:'تصعيد',ready:'جاهز',critical:'عاجل',inboxTitle:'رسائل الضيوف',draft:'إعداد مسودة',handoverTitle:'تسليم الوردية',accept:'قبول التسليم',reportTitle:'تقارير التشغيل',day:'عرض يومي',week:'عرض أسبوعي',export:'تصدير نسخة احتياطية',restore:'استعادة نسخة تجريبية',featureTitle:'إدارة الوحدات',featureDesc:'حدد الوحدات أو أوقفها. لا يوجد تفعيل مباشر في هذا التطبيق.',planned:'مخطط',off:'متوقف',knowledgeTitle:'معرفة الفريق متعددة اللغات',settingsTitle:'الإعدادات',hotel:'الفندق',language:'اللغة',role:'العرض',reset:'إعادة ضبط العرض',saved:'حُفظ محلياً',demo:'تجريبي',taskAdded:'أُنشئت مهمة تجريبية',drafted:'أُعدت مسودة الرد',restored:'تم استيراد النسخة',resetDone:'أُعيد ضبط بيانات العرض',downloaded:'تم تنزيل النسخة',empty:'لا توجد عناصر مفتوحة',exported:'أُنشئت نسخة احتياطية'},sq:{roleOwner:'Pronari',roleStaff:'Punonjësi',overview:'Përmbledhje',tasks:'Detyrat',inbox:'Mesazhet e mysafirëve',handover:'Dorëzimi i turnit',reports:'Raportet',features:'Funksionet',knowledge:'Njohuritë e ekipit',settings:'Cilësimet',localOnly:'Ruajtje lokale në shfletues',localTitle:'Aplikacion lokal · pa lidhje me sistemet e hotelit',localText:'Nuk kryhen email-e, rezervime, kode ose pagesa reale. Të dhënat mbeten në këtë shfletues.',foot:'MVP · ndërrimi i rolit është demonstrim, jo kontroll aksesi.',hello:'Përmbledhje e operacioneve',open:'Detyra të hapura',messages:'Mesazhe të hapura',issues:'Kontrolle',accepted:'Dorëzimi u pranua',exceptions:'Qendra e mospërputhjeve',room:'Statusi i dhomës nuk përputhet',payment:'Statusi i pagesës i paqartë',key:'Pa përgjigje nga keyBoy',activity:'Regjistri i aktiviteteve',create:'Krijo detyrë',title:'Titulli',desc:'Përshkrimi',assignee:'Ekipi përgjegjës',priority:'Përparësia',add:'Ruaj',cancel:'Anulo',complete:'Përfundo',escalate:'Përcill',ready:'Gati',critical:'Urgjente',inboxTitle:'Mesazhet e mysafirëve',draft:'Përgatit draft',handoverTitle:'Dorëzimi i turnit',accept:'Prano dorëzimin',reportTitle:'Raportet e operacioneve',day:'Pamja ditore',week:'Pamja javore',export:'Eksporto kopje rezervë',restore:'Rivendos kopjen demo',featureTitle:'Kontrollet e moduleve',featureDesc:'Zgjidhni ose fikni modulet veçmas. Pa aktivizim real.',planned:'Planifikuar',off:'Fikur',knowledgeTitle:'Njohuri shumëgjuhëshe të ekipit',settingsTitle:'Cilësimet',hotel:'Hoteli',language:'Gjuha',role:'Pamja',reset:'Rivendos demon',saved:'U ruajt lokalisht',demo:'DEMO',taskAdded:'U krijua detyrë demo',drafted:'U përgatit drafti',restored:'Kopja u importua',resetDone:'Të dhënat demo u rivendosën',downloaded:'Kopja demo u shkarkua',empty:'Nuk ka elemente të hapura',exported:'U krijua kopja'}};
 const ADDTXT={de:{setup:'Einrichtung',scenario:'Testablauf',scenarioTitle:'Vollständigen Hotelablauf simulieren',scenarioDesc:'Gästeanfrage → Aufgabe → Antwortentwurf → Schichtübergabe → Inhaberbericht. Es werden keine Nachrichten oder Hotelaktionen ausgeführt.',run:'Simulation starten',resetScenario:'Simulationsdaten zurücksetzen',step:'Schritt',next:'Weiter',back:'Zurück',finish:'Einrichtung speichern',setupTitle:'Hotel einrichten',setupDesc:'Diese Angaben setzt die App in Antwortvorlagen ein.',setupDone:'Einrichtung als inaktive Planung gespeichert.',rolesTitle:'Rollen und Aufgabenbereiche',accessNote:'Diese Rollenansicht ist nur eine UI-Simulation. Echte Rechte müssen serverseitig geprüft werden.',auditExport:'Protokoll exportieren',search:'Protokoll durchsuchen',actor:'Akteur',reason:'Aktion / Grund',hotel:'Hotel / Haus',staffTeam:'Mitarbeiterbereich'},en:{setup:'Setup',scenario:'Workflow test',scenarioTitle:'Simulate a complete hotel workflow',scenarioDesc:'Guest request → team task → reply draft → shift handover → owner report. No messages or hotel actions are executed.',run:'Start simulation',resetScenario:'Reset simulation data',step:'Step',next:'Next',back:'Back',finish:'Save setup',setupTitle:'Set up hotel',setupDesc:'Prepare rules and responsibilities for future activation.',setupDone:'Setup saved as an inactive plan.',rolesTitle:'Roles and task areas',accessNote:'This role view is a UI simulation. Real permissions must be enforced server-side.',auditExport:'Export activity log',search:'Search activity log',actor:'Actor',reason:'Action / reason',hotel:'Property',staffTeam:'Team area'},uk:{setup:'Налаштування',scenario:'Тест процесу',scenarioTitle:'Змоделювати повний процес готелю',scenarioDesc:'Запит гостя → завдання команді → чернетка відповіді → передача зміни → звіт власнику. Повідомлення та реальні дії не виконуються.',run:'Почати симуляцію',resetScenario:'Скинути дані симуляції',step:'Крок',next:'Далі',back:'Назад',finish:'Зберегти налаштування',setupTitle:'Налаштувати готель',setupDesc:'Підготувати правила та відповідальних для майбутнього запуску.',setupDone:'Налаштування збережено як неактивний план.',rolesTitle:'Ролі та зони завдань',accessNote:'Це лише симуляція інтерфейсу. Реальні права мають перевірятися на сервері.',auditExport:'Експортувати журнал',search:'Пошук у журналі',actor:'Виконавець',reason:'Дія / причина',hotel:'Готель',staffTeam:'Команда'},ar:{setup:'الإعداد',scenario:'اختبار سير العمل',scenarioTitle:'محاكاة سير عمل فندقي كامل',scenarioDesc:'طلب ضيف ← مهمة للفريق ← مسودة رد ← تسليم الوردية ← تقرير المالك. لا يتم تنفيذ رسائل أو إجراءات حقيقية.',run:'بدء المحاكاة',resetScenario:'إعادة ضبط بيانات المحاكاة',step:'الخطوة',next:'التالي',back:'السابق',finish:'حفظ الإعداد',setupTitle:'إعداد الفندق',setupDesc:'جهّز القواعد والمسؤوليات للتشغيل لاحقاً.',setupDone:'حُفظ الإعداد كخطة غير مفعّلة.',rolesTitle:'الأدوار ومجالات المهام',accessNote:'عرض الأدوار محاكاة فقط. يجب فرض الصلاحيات الحقيقية على الخادم.',auditExport:'تصدير سجل النشاط',search:'البحث في السجل',actor:'المنفذ',reason:'الإجراء / السبب',hotel:'الفندق',staffTeam:'الفريق'},sq:{setup:'Konfigurimi',scenario:'Testi i rrjedhës',scenarioTitle:'Simulo një proces të plotë hoteli',scenarioDesc:'Kërkesë mysafiri → detyrë ekipi → draft përgjigjeje → dorëzim turni → raport pronari. Nuk kryhen mesazhe ose veprime reale.',run:'Nis simulimin',resetScenario:'Rivendos të dhënat e simulimit',step:'Hapi',next:'Vazhdo',back:'Mbrapa',finish:'Ruaj konfigurimin',setupTitle:'Konfiguro hotelin',setupDesc:'Përgatit rregullat dhe përgjegjësitë për aktivizimin e ardhshëm.',setupDone:'Konfigurimi u ruajt si plan joaktiv.',rolesTitle:'Rolet dhe fushat e detyrave',accessNote:'Kjo pamje rolesh është vetëm simulim. Lejet reale duhet të zbatohen nga serveri.',auditExport:'Eksporto regjistrin',search:'Kërko në regjistër',actor:'Vepruesi',reason:'Veprimi / arsyeja',hotel:'Hoteli',staffTeam:'Ekipi'}};
 
@@ -21,7 +24,7 @@ const V3TXT = {
     removeExamples: 'Beispieldaten entfernen', examplesRemoved: 'Beispieldaten entfernt', example: 'Beispiel', storageInfo: 'Speicher', lastSaved: 'Zuletzt gespeichert',
     taskFromMsg: 'Aufgabe aus Gästeanfrage', statusChanged: 'Status geändert', requestAdded: 'Gästeanfrage erfasst', handoverDone: 'Übergabe abgeschlossen', handoverAccepted: 'Übergabe angenommen',
     phone: 'Telefon', email: 'E-Mail', walkin: 'Persönlich', whatsapp: 'WhatsApp', confirmDelete: 'Wirklich löschen?', open_: 'Offen', none: '—',
-    day_: 'Tagesliste', service: 'Wartung', complaints: 'Beschwerden', lost: 'Fundsachen', routines: 'Routinen', saved_: 'Gespeichert', wishes: 'Gästewünsche', channels: 'Buchungsportale', resto: 'Reservierungen', orders: 'Bestellungen', menu: 'Speisekarte', recht: 'Recht aktuell', lohn: 'Lohnkosten', ueb: 'Übernahme', geld: 'Was bleibt übrig?', akte: 'Personalmappe', rechte: 'PIN und Rechte', parties: 'Feiern', haccp: 'Temperaturen', stock: 'Lager', clock: 'Stempeluhr', roster: 'Dienstplan', team: 'Mitarbeiter', closing: 'Tagesabschluss', more: 'Mehr in GuestFlow', apps: 'Programme', plan: 'Vorschau', import: 'Listen einlesen', ready: 'Startklar', scanner: 'Scanner', schulung: 'Schulungen', kegel: 'Kegelbahn', belegung: 'Belegungsplan', links: 'Verbindungen', push: 'Nachrichten', checks: 'Prüftermine', regulars: 'Stammgäste', month: 'Monatsauswertung', zettel: 'Stundenzettel', woche: 'Wochenbericht', mhd: 'Haltbarkeit und Verlust', scan: 'Zimmer scannen', qr: 'QR-Codes', sheet: 'Notfallblatt',
+    day_: 'Tagesliste', service: 'Wartung', complaints: 'Beschwerden', lost: 'Fundsachen', routines: 'Routinen', saved_: 'Gespeichert', wishes: 'Gästewünsche', channels: 'Buchungsportale', resto: 'Reservierungen', orders: 'Bestellungen', menu: 'Speisekarte', recht: 'Recht aktuell', lohn: 'Lohnkosten', ueb: 'Übernahme', geld: 'Was bleibt übrig?', akte: 'Personalmappe', rechte: 'PIN und Rechte', parties: 'Feiern', haccp: 'Temperaturen', stock: 'Lager', clock: 'Stempeluhr', roster: 'Dienstplan', team: 'Mitarbeiter', closing: 'Tagesabschluss', more: 'Mehr in GuestFlow', apps: 'Programme', plan: 'Vorschau', import: 'Listen einlesen', ready: 'Startklar', scanner: 'Scanner', schulung: 'Schulungen', kegel: 'Kegelbahn', belegung: 'Belegungsplan', links: 'Verbindungen', push: 'Nachrichten', checks: 'Prüftermine', regulars: 'Stammgäste', month: 'Monatsauswertung', zettel: 'Stundenzettel', woche: 'Wochenbericht', mhd: 'Haltbarkeit und Verlust', verkauf: 'Verkauf und Rezepte', belege: 'Rechnungen', betrieb: 'Sicherung und Betrieb', reinigung: 'Reinigungsplan', einarb: 'Einarbeitung', scan: 'Zimmer scannen', qr: 'QR-Codes', sheet: 'Notfallblatt',
     contact: 'Kontakt (Telefon/E-Mail des Hauses)', reception: 'Rezeption besetzt bis', notConfigured: 'noch nicht eingetragen'
   },
   en: {
@@ -37,7 +40,7 @@ const V3TXT = {
     removeExamples: 'Remove sample data', examplesRemoved: 'Sample data removed', example: 'Sample', storageInfo: 'Storage', lastSaved: 'Last saved',
     taskFromMsg: 'Task from guest request', statusChanged: 'Status changed', requestAdded: 'Guest request logged', handoverDone: 'Handover completed', handoverAccepted: 'Handover accepted',
     phone: 'Phone', email: 'Email', walkin: 'In person', whatsapp: 'WhatsApp', confirmDelete: 'Really delete?', open_: 'Open', none: '—',
-    day_: 'Day list', service: 'Maintenance', complaints: 'Complaints', lost: 'Lost & found', routines: 'Routines', saved_: 'Saved', wishes: 'Guest requests', channels: 'Booking channels', resto: 'Reservations', orders: 'Orders', menu: 'Menu', recht: 'Legal updates', lohn: 'Payroll costs', ueb: 'Takeover', geld: 'What is left?', akte: 'Staff files', rechte: 'PIN and access', parties: 'Events', haccp: 'HACCP', stock: 'Stock', clock: 'Time clock', roster: 'Roster', team: 'Staff', closing: 'Daily closing', more: 'More in GuestFlow', apps: 'Programs', plan: 'Forecast', import: 'Import lists', ready: 'Setup check', scanner: 'Scanner', schulung: 'Training', kegel: 'Bowling lane', belegung: 'Day plan', links: 'Connections', push: 'Notifications', checks: 'Inspections', regulars: 'Regular guests', month: 'Monthly report', zettel: 'Timesheets', woche: 'Weekly report', mhd: 'Expiry and waste', scan: 'Scan room', qr: 'QR codes', sheet: 'Emergency sheet',
+    day_: 'Day list', service: 'Maintenance', complaints: 'Complaints', lost: 'Lost & found', routines: 'Routines', saved_: 'Saved', wishes: 'Guest requests', channels: 'Booking channels', resto: 'Reservations', orders: 'Orders', menu: 'Menu', recht: 'Legal updates', lohn: 'Payroll costs', ueb: 'Takeover', geld: 'What is left?', akte: 'Staff files', rechte: 'PIN and access', parties: 'Events', haccp: 'HACCP', stock: 'Stock', clock: 'Time clock', roster: 'Roster', team: 'Staff', closing: 'Daily closing', more: 'More in GuestFlow', apps: 'Programs', plan: 'Forecast', import: 'Import lists', ready: 'Setup check', scanner: 'Scanner', schulung: 'Training', kegel: 'Bowling lane', belegung: 'Day plan', links: 'Connections', push: 'Notifications', checks: 'Inspections', regulars: 'Regular guests', month: 'Monthly report', zettel: 'Timesheets', woche: 'Weekly report', mhd: 'Expiry and waste', verkauf: 'Sales and recipes', belege: 'Invoices', betrieb: 'Backup and operation', reinigung: 'Cleaning plan', einarb: 'Onboarding', scan: 'Scan room', qr: 'QR codes', sheet: 'Emergency sheet',
     contact: 'Contact (property phone/email)', reception: 'Reception staffed until', notConfigured: 'not set yet'
   },
   uk: { day_: 'Список на день', service: 'Ремонт', complaints: 'Скарги', lost: 'Знайдені речі', routines: 'Регулярні завдання', rooms: 'Номери', saved_: 'Збережено', wishes: 'Побажання гостей', channels: 'Портали бронювання', resto: 'Бронювання столиків', orders: 'Замовлення', menu: 'Меню', parties: 'Святкування', stock: 'Склад', clock: 'Облік часу', roster: 'Графік змін', team: 'Працівники', closing: 'Закриття дня', apps: 'Програми', plan: 'Прогноз', import: 'Імпорт списків', ready: 'Готовність', scanner: 'Сканер', schulung: 'Навчання', kegel: 'Кегельбан', belegung: 'План зайнятості', links: 'З’єднання', push: 'Сповіщення', checks: 'Перевірки', regulars: 'Постійні гості', month: 'Звіт за місяць', sheet: 'Аварійний аркуш' },
@@ -139,7 +142,7 @@ const Store = {
 
 let S = seed();
 const PREFS_KEY = 'hotelbuero-prefs';
-function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify({ mode: S.mode, hotelId: S.hotelId, lang: S.lang, role: S.role, staffTeam: S.staffTeam, page: S.page })); } catch {} }
+function savePrefs() { if (HINTERGRUND) return; try { localStorage.setItem(PREFS_KEY, JSON.stringify({ mode: S.mode, hotelId: S.hotelId, lang: S.lang, role: S.role, staffTeam: S.staffTeam, page: S.page })); } catch {} }
 function loadPrefs() { try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch { return {}; } }
 // Cloud: nur Ansichts-Einstellungen lokal merken – Hoteldaten bleiben auf dem Server
 function save() { savePrefs(); if (S.mode !== 'cloud') Store.save(S); }
@@ -157,6 +160,7 @@ function addAudit(action, reason = '') {
   if (typeof persistAudit === 'function') persistAudit(S.audit[0]);
 }
 function toast(msg) {
+  if (ABGLEICH || HINTERGRUND) return;
   let el = document.getElementById('toast');
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.textContent = msg; el.classList.add('show');
@@ -239,8 +243,10 @@ async function afterLogin(user) {
     await c.auth.signOut({ scope: 'local' }); Cloud.user = null; render(); return;
   }
   S.mode = 'cloud';
+  if (HINTERGRUND) S.hotelId = Cloud.hotels.find(h => same(h.name) === same(KB.name))?.id || S.hotelId;
   if (!Cloud.hotels.some(h => h.id === S.hotelId)) S.hotelId = Cloud.hotels[0].id;
   if (Cloud.profile.role !== 'admin') { S.role = 'staff'; if (Cloud.profile.role === 'reception') S.staffTeam = 'Rezeption'; if (Cloud.profile.role === 'kitchen') S.staffTeam = 'Küche'; }
+  if (ABGLEICH) return abgleichBereit();
   await tabStart(); await loadAll(); subscribe(); render();
 }
 async function logout() {
@@ -250,42 +256,47 @@ async function logout() {
 function useLocal() { S = Store.load(); S.mode = 'local'; localRoutines(); save(); render(); }
 
 // ---------- Laden
-async function loadAll() {
+// v35: Nach einer Änderung wird nur geladen, was dazu gehört. Alles zusammen beim Start, nach Verbindungsabbruch und alle 5 Minuten bei Bewegung.
+const TEILE = { hb_zimmerstatus: [1, 2], zimmer_status: [1, 2], hb_aufgaben: [2], hb_anfragen: [3], hb_uebergaben: [4], hb_protokoll: [5], hb_einstellungen: [6], hb_aufenthalte: [7, 14], bookings: [8, 9, 14], hb_routinen: [10], maintenance_tickets: [11], hb_beschwerden: [12], lost_found_items: [13], hb_reservierungen: [17], restaurant_reservations: [18], orders: [19], concierge_requests: [20] };
+const VOLL = new Set(['zimmer_status', 'bookings', 'hb_routinen', 'hb_aufenthalte']); // hier rechnet der Server beim Tagesstart mit (Abreisen, Reinigung, Routinen)
+const Teil = { q: null, H: '', voll: 0, tag: '', offen: new Set(), alles: false };
+async function loadAll(nur) {
   if (Cloud.kiosk) return;
   if (Outbox.jobs.length) { Outbox.reload = true; return; } // erst speichern, dann laden
   const seq = Outbox.seq, c = sbClient(), H = S.hotelId, since = new Date(Date.now() - 14 * 864e5).toISOString();
   Cloud.loading = true;
-  const today = ymd(), bis = plusDays(today, 31), alt = plusDays(today, -1);
-  { const { error } = await c.rpc('hb_tagesstart', { p_hotel: H }); if (error) console.warn('Tagesstart', error.message); }
+  const today = ymd(), bis = plusDays(today, 31), alt = plusDays(today, -1); if (!nur || Teil.H !== H || !Teil.q || Teil.tag !== today || Date.now() - Teil.voll > 5 * 60000) nur = null; if (nur) Teil.offen.forEach(i => nur.add(i)); const geholt = [...Teil.offen]; Teil.offen.clear();
+  if (!nur) { const { error } = await c.rpc('hb_tagesstart', { p_hotel: H }); if (error) console.warn('Tagesstart', error.message); }
   const q = await Promise.all([
-    c.from('rooms').select('id, room_number, floor, is_active').eq('hotel_id', H),
-    c.from('hb_zimmerstatus').select('*').eq('hotel_id', H),
-    c.from('hb_aufgaben').select('*').eq('hotel_id', H).or(`status.neq.erledigt,erledigt_at.gte.${since}`).order('created_at', { ascending: false }).limit(500),
-    c.from('hb_anfragen').select('*').eq('hotel_id', H).or(`status.neq.Erledigt,erledigt_at.gte.${since}`).order('eingegangen_at', { ascending: false }).limit(300),
-    c.from('hb_uebergaben').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(30),
-    c.from('hb_protokoll').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(300),
-    c.from('hb_einstellungen').select('*').eq('hotel_id', H).maybeSingle(),
-    c.from('hb_aufenthalte').select('*').eq('hotel_id', H).neq('status', 'storniert').or(`abreise.gte.${alt},status.in.(erwartet,da)`).order('anreise').limit(1000),
-    c.from('bookings').select('id, room_id, check_in, check_out, guests_count, status, profiles!guest_id(full_name)').eq('hotel_id', H).gte('check_out', alt).lte('check_in', bis).in('status', ['confirmed', 'checked_in', 'completed']).limit(1000),
-    c.from('pms_reservierungen').select('id, quelle, gast_vorname, gast_nachname, anreise, abreise, erwachsene, kinder, status').eq('hotel_id', H).is('booking_id', null).gte('abreise', alt).lte('anreise', bis).limit(1000),
-    c.from('hb_routinen').select('*').eq('hotel_id', H).order('created_at'),
-    c.from('maintenance_tickets').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(500),
-    c.from('hb_beschwerden').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(300),
-    c.from('lost_found_items').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(300),
-    c.rpc('hb_fruehstueck', { p_hotel: H, p_von: today, p_bis: plusDays(today, 7) }),
-    c.from('externe_belegungen').select('id, room_id, start_datum, ende_datum, titel, externe_kalender(name)').eq('hotel_id', H).gte('ende_datum', alt).lte('start_datum', bis).limit(1000),
-    c.from('restaurant_tables').select('id, table_number, plaetze, bereich').eq('hotel_id', H),
-    c.from('hb_reservierungen').select('*').eq('hotel_id', H).gte('datum', today).lte('datum', bis).order('datum').limit(1000),
-    c.from('restaurant_reservations').select('id, reservation_date, reservation_time, persons_count, area, special_requests, status, table_id, dauer_min, sitzt_seit, profiles!guest_id(full_name)').eq('hotel_id', H).gte('reservation_date', today).lte('reservation_date', bis).limit(1000),
-    c.rpc('hb_bestellungen', { p_hotel: H }),
-    c.from('concierge_requests').select('id, room_id, request_type, details, status, created_at').eq('hotel_id', H).in('status', ['open', 'in_progress']).order('created_at').limit(200),
-    c.from('staff_announcements').select('id, title, body, created_at').eq('hotel_id', H).order('created_at', { ascending: false }).limit(5)
-  ]);
+    () => c.from('rooms').select('id, room_number, floor, is_active').eq('hotel_id', H),
+    () => c.from('hb_zimmerstatus').select('*').eq('hotel_id', H),
+    () => c.from('hb_aufgaben').select('*').eq('hotel_id', H).or(`status.neq.erledigt,erledigt_at.gte.${since}`).order('created_at', { ascending: false }).limit(500),
+    () => c.from('hb_anfragen').select('*').eq('hotel_id', H).or(`status.neq.Erledigt,erledigt_at.gte.${since}`).order('eingegangen_at', { ascending: false }).limit(300),
+    () => c.from('hb_uebergaben').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(30),
+    () => c.from('hb_protokoll').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(300),
+    () => c.from('hb_einstellungen').select('*').eq('hotel_id', H).maybeSingle(),
+    () => c.from('hb_aufenthalte').select('*').eq('hotel_id', H).neq('status', 'storniert').or(`abreise.gte.${alt},status.in.(erwartet,da)`).order('anreise').limit(1000),
+    () => c.from('bookings').select('id, room_id, check_in, check_out, guests_count, status, profiles!guest_id(full_name)').eq('hotel_id', H).gte('check_out', alt).lte('check_in', bis).in('status', ['confirmed', 'checked_in', 'completed']).limit(1000),
+    () => c.from('pms_reservierungen').select('id, quelle, gast_vorname, gast_nachname, anreise, abreise, erwachsene, kinder, status').eq('hotel_id', H).is('booking_id', null).gte('abreise', alt).lte('anreise', bis).limit(1000),
+    () => c.from('hb_routinen').select('*').eq('hotel_id', H).order('created_at'),
+    () => c.from('maintenance_tickets').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(500),
+    () => c.from('hb_beschwerden').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(300),
+    () => c.from('lost_found_items').select('*').eq('hotel_id', H).order('created_at', { ascending: false }).limit(300),
+    () => c.rpc('hb_fruehstueck', { p_hotel: H, p_von: today, p_bis: plusDays(today, 7) }),
+    () => c.from('externe_belegungen').select('id, room_id, start_datum, ende_datum, titel, externe_kalender(name)').eq('hotel_id', H).gte('ende_datum', alt).lte('start_datum', bis).limit(1000),
+    () => c.from('restaurant_tables').select('id, table_number, plaetze, bereich').eq('hotel_id', H),
+    () => c.from('hb_reservierungen').select('*').eq('hotel_id', H).gte('datum', today).lte('datum', bis).order('datum').limit(1000),
+    () => c.from('restaurant_reservations').select('id, reservation_date, reservation_time, persons_count, area, special_requests, status, table_id, dauer_min, sitzt_seit, profiles!guest_id(full_name)').eq('hotel_id', H).gte('reservation_date', today).lte('reservation_date', bis).limit(1000),
+    () => c.rpc('hb_bestellungen', { p_hotel: H }),
+    () => c.from('concierge_requests').select('id, room_id, request_type, details, status, created_at').eq('hotel_id', H).in('status', ['open', 'in_progress']).order('created_at').limit(200),
+    () => c.from('staff_announcements').select('id, title, body, created_at').eq('hotel_id', H).order('created_at', { ascending: false }).limit(5)
+  ].map((f, i) => !nur || nur.has(i) ? f() : Teil.q[i]));
   Cloud.loading = false;
   const err = q.find((r, i) => r.error && i !== 3); // Anfragen: Küche hat keinen Zugriff (gewollt)
-  if (err) { if (Cloud.ready) Cloud.netError = 'Keine Verbindung. Der angezeigte Stand kann veraltet sein.'; else Cloud.error = 'Laden fehlgeschlagen: ' + err.error.message; netbar(); return; }
+  if (err) { geholt.forEach(i => Teil.offen.add(i)); if (nur) Teil.voll = 0; if (Cloud.ready) Cloud.netError = 'Keine Verbindung. Der angezeigte Stand kann veraltet sein.'; else Cloud.error = 'Laden fehlgeschlagen: ' + err.error.message; netbar(); return; }
   if (H !== S.hotelId) return;
-  if (Cloud.ready && seq !== Outbox.seq) { scheduleReload(); return; } // inzwischen wurde etwas geändert
+  if (Cloud.ready && seq !== Outbox.seq) { if (nur) { nur.forEach(i => Teil.offen.add(i)); scheduleReload([]); } else scheduleReload(); return; } // inzwischen wurde etwas geändert
+  Teil.q = q; Teil.H = H; if (!nur) { Teil.voll = Date.now(); Teil.tag = today; }
   Cloud.netError = ''; netbar();
   const [rooms, zs, tasks, msgs, hos, prot, sett, stays, books, pms, routs, ticks, compl, lost, bf, ext, tables, resv, gfresv, orders, wishes, news] = q.map(r => r.data);
   const st = Object.fromEntries((zs || []).map(z => [z.room_id, z]));
@@ -320,8 +331,8 @@ async function loadAll() {
   S.tasks.forEach(t => remember('task', t)); S.inbox.forEach(m => remember('msg', m)); S.handovers.forEach(h => remember('handover', h));
   Object.entries({ stay: S.stays, routine: S.routines, ticket: S.tickets, complaint: S.complaints, lost: S.lost, resv: S.resv.filter(x => x.src === 'own') }).forEach(([k, l]) => l.forEach(x => remember(k, x)));
   S.property = hotelName(); S.properties = Cloud.hotels.map(h => h.name);
-  await pinLaden(sbClient(), S.hotelId); Cloud.ready = true; Cloud.error = ''; const want = startPage && !Cloud.started ? startPage : ''; Cloud.started = true; if (want === 'menu' && isAdmin()) setTimeout(() => kOpen(startGericht || '')); else if (want && may(want)) S.page = want;
-  await loadRegulars(); dueChecks();
+  if (nur) return; const stamm = loadRegulars(); await pinLaden(sbClient(), S.hotelId); Cloud.ready = true; Cloud.error = ''; const want = startPage && !Cloud.started ? startPage : ''; Cloud.started = true; if (want === 'menu' && isAdmin()) setTimeout(() => kOpen(startGericht || '')); else if (want && may(want)) S.page = want;
+  await stamm; dueChecks();
 }
 const hotelName = () => (Cloud.hotels.find(h => h.id === S.hotelId) || {}).name || '';
 async function switchHotel(name) { const h = Cloud.hotels.find(x => x.name === name); if (!h) return; if (Outbox.jobs.length) { toast('Bitte warten, bis alles gespeichert ist.'); render(); return; } S.hotelId = h.id; Cloud.ready = false; savePrefs(); unsubscribe(); render(); await loadAll(); subscribe(); render(); }
@@ -332,18 +343,19 @@ function subscribe() {
   unsubscribe();
   const H = S.hotelId, c = sbClient();
   sbChannel = c.channel('hb-' + H);
-  ['hb_aufgaben', 'hb_anfragen', 'hb_zimmerstatus', 'hb_uebergaben', 'hb_aufenthalte', 'hb_beschwerden', 'hb_routinen', 'maintenance_tickets', 'bookings', 'zimmer_status', 'hb_reservierungen', 'restaurant_reservations', 'orders', 'concierge_requests'].forEach(t => sbChannel.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: 'hotel_id=eq.' + H }, scheduleReload)
-    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: t }, scheduleReload)); // Löschungen kommen nur ohne Filter an
-  let was = false;
+  ['hb_aufgaben', 'hb_anfragen', 'hb_zimmerstatus', 'hb_uebergaben', 'hb_aufenthalte', 'hb_beschwerden', 'hb_routinen', 'maintenance_tickets', 'bookings', 'zimmer_status', 'hb_reservierungen', 'restaurant_reservations', 'orders', 'concierge_requests'].forEach(t => sbChannel.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: 'hotel_id=eq.' + H }, () => scheduleReload(VOLL.has(t) ? null : TEILE[t]))
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: t }, () => scheduleReload(VOLL.has(t) ? null : TEILE[t]))); // Löschungen kommen nur ohne Filter an
+  dpKanal(); let was = false;
   sbChannel.subscribe(st => {
     if (st === 'SUBSCRIBED') { if (was) scheduleReload(); was = true; }
     else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { Cloud.netError = 'Live-Verbindung unterbrochen. Der angezeigte Stand kann veraltet sein.'; netbar(); }
   });
 }
-function unsubscribe() { if (sbChannel) { sbClient()?.removeChannel(sbChannel); sbChannel = null; } }
-function scheduleReload() {
+function unsubscribe() { dpKanalZu(); if (sbChannel) { sbClient()?.removeChannel(sbChannel); sbChannel = null; } }
+function scheduleReload(teile) {
+  if (Array.isArray(teile)) teile.forEach(i => Teil.offen.add(i)); else Teil.alles = true;
   clearTimeout(reloadTimer);
-  reloadTimer = setTimeout(async () => { await loadAll(); safeRender(); }, 400);
+  reloadTimer = setTimeout(async () => { const nur = Teil.alles ? null : new Set(Teil.offen); Teil.alles = false; await loadAll(nur); safeRender(); }, 400);
 }
 // Offenes Formular oder angefangener Text: nicht überschreiben, auch wenn das Feld gerade keinen Fokus hat
 let formTouched = false;
@@ -399,7 +411,7 @@ async function flush() {
 }
 function persist(kind, obj) {
   if (!isCloud()) return;
-  const [table, key] = TABLE[kind], row = ROW[kind](obj), c = sbClient();
+  const [table, key] = TABLE[kind], row = ROW[kind](obj), c = sbClient(); (TEILE[table] || []).forEach(i => Teil.offen.add(i));
   if (kind === 'room' || kind === 'settings') {
     enqueue(() => c.from(table).upsert(row, { onConflict: key }));
     if (kind === 'room' && GF_ROOM[obj.status]) enqueue(() => c.from('zimmer_status').upsert({ ...row, status: GF_ROOM[obj.status] }, { onConflict: 'room_id' }));
@@ -415,12 +427,12 @@ function persist(kind, obj) {
 }
 function persistDelete(kind, id) {
   if (!isCloud()) return;
-  const [table, key] = TABLE[kind], c = sbClient(); Base.delete(kind + id);
+  const [table, key] = TABLE[kind], c = sbClient(); Base.delete(kind + id); (TEILE[table] || []).forEach(i => Teil.offen.add(i));
   enqueue(() => c.from(table).delete().eq(key, id));
 }
 function persistAudit(a) {
   if (!isCloud()) return;
-  const c = sbClient(), row = { hotel_id: S.hotelId, actor: Cloud.user.id, actor_name: a.actor, aktion: a.action.slice(0, 500), grund: (a.reason || '').slice(0, 500) || null, created_at: a.iso };
+  Teil.offen.add(5); const c = sbClient(), row = { hotel_id: S.hotelId, actor: Cloud.user.id, actor_name: a.actor, aktion: a.action.slice(0, 500), grund: (a.reason || '').slice(0, 500) || null, created_at: a.iso };
   enqueue(() => c.from('hb_protokoll').insert(row));
 }
 function cloudFail(error) {
@@ -459,6 +471,9 @@ function loginPage() {
 
 // ---------- Start & Grundgerüst
 function init() {
+  if (ABGLEICH || HINTERGRUND) window.hbDa = true;
+  if (ABGLEICH) return abgleichStart();
+  if (HINTERGRUND) { S = { ...seed(), ...loadPrefs(), mode: 'cloud', role: 'owner' }; loadLocal(); return; } // angemeldet wird in hinTakt
   const pr = loadPrefs();
   // Wer die App schon lokal genutzt hat, bleibt zunächst lokal (keine Daten verstecken)
   if (pr.mode === 'local' || (!pr.mode && localStorage.getItem(STORE_KEY))) { S = Store.load(); S.mode = 'local'; }
@@ -473,7 +488,8 @@ function init() {
   if (S.mode === 'local') localRoutines();
   render(); loadLocal();
   if (S.mode === 'cloud') cloudInit().then(render);
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.controller?.postMessage({ laeuft: true }); }
+  window.hbDa = true; try { sessionStorage.removeItem('hb-start'); } catch {}
 }
 
 function navFor() {
@@ -482,6 +498,7 @@ function navFor() {
 }
 
 function render() {
+  if (ABGLEICH || HINTERGRUND) return;
   const $ = id => document.getElementById(id);
   formTouched = false; Cloud.pendingRender = false;
   const kitchen = isCloud() && Cloud.profile?.role === 'kitchen';
@@ -512,7 +529,7 @@ function render() {
   $('propertyName').textContent = ' · ' + S.property;
   const nav = navFor();
   if (!nav.includes(S.page) && !(['scan', 'qr'].includes(S.page) && isCloud() && nav.includes('rooms')) && !(S.page === 'scan' && isCloud()) && !(isCloud() && HIDDEN17[S.page]?.some(k => nav.includes(k)))) S.page = nav[0];
-  $('content').innerHTML = pageHtml();
+  try { $('content').innerHTML = pageHtml(); } catch (e) { console.error('Seite ' + S.page, e); $('content').innerHTML = head(tr(S.page), '') + '<div class="notice red"><b>Diese Seite lässt sich gerade nicht anzeigen</b>Alle anderen Seiten gehen weiter. <button class="linkbtn" onclick="Object.keys(Lazy).forEach(k=>delete Lazy[k]);render()">Noch einmal versuchen</button></div>'; }
   if (S.page === 'apps' && appSearch) filterApps();
   if (['import'].includes(S.page)) loadLocal();
   document.querySelector('footer').textContent = isCloud() ? tr('footCloud') : tr('foot');
@@ -523,14 +540,14 @@ function render() {
 function go(p) { S.page = p; Object.keys(Lazy).forEach(k => { if (Date.now() - (Lazy[k].at || 0) > 20000 && Lazy[k].data !== undefined && k.split('|')[0] === ({ settings: 'report', clock: 'times', ueb: 'leit', geld: 'leit', akte: 'leit', roster: may('team') ? 'roster' : 'myshifts' }[p] || p)) delete Lazy[k]; }); render(); window.scrollTo(0, 0); }
 function head(title, sub = '', actions = '') { return `<div class="pagehead"><div><h1>${title}</h1><p>${sub}</p></div>${actions}</div>`; }
 function pageHtml() {
-  const pages = { overview: S.role === 'owner' ? overview : staffHome, wishes: wishesPage, channels: channelsPage, resto: restoPage, orders: ordersPage, menu: menuPage, recht: rechtPage, lohn: lohnPage, ueb: uebPage, geld: geldPage, akte: aktePage, rechte: rechtePage, parties: partiesPage, haccp: haccpPage, stock: stockPage, clock: clockPage, roster: rosterPage, team: teamPage, closing: closingPage, more: morePage, apps: appsPage, plan: planPage, sheet: sheetPage, import: importPage, ready: readyPage, links: linksPage, scanner: scannerPage, etiketten: etikettenPage, invliste: invlistePage, tempblatt: tempblattPage, schulung: schulungPage, nachweis: nachweisPage, kegel: kegelPage, belegung: belegungPage, push: pushPage, checks: checksPage, regulars: regularsPage, month: monthPage, zettel: zettelPage, woche: wochePage, mhd: mhdPage, scan: scanPage, qr: qrPage, rooms: roomsPage, tasks: tasksPage, inbox: inboxPage, handover: handoverPage, reports: reportsPage, setup: setupPage, scenario: scenarioPage, day_: dayPage, service: servicePage, complaints: complaintsPage, lost: lostPage, routines: routinesPage, knowledge: knowledgePage, settings: settingsPage };
+  const pages = { overview: S.role === 'owner' ? overview : staffHome, wishes: wishesPage, channels: channelsPage, resto: restoPage, orders: ordersPage, menu: menuPage, recht: rechtPage, lohn: lohnPage, ueb: uebPage, geld: geldPage, akte: aktePage, rechte: rechtePage, parties: partiesPage, haccp: haccpPage, stock: stockPage, clock: clockPage, roster: rosterPage, team: teamPage, closing: closingPage, more: morePage, apps: appsPage, plan: planPage, sheet: sheetPage, import: importPage, ready: readyPage, links: linksPage, scanner: scannerPage, etiketten: etikettenPage, invliste: invlistePage, tempblatt: tempblattPage, schulung: schulungPage, nachweis: nachweisPage, kegel: kegelPage, belegung: belegungPage, push: pushPage, checks: checksPage, regulars: regularsPage, month: monthPage, zettel: zettelPage, woche: wochePage, mhd: mhdPage, verkauf: verkaufPage, belege: belegePage, betrieb: betriebPage, reinigung: reinigungPage, reinblatt: reinblattPage, einarb: einarbPage, kalender: kalenderPage, scan: scanPage, qr: qrPage, rooms: roomsPage, tasks: tasksPage, inbox: inboxPage, handover: handoverPage, reports: reportsPage, setup: setupPage, scenario: scenarioPage, day_: dayPage, service: servicePage, complaints: complaintsPage, lost: lostPage, routines: routinesPage, knowledge: knowledgePage, settings: settingsPage };
   return (pages[S.page] || pages.overview)();
 }
 const emptyBox = () => `<div class="empty">${tr('empty')}</div>`;
 
 // ---------- Abweichungen (berechnet aus echten Daten)
 function exceptionsList() {
-  const list = isCloud() ? [...dutyAlerts(), ...(cloudUp() && may('belegung') ? planAlerts() : []), ...(cloudUp() ? [...v30Alerts(), ...v17Alerts(), ...karteAlerts(), ...rechtAlerts(), ...leitAlerts()] : [])] : [];
+  const list = isCloud() ? [...dutyAlerts(), ...(cloudUp() && may('belegung') ? planAlerts() : []), ...(cloudUp() ? [...v30Alerts(), ...v32Alerts(), ...v33Alerts(), ...v34Alerts(), ...v17Alerts(), ...karteAlerts(), ...rechtAlerts(), ...leitAlerts()] : [])] : [];
   S.tasks.filter(isOverdue).forEach(t => list.push({ level: 'red', title: `${tr('overdue')}: ${t.title}`, text: `${t.team}${t.room ? ' · ' + tr('room') + ' ' + t.room : ''} · ${tr('due')} ${fmt(t.due)}`, go: 'tasks' }));
   S.tasks.filter(t => t.status === 'eskaliert').forEach(t => list.push({ level: 'red', title: `${tr('escalated')}: ${t.title}`, text: `${t.team}${t.room ? ' · ' + tr('room') + ' ' + t.room : ''}`, go: 'tasks' }));
   S.tasks.filter(t => isOpen(t) && t.priority === 'Dringend' && !isOverdue(t) && t.status !== 'eskaliert').forEach(t => list.push({ level: 'amber', title: `${tr('critical')}: ${t.title}`, text: `${t.team}${t.room ? ' · ' + tr('room') + ' ' + t.room : ''}`, go: 'tasks' }));
@@ -1062,7 +1079,7 @@ const dayName = d => d === ymd() ? 'heute' : d === plusDays(ymd(), 1) ? 'morgen'
 const teamIn = t => /housekeeping|reinigung|zimmermädchen|putz|handt[uü]ch|bettw|staubsaug/i.test(t) ? 'Housekeeping' : /wartung|technik|hausmeister|reparier/i.test(t) ? 'Wartung' : /küche|koch/i.test(t) ? 'Küche' : /frühstück/i.test(t) ? 'Frühstück' : /\bservice\b|kellner|restaurant/i.test(t) ? 'Service' : /rezeption|empfang/i.test(t) ? 'Rezeption' : null;
 const STATUSW = [['blocked', /gesperrt|sperren|\bsperr/i], ['inspect', /kontroll|gereinigt|geputzt|fertig/i], ['cleaning', /in reinigung|in arbeit|wird (?:gerade )?(?:gereinigt|geputzt)/i], ['dirty', /schmutzig|dreckig|zu reinigen|nicht sauber|muss (?:noch )?(?:gereinigt|geputzt) werden|(?:reinigen|putzen)$/i], ['departure', /abreise/i], ['occupied', /belegt/i], ['clean', /sauber|\bfrei\b|freigeben|bezugsfertig/i]];
 function statusIn(t) { for (const k of ['cleaning', 'dirty']) if (STATUSW.find(x => x[0] === k)[1].test(t)) return k; return STATUSW.find(([, re]) => re.test(t))?.[0] || null; }
-const PAGES = { clock: /stempel|zeiterfassung/i, roster: /dienstplan|schichten/i, closing: /tagesabschluss|kassenabschluss/i, resto: /reservierung|tische/i, orders: /bestellung/i, menu: /speisekarte/i, ueb: /übernahme/i, geld: /bleibt übrig|gewinn/i, rechte: /\bpin\b|rechte der|berechtigung/i, akte: /personalmappe|personalakte/i, lohn: /lohnkosten|personalkosten|lohnrechner|lohn ?kalkulator/i, recht: /mindestlohn|minijob|gesetz|recht aktuell|rechtlich|vorschrift/i, haccp: /haccp|temperatur/i, plan: /vorschau|personalplanung/i, zettel: /stundenzettel|stundenliste|lohnbüro/i, woche: /wochenbericht/i, mhd: /haltbar|\bmhd\b|weggeworfen|verlustliste/i, month: /monatsauswertung|monatsbericht|auswertung/i, checks: /prüftermin|prüfung|wartungsplan/i, regulars: /stammg[aä]st/i, import: /listen? einlesen|import/i, ready: /startklar|systemcheck/i, links: /verbindung/i, scanner: /scanner/i, schulung: /schulung|unterweisung/i, kegel: /kegel/i, belegung: /belegung/i, push: /nachrichten einstellen|push/i, sheet: /notfallblatt/i, stock: /lager|bestand/i, parties: /feiern/i, wishes: /wünsche/i, channels: /portal|booking|kanäle/i, team: /mitarbeiter/i, overview: /übersicht|startseite/i, day_: /tagesliste|anreise|abreise/i, rooms: /zimmer/i, tasks: /aufgaben/i, inbox: /postfach|anfragen|nachrichten/i, handover: /übergabe/i, service: /wartung|mängel/i, complaints: /beschwerden/i, lost: /fundsachen/i, routines: /routinen/i, reports: /berichte?/i, knowledge: /wissen/i, setup: /einrichtung/i, settings: /einstellungen/i };
+const PAGES = { clock: /stempel|zeiterfassung/i, roster: /dienstplan|schichten/i, closing: /tagesabschluss|kassenabschluss/i, resto: /reservierung|tische/i, orders: /bestellung/i, menu: /speisekarte/i, ueb: /übernahme/i, geld: /bleibt übrig|gewinn/i, rechte: /\bpin\b|rechte der|berechtigung/i, akte: /personalmappe|personalakte/i, lohn: /lohnkosten|personalkosten|lohnrechner|lohn ?kalkulator/i, recht: /mindestlohn|minijob|gesetz|recht aktuell|rechtlich|vorschrift/i, haccp: /haccp|temperatur/i, plan: /vorschau|personalplanung/i, zettel: /stundenzettel|stundenliste|lohnbüro/i, woche: /wochenbericht/i, verkauf: /rezept|verkauft|bestellvorschlag/i, belege: /rechnung/i, betrieb: /sicherung|backup|ausfall/i, reinigung: /reinigungsplan|putzplan/i, einarb: /einarbeit|einweis|neue leute/i, mhd: /haltbar|\bmhd\b|weggeworfen|verlustliste/i, month: /monatsauswertung|monatsbericht|auswertung/i, checks: /prüftermin|prüfung|wartungsplan/i, regulars: /stammg[aä]st/i, import: /listen? einlesen|import/i, ready: /startklar|systemcheck/i, links: /verbindung/i, scanner: /scanner/i, schulung: /schulung|unterweisung/i, kegel: /kegel/i, belegung: /belegung/i, push: /nachrichten einstellen|push/i, sheet: /notfallblatt/i, stock: /lager|bestand/i, parties: /feiern/i, wishes: /wünsche/i, channels: /portal|booking|kanäle/i, team: /mitarbeiter/i, overview: /übersicht|startseite/i, day_: /tagesliste|anreise|abreise/i, rooms: /zimmer/i, tasks: /aufgaben/i, inbox: /postfach|anfragen|nachrichten/i, handover: /übergabe/i, service: /wartung|mängel/i, complaints: /beschwerden/i, lost: /fundsachen/i, routines: /routinen/i, reports: /berichte?/i, knowledge: /wissen/i, setup: /einrichtung/i, settings: /einstellungen/i };
 const words = s => s.toLowerCase().replace(/[^\wäöüß ]/g, ' ').split(' ').filter(w => w.length > 2 && !/^(die|der|das|den|dem|und|ist|sind|für|von|vom|zum|zur|mit|aufgabe|erledigt|fertig|herr|frau|familie|was|wie|steht|über|hat|haben|wird)$/.test(w));
 function findStay(t, list) {
   const r = findRoom(t); if (r.room) return list.filter(s => s.room === r.room.no); if (r.asked) return [];
@@ -1325,7 +1342,7 @@ function watchHotel() {
   Asst.known = now; Asst.scope = S.hotelId + S.role + S.staffTeam;
   if (Asst.alerts) visibleTasks().filter(t => isOpen(t) && t.desc === 'Erinnerung' && t.due && new Date(t.due) <= new Date() && Date.now() - new Date(t.due) < 15 * 60000 && !Asst.announced.has(t.id)).forEach(t => { Asst.announced.add(t.id); notify(`Erinnerung: ${t.title}.`, 'tasks'); });
 }
-function notify(text, page) { Asst.log.push({ text, alert: true, buttons: [['Ansehen', null, () => { go(page); return null; }]] }); Asst.log = Asst.log.slice(-40); if (!Asst.open) { Asst.unread = (Asst.unread || 0) + 1; toast(text); } drawAsst(); if (!Asst.listening) speak(text, true); }
+function notify(text, page) { if (HINTERGRUND) return; Asst.log.push({ text, alert: true, buttons: [['Ansehen', null, () => { go(page); return null; }]] }); Asst.log = Asst.log.slice(-40); if (!Asst.open) { Asst.unread = (Asst.unread || 0) + 1; toast(text); } drawAsst(); if (!Asst.listening) speak(text, true); }
 setInterval(watchHotel, 20000);
 
 // ---------- Anzeige
@@ -1358,19 +1375,19 @@ document.addEventListener('keydown', e => { if (e.ctrlKey && e.code === 'Space')
 const NAVGROUPS = [
   ['Heute', ['overview', 'day_', 'belegung', 'tasks', 'handover', 'inbox', 'wishes', 'sheet']],
   ['Hotel', ['rooms', 'service', 'checks', 'lost', 'complaints', 'regulars', 'channels']],
-  ['Restaurant', ['resto', 'kegel', 'orders', 'menu', 'parties', 'haccp', 'scanner', 'stock', 'mhd']],
-  ['Team', ['clock', 'roster', 'team', 'schulung', 'knowledge', 'push']],
+  ['Restaurant', ['resto', 'kegel', 'orders', 'menu', 'parties', 'haccp', 'reinigung', 'scanner', 'stock', 'verkauf', 'mhd']],
+  ['Team', ['clock', 'roster', 'team', 'einarb', 'schulung', 'knowledge', 'push']],
   ['Programme', ['apps', 'links', 'more']],
-  ['Leitung', ['ueb', 'geld', 'lohn', 'akte', 'rechte', 'recht', 'ready', 'plan', 'zettel', 'woche', 'month', 'closing', 'import', 'routines', 'reports', 'setup', 'scenario', 'settings']]
+  ['Leitung', ['ueb', 'geld', 'belege', 'lohn', 'akte', 'rechte', 'recht', 'betrieb', 'ready', 'plan', 'zettel', 'woche', 'month', 'closing', 'import', 'routines', 'reports', 'setup', 'scenario', 'settings']]
 ];
-const CLOUDONLY = ['rechte', 'ueb', 'geld', 'akte', 'lohn', 'recht', 'scanner', 'schulung', 'kegel', 'belegung', 'links', 'ready', 'plan', 'zettel', 'woche', 'mhd', 'month', 'import', 'push', 'checks', 'regulars', 'wishes', 'channels', 'orders', 'menu', 'parties', 'haccp', 'stock', 'clock', 'roster', 'team', 'closing', 'more'];
+const CLOUDONLY = ['betrieb', 'reinigung', 'einarb', 'verkauf', 'belege', 'rechte', 'ueb', 'geld', 'akte', 'lohn', 'recht', 'scanner', 'schulung', 'kegel', 'belegung', 'links', 'ready', 'plan', 'zettel', 'woche', 'mhd', 'month', 'import', 'push', 'checks', 'regulars', 'wishes', 'channels', 'orders', 'menu', 'parties', 'haccp', 'stock', 'clock', 'roster', 'team', 'closing', 'more'];
 const STAFFNAV = {
-  Rezeption: ['overview', 'day_', 'belegung', 'kegel', 'tasks', 'rooms', 'inbox', 'wishes', 'resto', 'orders', 'parties', 'handover', 'service', 'complaints', 'lost', 'regulars', 'checks', 'scanner', 'stock', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'sheet', 'apps', 'links'],
-  Housekeeping: ['overview', 'rooms', 'tasks', 'service', 'lost', 'scanner', 'stock', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  Wartung: ['overview', 'service', 'checks', 'tasks', 'rooms', 'scanner', 'stock', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  'Frühstück': ['overview', 'day_', 'tasks', 'orders', 'haccp', 'scanner', 'stock', 'mhd', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  Service: ['overview', 'resto', 'belegung', 'kegel', 'regulars', 'orders', 'menu', 'tasks', 'parties', 'handover', 'haccp', 'scanner', 'stock', 'mhd', 'service', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps'],
-  'Küche': ['overview', 'orders', 'resto', 'menu', 'haccp', 'scanner', 'stock', 'mhd', 'day_', 'tasks', 'service', 'handover', 'clock', 'roster', 'schulung', 'knowledge', 'push', 'apps', 'links']
+  Rezeption: ['overview', 'day_', 'belegung', 'kegel', 'tasks', 'rooms', 'inbox', 'wishes', 'resto', 'orders', 'parties', 'handover', 'service', 'complaints', 'lost', 'regulars', 'checks', 'scanner', 'stock', 'clock', 'roster', 'reinigung', 'einarb', 'schulung', 'knowledge', 'push', 'sheet', 'apps', 'links'],
+  Housekeeping: ['overview', 'rooms', 'tasks', 'service', 'lost', 'scanner', 'stock', 'handover', 'clock', 'roster', 'reinigung', 'einarb', 'schulung', 'knowledge', 'push', 'apps'],
+  Wartung: ['overview', 'service', 'checks', 'tasks', 'rooms', 'scanner', 'stock', 'handover', 'clock', 'roster', 'reinigung', 'einarb', 'schulung', 'knowledge', 'push', 'apps'],
+  'Frühstück': ['overview', 'day_', 'tasks', 'orders', 'haccp', 'scanner', 'stock', 'mhd', 'service', 'handover', 'clock', 'roster', 'reinigung', 'einarb', 'schulung', 'knowledge', 'push', 'apps'],
+  Service: ['overview', 'resto', 'belegung', 'kegel', 'regulars', 'orders', 'menu', 'tasks', 'parties', 'handover', 'haccp', 'scanner', 'stock', 'mhd', 'service', 'clock', 'roster', 'reinigung', 'einarb', 'schulung', 'knowledge', 'push', 'apps'],
+  'Küche': ['overview', 'orders', 'resto', 'menu', 'haccp', 'scanner', 'stock', 'verkauf', 'mhd', 'parties', 'day_', 'tasks', 'service', 'handover', 'clock', 'roster', 'reinigung', 'einarb', 'schulung', 'knowledge', 'push', 'apps', 'links']
 };
 STAFFNAV['Büro'] = [...new Set([...STAFFNAV.Rezeption, ...Object.values(STAFFNAV).flat()])];
 const buero = () => S.role === 'staff' && S.staffTeam === 'Büro', wTeam = () => S.role === 'staff' && !buero() ? S.staffTeam : 'Rezeption'; // Aufgaben kennen kein Team „Büro“
@@ -1382,17 +1399,18 @@ const badge = k => { const n = badgeN(k); return n ? ` <span class="count">${n}<
 function drawNav(nav) {
   const groups = NAVGROUPS.map(([g, l]) => [g, l.filter(k => nav.includes(k))]).filter(x => x[1].length);
   const btn = (k, cls) => `<button class="${cls} ${S.page === k ? 'active' : ''}" ${S.page === k ? 'aria-current="page"' : ''} onclick="closeSheet();go('${k}')">${tr(k)}${badge(k)}</button>`;
-  document.getElementById('nav').innerHTML = groups.map(([g, l]) => `<div class="navgroup">${g}</div>${l.map(k => btn(k, 'navbtn')).join('')}`).join('');
+  const vorn = navVorn(nav), rest = nav.filter(k => !vorn.includes(k)), offen = rest.includes(S.page), rn = rest.reduce((n, k) => n + badgeN(k), 0);
+  document.getElementById('nav').innerHTML = vorn.map(k => btn(k, 'navbtn')).join('') + (rest.length ? (offen && !NavAuf ? btn(S.page, 'navbtn') : '') + `<button class="navbtn navmehr" aria-expanded="${NavAuf}" onclick="NavAuf=!NavAuf;render()">${NavAuf ? 'Weniger' : `Mehr (${rest.length})`}${rn && !NavAuf ? ` <span class="count">${rn}</span>` : ''}</button>` + (NavAuf ? groups.map(([g, l]) => [g, l.filter(k => rest.includes(k))]).filter(x => x[1].length).map(([g, l]) => `<div class="navgroup">${g}</div>${l.map(k => btn(k, 'navbtn')).join('')}`).join('') : '') : '');
   const tabs = (TABS[S.role === 'owner' ? 'owner' : S.staffTeam] || TABS.owner).filter(k => nav.includes(k));
   document.getElementById('tabbar').innerHTML = tabs.map(k => btn(k, 'tab')).join('') + `<button class="tab ${tabs.includes(S.page) ? '' : 'active'}" onclick="openSheet()">Alle Bereiche</button>`;
-  document.getElementById('sheet').innerHTML = `<div class="sheethead"><b>Alle Bereiche</b><button class="btn" onclick="closeSheet()">Schließen</button></div>${groups.map(([g, l]) => `<h2>${g}</h2><div class="tiles">${l.map(k => btn(k, 'tile')).join('')}</div>`).join('')}<div class="sheetnote">${document.getElementById('modeNote').innerHTML}</div>`;
+  document.getElementById('sheet').innerHTML = `<div class="sheethead"><b>Alle Bereiche</b><button class="btn" onclick="closeSheet()">Schließen</button></div>${rest.length ? `<h2>Wichtig</h2><div class="tiles">${vorn.map(k => btn(k, 'tile')).join('')}</div>` : ''}${groups.map(([g, l]) => [g, rest.length ? l.filter(k => rest.includes(k)) : l]).filter(x => x[1].length).map(([g, l]) => `<h2>${g}</h2><div class="tiles">${l.map(k => btn(k, 'tile')).join('')}</div>`).join('')}<div class="sheetnote">${document.getElementById('modeNote').innerHTML}</div>`;
 }
 const openSheet = () => document.getElementById('sheet').classList.add('open');
 const closeSheet = () => document.getElementById('sheet').classList.remove('open');
 
 // ---------- Daten, die nur eine Seite braucht: erst beim Öffnen laden
 const Lazy = {}; const LOAD = {};
-const HIDDEN17 = { etiketten: ['scanner', 'haccp'], invliste: ['scanner'], tempblatt: ['haccp'], nachweis: ['team'] };
+const HIDDEN17 = { reinblatt: ['reinigung'], kalender: ['team'], etiketten: ['scanner', 'haccp'], invliste: ['scanner'], tempblatt: ['haccp'], nachweis: ['team'] };
 function need(key) {
   const z = Lazy[key];
   if (!z || z.hotel !== S.hotelId) { Lazy[key] = { hotel: S.hotelId }; refresh(key); }
@@ -1412,7 +1430,7 @@ async function act(run, msg, ...keys) {
   if (r?.error) { const m = r.error.message || ''; toast(/fetch|network|load failed/i.test(m) || !navigator.onLine ? 'Keine Verbindung. Bitte noch einmal versuchen.' : /row-level|permission|zugriff/i.test(m) ? 'Dafür fehlt die Berechtigung.' : 'Nicht gespeichert: ' + m); return false; }
   if (Array.isArray(r?.data) && !r.data.length) { toast('Der Eintrag ist nicht mehr da oder gesperrt.'); return false; }
   formTouched = false; const f = document.querySelector('#entryForm form'); if (f) f.remove();
-  if (msg) { toast(msg); if (Person.now && isShared()) addAudit(msg); } render(); keys.forEach(refresh); return r?.data ?? true;
+  if (msg) { toast(msg); if (Person.now && isShared()) addAudit(msg); } render(); keys.forEach(refresh); if (keys.some(k => ['duty', 'dp', 'crew', 'kegel'].includes(k))) { dpPing(); if (onPc() && dp()) dpSync(); } return r?.data ?? true;
 }
 const busyForm = e => { const b = e.target.querySelector('button.primary'); if (b) b.disabled = true; return () => { if (b) b.disabled = false; }; };
 const num = s => { const n = parseFloat(String(s ?? '').replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isNaN(n) ? null : n; };
@@ -1430,7 +1448,7 @@ async function saveNews(e) { const f = formVals(e), done = busyForm(e); if (awai
 async function deleteNews(id) { if (await loeschOk(tr('confirmDelete')) && await act(c => c.from('staff_announcements').delete().eq('id', id), 'Gelöscht')) scheduleReload(); }
 function staffHome() {
   const nav = navFor().filter(k => k !== 'overview');
-  return head(greeting().replace(/\.$/, ''), `${esc(S.property)} · ${esc(S.staffTeam)}`) + tabLeer() + dutyCards() + myRooms() + heroCard() + `<div class="tiles big">${nav.includes('menu') && !isAdmin() ? '' : kTile(true)}${nav.filter(k => k !== 'menu' || !isAdmin()).map(k => `<button class="tile" onclick="go('${k}')">${tr(k)}${badge(k)}</button>`).join('')}</div>` + newsCard();
+  return head(greeting().replace(/\.$/, ''), `${esc(S.property)} · ${esc(S.staffTeam)}`) + tabLeer() + dutyCards() + myRooms() + heroCard() + `<div class="tiles big">${nav.includes('menu') && !isAdmin() ? '' : kTile(true)}${(v => { const t = k => `<button class="tile" onclick="go('${k}')">${tr(k)}${badge(k)}</button>`, l = nav.filter(k => k !== 'menu' || !isAdmin()), a = l.filter(k => v.includes(k)), m = l.filter(k => !v.includes(k)); return a.map(t).join('') + '</div>' + (m.length ? `<details class="mehrk"><summary>Mehr (${m.length})</summary><div class="tiles big">${m.map(t).join('')}</div></details>` : ''); })(navVorn(navFor()))}` + newsCard();
 }
 
 // ---------- Restaurant: Reservierungen aus GuestFlow und eigene (Telefon, persönlich)
@@ -1494,7 +1512,7 @@ const newOrders = () => S.orders.filter(o => o.status === 'received' && !OLDORDE
 function ordersPage() {
   const col = (st, title, next, label) => { const l = S.orders.filter(o => o.status === st && !OLDORDER(o)); return `<section class="card s4"><h2>${title} (${l.length})</h2>${l.map(o => orderCard(o, next, label)).join('') || emptyBox()}</section>`; };
   const old = S.orders.filter(o => o.status !== 'delivered' && OLDORDER(o));
-  return head(tr('orders'), 'Bestellungen aus der GuestFlow-Gäste-App', onPc() && hasApp('kuechenmonitor') ? `<span class="tag ${geraet().kueche ? Kue.err ? 'red' : 'green' : ''}">Küchenmonitor ${geraet().kueche ? Kue.err ? 'gestört' : 'verbunden' : 'aus'}</span>` : '') + (Kue.err ? `<div class="notice red"><b>Nicht am Küchenmonitor angekommen</b>${esc(Kue.err)} Es wird weiter versucht.</div>` : '') + `<div class="grid">${col('received', 'Neu', 'preparing', 'Annehmen')}${col('preparing', 'In Arbeit', 'on_the_way', 'Fertig zum Servieren')}${col('on_the_way', 'Unterwegs', 'delivered', 'Serviert')}</div>${old.length ? `<section class="card gap"><details><summary>${old.length} alte, nie abgeschlossene Bestellungen</summary>${old.map(o => `<div class="row"><div><b>${ORDERKIND(o)} · ${fmt(o.zeit)}</b><small>${o.positionen.map(p => p.menge + '× ' + esc(p.name)).join(', ') || 'ohne Positionen'}</small></div><button class="btn" onclick="setOrder('${esc(o.id)}','cancelled')">Stornieren</button></div>`).join('')}</details></section>` : ''}`;
+  return head(tr('orders'), 'Bestellungen aus der GuestFlow-Gäste-App', onPc() && (hasApp('kuechenmonitor') || kueAdr()) ? `<span class="tag ${geraet().kueche ? Kue.err ? 'red' : 'green' : ''}">Küchenmonitor ${geraet().kueche ? Kue.err ? 'gestört' : 'verbunden' : 'aus'}</span>` : '') + (Kue.err ? `<div class="notice red"><b>Nicht am Küchenmonitor angekommen</b>${esc(Kue.err)} Es wird weiter versucht.</div>` : '') + `<div class="grid">${col('received', 'Neu', 'preparing', 'Annehmen')}${col('preparing', 'In Arbeit', 'on_the_way', 'Fertig zum Servieren')}${col('on_the_way', 'Unterwegs', 'delivered', 'Serviert')}</div>${old.length ? `<section class="card gap"><details><summary>${old.length} alte, nie abgeschlossene Bestellungen</summary>${old.map(o => `<div class="row"><div><b>${ORDERKIND(o)} · ${fmt(o.zeit)}</b><small>${o.positionen.map(p => p.menge + '× ' + esc(p.name)).join(', ') || 'ohne Positionen'}</small></div><button class="btn" onclick="setOrder('${esc(o.id)}','cancelled')">Stornieren</button></div>`).join('')}</details></section>` : ''}`;
 }
 function orderCard(o, next, label) {
   const m = Math.floor((Date.now() - new Date(o.zeit)) / 60000);
@@ -1517,8 +1535,8 @@ async function setWish(id, status) { if (await act(c => c.from('concierge_reques
 const PARTY = { neu: 'Neu', in_bearbeitung: 'In Bearbeitung', angebot: 'Angebot gesendet', bestaetigt: 'Bestätigt', abgesagt: 'Abgesagt' };
 LOAD.parties = async (c, H) => must(await c.from('feier_anfragen').select('*').eq('hotel_id', H).gte('datum', plusDays(ymd(), -14)).order('datum').limit(300));
 function partiesPage() {
-  const z = need('parties'); if (onPc()) need('bridge');
-  return head(tr('parties'), 'Anfragen von Website und Gäste-App', `<div class="btnrow">${hasApp('bestuhlung') ? `<button class="btn" onclick="openApp('bestuhlung')">Festwerk öffnen</button>` : ''}${canDelete() ? `<button class="btn" onclick="openGf('feiern')">Angebote in GuestFlow</button>` : ''}</div>`) + `<section class="card">${lazyBox(z, 'parties', d => d.map(p => `<div class="row msg ${p.status === 'abgesagt' ? 'faded' : ''}"><div><b>${dmy(p.datum)}${p.uhrzeit ? ' ' + esc(p.uhrzeit) : ''} · ${esc(p.anlass)} · ${p.personen} Pers.</b><small>${mayBook() ? esc(p.name) + ' · ' + esc(p.telefon || p.email) : ''}${p.raum ? ' · ' + esc(p.raum) : ''}${p.kegelbahn ? ' · Kegelbahn' : ''}</small>${p.menue_wunsch ? `<p class="msgtext">Menü: ${esc(p.menue_wunsch)}</p>` : ''}${p.nachricht ? `<p class="msgtext">${esc(p.nachricht)}</p>` : ''}${partyResult(p)}</div><div class="btnrow">${partyBtns(p)}${canDelete() && p.status === 'bestaetigt' ? `<button class="btn" onclick="toKontora('${esc(p.id)}')">An Kontora</button>` : ''}<select class="mini" aria-label="Status" ${mayBook() ? '' : 'disabled'} onchange="setParty('${esc(p.id)}',this.value)">${Object.entries(PARTY).map(([k, l]) => `<option value="${k}" ${k === p.status ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>`).join('') || '<div class="empty">Keine Anfragen</div>')}</section>${onPc() ? fwOnly(z.data || []) : ''}`;
+  const z = need('parties'); if (onPc()) need('bridge'); need('fplan'); if (may('verkauf')) need('rez');
+  return head(tr('parties'), 'Anfragen von Website und Gäste-App', `<div class="btnrow">${hasApp('bestuhlung') ? `<button class="btn" onclick="openApp('bestuhlung')">Festwerk öffnen</button>` : ''}${canDelete() ? `<button class="btn" onclick="openGf('feiern')">Angebote in GuestFlow</button>` : ''}</div>`) + `<section class="card">${lazyBox(z, 'parties', d => d.map(p => `<div class="row msg ${p.status === 'abgesagt' ? 'faded' : ''}"><div><b>${dmy(p.datum)}${p.uhrzeit ? ' ' + esc(p.uhrzeit) : ''} · ${esc(p.anlass)} · ${p.personen} Pers.</b><small>${mayBook() ? esc(p.name) + ' · ' + esc(p.telefon || p.email) : ''}${p.raum ? ' · ' + esc(p.raum) : ''}${p.kegelbahn ? ' · Kegelbahn' : ''}</small>${p.menue_wunsch ? `<p class="msgtext">Menü: ${esc(p.menue_wunsch)}</p>` : ''}${p.nachricht ? `<p class="msgtext">${esc(p.nachricht)}</p>` : ''}${planBox(p)}${fwOffenBox(p)}${partyResult(p)}</div><div class="btnrow">${belegTag(p)}${partyBtns(p)}${canDelete() && p.status === 'bestaetigt' ? `<button class="btn" onclick="toKontora('${esc(p.id)}')">An Kontora</button>` : ''}<select class="mini" aria-label="Status" ${mayBook() ? '' : 'disabled'} onchange="setParty('${esc(p.id)}',this.value)">${Object.entries(PARTY).map(([k, l]) => `<option value="${k}" ${k === p.status ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>`).join('') || '<div class="empty">Keine Anfragen</div>')}</section>${onPc() ? fwOnly(z.data || []) : ''}`;
 }
 function setParty(id, status) { act(c => c.from('feier_anfragen').update({ status }).eq('id', id).select('id'), tr('saved_'), 'parties'); }
 
@@ -1532,7 +1550,7 @@ let stockSearch = '';
 LOAD.stock = async (c, H) => { const [i, b] = await Promise.all([c.rpc('inventur_liste', { p_hotel: H }), c.from('einkauf_bestellungen').select('id, status, positionen, created_at, lieferanten(name, email)').eq('hotel_id', H).in('status', ['entwurf', 'gesendet']).order('created_at', { ascending: false }).limit(50)]); return { items: must(i) || [], orders: must(b) || [] }; };
 function stockPage() {
   const z = need('stock'), low = i => i.mindest > 0 && i.bestand <= i.mindest;
-  return head(tr('stock'), 'Entnehmen, zählen, nachbestellen', canDelete() ? `<div class="btnrow"><button class="btn" onclick="go('mhd')">Haltbarkeit</button><button class="btn" onclick="Imp.kind='lager';Imp.rows=Imp.res=null;go('import')">Liste einlesen</button><button class="btn primary" onclick="showStockItem()">+ Artikel</button></div>` : '') + `<div id="entryForm"></div>${lazyBox(z, 'stock', d => `<section class="card"><input class="search" id="stockq" placeholder="Artikel oder Lagerplatz suchen" value="${esc(stockSearch)}" oninput="stockSearch=this.value;filterRows(this,'#stockrows .row')"><div id="stockrows">${[...d.items].sort((a, b) => low(b) - low(a) || a.name.localeCompare(b.name)).map(i => `<div class="row" data-q="${esc((i.name + ' ' + (i.lagerplatz || '')).toLowerCase())}" ${stockSearch && !(i.name + ' ' + (i.lagerplatz || '')).toLowerCase().includes(stockSearch.toLowerCase()) ? 'hidden' : ''}><div><b>${esc(i.name)}</b><small>${qty(i.bestand)} ${esc(i.einheit)}${i.mindest > 0 ? ' · mindestens ' + qty(i.mindest) : ''}${i.lagerplatz ? ' · ' + esc(i.lagerplatz) : ''}${i.lieferant ? ' · ' + esc(i.lieferant) : ''}</small></div><div class="btnrow">${low(i) ? '<span class="tag red">Knapp</span>' : ''}<button class="btn primary" onclick="stockForm('${esc(i.id)}','take')">Entnehmen</button><button class="btn" onclick="stockForm('${esc(i.id)}','count')">Zählen</button><button class="btn" onclick="stockForm('${esc(i.id)}','order')">Bestellen</button></div></div>`).join('') || '<div class="empty">Noch keine Artikel angelegt.</div>'}</div></section>
+  return head(tr('stock'), 'Entnehmen, zählen, nachbestellen', canDelete() ? `<div class="btnrow"><button class="btn" onclick="go('verkauf')">Bestellvorschlag</button><button class="btn" onclick="go('mhd')">Haltbarkeit</button><button class="btn" onclick="Imp.kind='lager';Imp.rows=Imp.res=null;go('import')">Liste einlesen</button><button class="btn primary" onclick="showStockItem()">+ Artikel</button></div>` : '') + `<div id="entryForm"></div>${lazyBox(z, 'stock', d => `<section class="card"><input class="search" id="stockq" placeholder="Artikel oder Lagerplatz suchen" value="${esc(stockSearch)}" oninput="stockSearch=this.value;filterRows(this,'#stockrows .row')"><div id="stockrows">${[...d.items].sort((a, b) => low(b) - low(a) || a.name.localeCompare(b.name)).map(i => `<div class="row" data-q="${esc((i.name + ' ' + (i.lagerplatz || '')).toLowerCase())}" ${stockSearch && !(i.name + ' ' + (i.lagerplatz || '')).toLowerCase().includes(stockSearch.toLowerCase()) ? 'hidden' : ''}><div><b>${esc(i.name)}</b><small>${qty(i.bestand)} ${esc(i.einheit)}${i.mindest > 0 ? ' · mindestens ' + qty(i.mindest) : ''}${i.lagerplatz ? ' · ' + esc(i.lagerplatz) : ''}${i.lieferant ? ' · ' + esc(i.lieferant) : ''}</small></div><div class="btnrow">${low(i) ? '<span class="tag red">Knapp</span>' : ''}<button class="btn primary" onclick="stockForm('${esc(i.id)}','take')">Entnehmen</button><button class="btn" onclick="stockForm('${esc(i.id)}','count')">Zählen</button><button class="btn" onclick="stockForm('${esc(i.id)}','order')">Bestellen</button></div></div>`).join('') || '<div class="empty">Noch keine Artikel angelegt.</div>'}</div></section>
     <section class="card gap"><h2>Offene Bestellungen</h2>${d.orders.map(o => `<div class="row"><div><b>${esc(o.lieferanten?.name || 'Ohne Lieferant')}</b><small>${o.positionen.map(p => `${qty(p.menge)} ${esc(p.einheit || '')} ${esc(p.name)}`).join(', ')}</small></div><div class="btnrow"><span class="tag">${o.status === 'entwurf' ? 'Entwurf' : 'Bestellt'}</span>${canDelete() || (S.role === 'staff' && mayBook()) ? (o.status === 'entwurf' ? `${o.lieferanten?.email ? `<button class="btn" onclick="mailOrder('${esc(o.id)}')">In E-Mail öffnen</button>` : ''}<button class="btn primary" onclick="orderSent('${esc(o.id)}')">Ist bestellt</button>` : `<button class="btn primary" onclick="orderIn('${esc(o.id)}')">Ware ist da</button>`) : ''}</div></div>`).join('') || '<div class="empty">Keine offenen Bestellungen</div>'}</section>`)}`;
 }
 function filterRows(el, sel) { const q = el.value.toLowerCase(); document.querySelectorAll(sel).forEach(r => r.hidden = !!q && !r.dataset.q.includes(q)); }
@@ -1582,14 +1600,14 @@ async function maMehrOk(e) { const f = formVals(e); await maViele(Math.min(50, M
 async function maViele(n, done) { const da = new Set((Lazy.times?.data?.emp || []).map(e => e.full_name.toLowerCase())), l = []; for (let i = 1; l.length < n; i++) if (!da.has('mitarbeiter ' + i)) l.push('Mitarbeiter ' + i); await maAnlegen(l, done); }
 async function maAnlegen(namen, done) {
   if (Codes.busy) return; let gut = false; Codes.busy = true; if (!done) render();
-  try { const H = S.hotelId, d = await personCall({ action: 'anlegen', personen: namen }); if (H !== S.hotelId) return; if (!d.neu.length) { toast('Diesen Namen gibt es schon. Bitte einen anderen eintragen.'); return; } gut = true; maDaten(d.neu); addAudit(d.neu.length === 1 ? `Mitarbeiter angelegt: ${d.neu[0].name}` : `${d.neu.length} Stempel-Zugänge angelegt`); document.querySelector('#entryForm form')?.remove(); toast(d.neu.length === 1 ? 'Angelegt. Der Code steht oben.' : `${d.neu.length} Zugänge angelegt. Bitte die Codes drucken.`); await refresh('times'); window.scrollTo(0, 0); }
+  try { const H = S.hotelId, d = await personCall({ action: 'anlegen', personen: namen }); if (H !== S.hotelId) return; if (!d.neu.length) { toast('Diesen Namen gibt es schon. Bitte einen anderen eintragen.'); return; } gut = true; maDaten(d.neu); dpDazu(d.neu.map(x => x.name)); addAudit(d.neu.length === 1 ? `Mitarbeiter angelegt: ${d.neu[0].name}` : `${d.neu.length} Stempel-Zugänge angelegt`); document.querySelector('#entryForm form')?.remove(); toast(d.neu.length === 1 ? 'Angelegt. Der Code steht oben.' : `${d.neu.length} Zugänge angelegt. Bitte die Codes drucken.`); await refresh('times'); window.scrollTo(0, 0); }
   catch (x) { toast(x.message); delete Lazy.times; } finally { Codes.busy = false; if (gut || !done) render(); else done(); }
 }
 async function maName(id, el) {
   const e = Lazy.times?.data?.emp.find(x => x.id === id), n = el.value.trim(); if (!e) return; if (!n) { el.value = e.full_name; formTouched = false; return; } if (n === e.full_name) { formTouched = false; return; }
   let r; try { r = await sbClient().from('employees').update({ full_name: n }).eq('id', id).select('id'); } catch (x) { r = { error: x }; }
   if (r.error || !r.data?.length) { toast('Name nicht gespeichert. Bitte noch einmal versuchen.'); el.value = e.full_name; formTouched = false; return; }
-  const alt = e.full_name; e.full_name = n; ['team', 'crew'].forEach(k => delete Lazy[k]); formTouched = false; const c = document.querySelector(`[data-cn="${CSS.escape(id)}"]`); if (c) c.textContent = n; addAudit(`Mitarbeiter umbenannt: ${alt} → ${n}`); toast('Name gespeichert');
+  const alt = e.full_name; e.full_name = n; ['team', 'crew'].forEach(k => delete Lazy[k]); formTouched = false; const c = document.querySelector(`[data-cn="${CSS.escape(id)}"]`); if (c) c.textContent = n; addAudit(`Mitarbeiter umbenannt: ${alt} → ${n}`); dpName(id, n); toast('Name gespeichert');
 }
 async function maCode(id) {
   const e = Lazy.times?.data?.emp.find(x => x.id === id); if (!e || Codes.busy || !confirm(`Neuen Code für ${e.full_name} erzeugen? Der alte gilt dann nicht mehr.`)) return; Codes.busy = true;
@@ -1602,7 +1620,7 @@ async function maWeg(id) {
     if (!q.some(r => r.data.length)) { const r = await c.from('employees').delete().eq('id', id); if (r.error && r.error.code !== '23503') throw r.error; weg = !r.error; }
     if (!weg) { const r = await c.from('employees').update({ active: false }).eq('id', id).select('id'); if (r.error || !r.data.length) throw r.error || Error(); }
   } catch { toast('Nicht gelöscht. Bitte die Verbindung prüfen und noch einmal versuchen.'); return; }
-  Codes.l = Codes.l.filter(x => x.id !== id); maDaten([]); addAudit(`Mitarbeiter ${weg ? 'gelöscht' : 'ausgeschieden'}: ${e.full_name}`); toast(weg ? 'Gelöscht' : 'Ausgeschieden. Die gestempelten Zeiten bleiben gespeichert.'); await refresh('times'); render();
+  Codes.l = Codes.l.filter(x => x.id !== id); maDaten([]); if (weg) dpWeg(id); addAudit(`Mitarbeiter ${weg ? 'gelöscht' : 'ausgeschieden'}: ${e.full_name}`); toast(weg ? 'Gelöscht' : 'Ausgeschieden. Die gestempelten Zeiten bleiben gespeichert.'); await refresh('times'); render();
 }
 async function maZurueck(id) { if (await act(c => c.from('employees').update({ active: true }).eq('id', id).select('id'), 'Wieder aktiv, der alte Code gilt wieder.', 'times')) delete Lazy.team; }
 function padKey(k) { const p = document.getElementById('pin'); p.value = k === 'C' ? '' : k === '⌫' ? p.value.slice(0, -1) : (p.value + k).slice(0, 6); }
@@ -1716,7 +1734,7 @@ function appsPage() {
   const conn = may('links') ? '<div class="btnrow daybar"><button class="btn primary" onclick="go(\'links\')">Programme miteinander verbinden</button></div>' : '';
   return head(tr('apps'), 'Alles von hier aus öffnen') + conn + `<input class="search" placeholder="Programm oder Liste suchen" value="${esc(appSearch)}" oninput="appSearch=this.value;filterApps()">` +
     groups.map(g => { const l = apps.filter(a => a.group === g); if (!l.length && !(g === 'Programme' && kKachel())) return ''; const t = `<div class="tiles">${g === 'Programme' ? kTile() : ''}${l.map(tile).join('')}</div>`; return ['Programme', 'Online', 'Listen und Pläne'].includes(g) ? `<div class="appgroup"><h2 class="sub">${esc(g)}</h2>${t}</div>` : `<details class="appgroup"><summary>${esc(g)} (${l.length})</summary>${t}</details>`; }).join('') +
-    (Local.list ? '' : `<div class="notice amber">Programme und Excel-Listen auf dem PC lassen sich nur aus dem Desktop-Programm „Hotelbuero-Assistent“ öffnen.</div>`);
+    appsKarte() + (Local.list ? '' : `<div class="notice amber">Programme und Excel-Listen auf dem PC lassen sich nur aus dem Desktop-Programm „Hotelbuero-Assistent“ öffnen.</div>`);
 }
 function filterApps() { const q = appSearch.toLowerCase().trim(); document.querySelectorAll('.appgroup').forEach(g => { let n = 0; g.querySelectorAll('.tile').forEach(t => { t.hidden = !!q && !t.dataset.q.includes(q); if (!t.hidden) n++; }); g.hidden = !n; if (g.tagName === 'DETAILS') g.open = !!q; }); }
 function findApp(text) {
@@ -1769,7 +1787,7 @@ function ownerCards() {
 }
 async function saveReport(e) { const f = formVals(e), done = busyForm(e); if (f.on && !f.mail && !confirm('Ohne E-Mail-Adresse geht der Bericht an die Kontakt-Adresse aus GuestFlow. So speichern?')) return done(); if (await act((c, H) => c.from('hotels').update({ tagesbericht_aktiv: !!f.on, tagesbericht_email: f.mail || null }).eq('id', H).select('id'), tr('saved_'), 'report')) addAudit('Morgenbericht ' + (f.on ? 'eingeschaltet' : 'ausgeschaltet')); else done(); }
 async function saveRetention(e) { const d = +formVals(e).d; if (d && !await loeschOk(`Ältere Einträge werden ab heute Nacht nach ${d} Tagen endgültig gelöscht. Einschalten?`)) { render(); return; } S.setup.loeschtage = d ? String(d) : ''; persist('settings'); addAudit(d ? `Löschfrist auf ${d} Tage gesetzt` : 'Automatisches Löschen ausgeschaltet'); render(); toast(tr('saved_')); }
-const BACKUP = ['hb_aufenthalte', 'hb_reservierungen', 'hb_anfragen', 'hb_aufgaben', 'hb_beschwerden', 'hb_uebergaben', 'hb_routinen', 'hb_zimmerstatus', 'hb_einstellungen', 'hb_protokoll', 'rooms', 'room_types', 'bookings', 'restaurant_tables', 'restaurant_reservations', 'menu_categories', 'menu_items', 'maintenance_tickets', 'lost_found_items', 'inventory_items', 'inventory_stock_movements', 'lagerplaetze', 'haccp_punkte', 'haccp_eintraege', 'hb_schulungen', 'lieferanten', 'einkauf_bestellungen', 'haccp_punkte', 'haccp_eintraege', 'staff_shifts', 'time_entries', 'abwesenheiten', 'tagesabschluesse', 'feier_anfragen', 'pruefungen', 'hb_pruefnachweise', 'hb_stammgaeste'];
+const BACKUP = ['hb_aufenthalte', 'hb_reservierungen', 'hb_anfragen', 'hb_aufgaben', 'hb_beschwerden', 'hb_uebergaben', 'hb_routinen', 'hb_zimmerstatus', 'hb_einstellungen', 'hb_protokoll', 'rooms', 'room_types', 'bookings', 'restaurant_tables', 'restaurant_reservations', 'menu_categories', 'menu_items', 'maintenance_tickets', 'lost_found_items', 'inventory_items', 'inventory_stock_movements', 'lagerplaetze', 'haccp_punkte', 'haccp_eintraege', 'hb_schulungen', 'hb_reinigung', 'hb_reinigung_nachweis', 'lieferanten', 'einkauf_bestellungen', 'haccp_punkte', 'haccp_eintraege', 'staff_shifts', 'time_entries', 'abwesenheiten', 'tagesabschluesse', 'feier_anfragen', 'pruefungen', 'hb_pruefnachweise', 'hb_stammgaeste'];
 async function fullBackup(btn) {
   btn.disabled = true; const c = sbClient(), H = S.hotelId, out = {};
   try {
@@ -1955,7 +1973,7 @@ function qrPage() {
 const PUSHK = () => [
   ...(S.role === 'owner' || buero() ? TEAMS : [S.staffTeam]).map(t => ['hb_aufgabe:' + t, 'Neue Aufgaben: ' + t]),
   ...(may('complaints') ? [['hb_beschwerde', 'Neue Beschwerden']] : []), ...(may('resto') ? [['hb_reservierung', 'Neue Tischreservierungen']] : []),
-  ...(may('orders') ? [['bestellung', 'Bestellungen aus der Gäste-App']] : []), ...(may('wishes') || S.staffTeam === 'Housekeeping' ? [['gaestewunsch', 'Gästewünsche']] : []), ...(may('service') ? [['mangel', 'Gemeldete Mängel']] : []), ['sos', 'SOS-Notrufe von Gästen'], ['hb_dienst', 'Anfragen zum Einspringen'], ...(['admin', 'reception'].includes(Cloud.profile?.role) ? [['hb_dienst_leitung', 'Freie Schichten und Zusagen'], ['hb_nicht_da', 'Jemand hat Dienst und ist nicht eingestempelt']] : []), ...(may('mhd') ? [['hb_mhd', 'Ware läuft bald ab (morgens)']] : []), ...(Cloud.profile?.role === 'admin' ? [['hb_woche', 'Wochenbericht am Montag']] : [])
+  ...(may('orders') ? [['bestellung', 'Bestellungen aus der Gäste-App']] : []), ...(may('wishes') || S.staffTeam === 'Housekeeping' ? [['gaestewunsch', 'Gästewünsche']] : []), ...(may('service') ? [['mangel', 'Gemeldete Mängel']] : []), ['sos', 'SOS-Notrufe von Gästen'], ['hb_dienst', 'Anfragen zum Einspringen'], ...(['admin', 'reception'].includes(Cloud.profile?.role) ? [['hb_dienst_leitung', 'Freie Schichten und Zusagen'], ['hb_nicht_da', 'Jemand hat Dienst und ist nicht eingestempelt']] : []), ...(may('mhd') ? [['hb_mhd', 'Ware läuft bald ab (morgens)']] : []), ...(Cloud.profile?.role === 'admin' ? [['hb_woche', 'Wochenbericht am Montag'], ['hb_ausfall', 'Büro-PC oder Küchenmonitor ausgefallen']] : [])
 ];
 const pushSub = async () => { const r = await Promise.race([navigator.serviceWorker.ready, new Promise((_, n) => setTimeout(() => n(Error('Bitte die App neu laden und noch einmal versuchen.')), 6000))]); return [r, await r.pushManager.getSubscription()]; };
 LOAD.push = async (c, H) => {
@@ -2177,7 +2195,7 @@ async function pc(path, body) {
   let r; try { r = await fetch(path, body === undefined ? { headers: HBH, cache: 'no-store' } : { method: 'POST', headers: { ...HBH, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch { throw Error('HausPilot antwortet nicht. Bitte neu starten.'); }
   const t = await r.text(); if (!r.ok) throw Error(t.trim() || 'Das hat nicht geklappt.'); try { return JSON.parse(t); } catch { throw Error('Dafür bitte HausPilot-Programm neu starten.'); }
 }
-LOAD.bridge = async () => { if (!onPc()) return { no: true }; const [s, f, u] = await Promise.all([pc('/__bruecke'), pc('/__festwerk').catch(() => ({ docs: {} })), pc('/__schulung').catch(() => ({ n: [] }))]); return { ...s, docs: f.docs || {}, n: u.n || [], team: u.team || null }; };
+LOAD.bridge = async () => { if (!onPc()) return { no: true }; const [s, f, u] = await Promise.all([pc('/__bruecke' + (kueAdr() ? '?k=' + kueAdr() : '')), pc('/__festwerk').catch(() => ({ docs: {} })), pc('/__schulung').catch(() => ({ n: [] }))]); return { ...s, docs: f.docs || {}, n: u.n || [], team: u.team || null }; };
 
 // ---------- Festwerk: Feier als Plan anlegen oder aktualisieren
 const FWCFG = Object.fromEntries(Object.entries({ rund: [150, 0, 8], eck: [160, 80, 6], tafel: [180, 80, 6], u: [160, 80, 2], karree: [160, 80, 2], parl: [140, 60, 2], kino: [50, 95, 1], steh: [80, 0, 5] }).map(([k, [w, h, n]]) => [k, { w, h, n, op: false }]));
@@ -2225,20 +2243,21 @@ async function connectParty(id) {
     const { data } = await sbClient().from('feier_anmeldungen').select('*').eq('feier_id', p.id).order('created_at'), f = await pc('/__festwerk'), r = fwBuild(p, f.docs || {}, data || []);
     if (r.sets.length) await pc('/__festwerk', { sets: r.sets }); out.push(r.neu ? `Plan in Festwerk${r.room ? ' (' + r.room + (r.fits ? '' : ', bitte Raum prüfen') + ')' : ''}` : r.changed.length ? 'Festwerk aktualisiert: ' + r.changed.join(', ') : 'Festwerk ist schon aktuell');
   } catch (e) { bad.push('Festwerk: ' + e.message); }
-  if (fest && canDelete() && p.angebot_betrag > 0) try { const st = must(await sbClient().rpc('kontora_verbindung_status', { p_hotel: S.hotelId })); if (st?.verbunden) { must(await sbClient().rpc('kontora_auftrag_aus_feier', { p_feier: p.id })); out.push('Auftrag für Kontora'); } } catch (e) { if (/schon in Kontora/.test(e.message)) out.push('Kontora hat den Auftrag schon'); else bad.push('Kontora: ' + e.message); }
+  if (fest && canDelete() && p.angebot_betrag > 0) try { const st = must(await sbClient().rpc('kontora_verbindung_status', { p_hotel: S.hotelId })); if (st?.verbunden) { must(await sbClient().rpc('kontora_auftrag_aus_feier', { p_feier: p.id })); out.push('Auftrag für Kontora'); } } catch (e) { if (/schon in Kontora/.test(e.message)) out.push('Kontora hat den Auftrag schon'); else if (/schon eine Rechnung/.test(e.message)) out.push('Rechnung ist schon geschrieben'); else bad.push('Kontora: ' + e.message); }
+  { const o = onPc() && !bad.length && fwDoc(((await pc('/__festwerk').catch(() => ({}))).docs || {})['plaene/' + fwId(p)]); if (o) { const b = fwMerk(); b[p.id] = Object.fromEntries(Object.entries(FWF).map(([k, [, h, f]]) => [k, [h(p), f(o)]])); fwMerk(b); delete FwA.offen[p.id]; } }
   linkBusy = ''; if (out.length) addAudit(`Feier übergeben: ${out.join(', ')}`); linkRes[id] = [out, bad]; delete Lazy.bridge; render();
 }
 // Angebot als Entwurf in „Rechnungen und Gutscheine“
 async function offerDraft(id) {
   const p = Lazy.parties?.data?.find(x => x.id === id); if (!p) return; const h = ymd(), store = geraet().angebote || {}, preis = p.angebot_betrag > 0 ? Number(p.angebot_betrag).toFixed(2).replace('.', ',') : '';
-  const d = { art: 'angebot', datum: h, von: p.datum, bis: '', kunde: { name: p.name || '', zusatz: '', str: '', ort: '', firma: false }, betreff: `${p.anlass || 'Feier'} am ${p.datum.split('-').reverse().join('.')}`, vor: 'Vielen Dank für Ihre Anfrage. Gern bieten wir Ihnen an:', nach: 'Wir freuen uns, wenn Ihnen unser Angebot gefällt. Bei Fragen rufen Sie uns gern an.\n\nMit freundlichen Grüßen', pos: [{ t: p.anlass || 'Feier', b: [`${p.personen} Personen`, p.raum, p.menue_wunsch, p.angebot_text].filter(Boolean).join('\n').slice(0, 1500), m: '1', p: preis, s: '7' }], frist: '', bezahlt: '', gueltig: plusDays(h, 14), deck: '' };
+  const d = { art: 'angebot', feier: p.id, datum: h, von: p.datum, bis: '', kunde: { name: p.name || '', zusatz: '', str: '', ort: '', firma: false }, betreff: `${p.anlass || 'Feier'} am ${p.datum.split('-').reverse().join('.')}`, vor: 'Vielen Dank für Ihre Anfrage. Gern bieten wir Ihnen an:', nach: 'Wir freuen uns, wenn Ihnen unser Angebot gefällt. Bei Fragen rufen Sie uns gern an.\n\nMit freundlichen Grüßen', pos: [{ t: p.anlass || 'Feier', b: [`${p.personen} Personen`, p.raum, p.menue_wunsch, p.angebot_text].filter(Boolean).join('\n').slice(0, 1500), m: '1', p: preis, s: '7' }], frist: '', bezahlt: '', gueltig: plusDays(h, 14), deck: '' };
   try { const r = await pc('/__angebot', { id: store[id] || '', d: JSON.stringify(d) }); setGeraet({ angebote: { ...store, [id]: r.id } }); toast('Angebot liegt als Entwurf bereit'); window.open('http://localhost:8088/rechnungen', '_blank', 'noopener'); }
   catch (e) { if (/läuft nicht/.test(e.message)) { if (confirm('Dafür muss „Rechnungen und Gutscheine“ laufen. Jetzt starten? Danach bitte noch einmal auf „Angebot schreiben“ tippen.')) openApp('rechnungen'); } else toast(e.message); }
 }
 const partyResult = p => linkRes[p.id] ? `<p class="msgtext">${linkRes[p.id][0].map(x => '✓ ' + esc(x)).join('<br>')}</p>${linkRes[p.id][1].map(x => `<p class="msgtext bad">✗ ${esc(x)}</p>`).join('')}` : '';
 function partyBtns(p) {
   if (!mayBook() || p.status === 'abgesagt' && !fwState(p)?.on) return ''; const s = fwState(p), busy = linkBusy === p.id;
-  const tag = !s ? '' : !s.on ? '' : s.diff.length ? `<span class="tag amber">Festwerk veraltet: ${esc(s.diff.join(', '))}</span>` : '<span class="tag green">In Festwerk</span>';
+  const tag = !s || !s.on || FwA.offen[p.id] ? '' : s.diff.length ? `<span class="tag amber">Festwerk veraltet: ${esc(s.diff.join(', '))}</span>` : '<span class="tag green">In Festwerk</span>';
   return `${tag}${p.status === 'bestaetigt' || s?.on ? `<button class="btn ${!s?.on || s.diff.length ? 'primary' : ''}" ${linkBusy ? 'disabled' : ''} onclick="connectParty('${esc(p.id)}')">${busy ? 'Wird übergeben …' : s?.on ? 'Aktualisieren' : onPc() ? 'An alle Programme geben' : 'Aufgaben anlegen'}</button>` : ''}${onPc() && canDelete() && hasApp('rechnungen') && p.status !== 'abgesagt' ? `<button class="btn" onclick="offerDraft('${esc(p.id)}')">Angebot schreiben</button>` : ''}`;
 }
 function fwOnly(list) { // Feiern, die nur in Festwerk stehen
@@ -2251,12 +2270,12 @@ const Kue = { err: '', busy: false };
 function kitchenText(o) { const z = [`${({ room_service: 'ZIMMER ' + (o.zimmer || '?'), table_qr: 'TISCH ' + (o.tisch || '?'), takeaway: 'ABHOLUNG', delivery: 'LIEFERUNG' }[o.art] || 'BESTELLUNG')} - Gäste-App`, '----------------------------']; if (o.geplant) z.push('Für ' + new Date(o.geplant).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr'); o.positionen.forEach(p => { z.push(`${p.menge}x ${p.name}`); if (p.notiz) z.push('   ' + p.notiz); }); if (o.notiz) z.push('Hinweis: ' + o.notiz); return z.join('\n') + '\n'; }
 async function sendKitchen() {
   const g = geraet(); if (!g.kueche || !onPc() || !isCloud() || !Cloud.ready || Kue.busy) return; const sent = g.bons || {}, l = newOrders().filter(o => o.zeit >= g.kueche && !sent[o.id]); if (!l.length) { Kue.err = ''; return; } Kue.busy = true;
-  for (const o of l) { try { await pc('/__bon', { text: kitchenText(o) }); const b = geraet().bons || {}, alt = Date.now() - 3 * 864e5; setGeraet({ bons: Object.fromEntries([...Object.entries(b).filter(([, t]) => t > alt), [o.id, Date.now()]]) }); if (Kue.err) { Kue.err = ''; safeRender(); } } catch (e) { if (!Kue.err) { Kue.err = e.message; notify(`Achtung: ${l.length} ${l.length === 1 ? 'Bestellung ist' : 'Bestellungen sind'} nicht am Küchenmonitor angekommen. ${e.message}`, 'orders'); safeRender(); } break; } }
+  for (const o of l) { try { await pc('/__bon', { text: kitchenText(o), adr: kueAdr() }); const b = geraet().bons || {}, alt = Date.now() - 3 * 864e5; setGeraet({ bons: Object.fromEntries([...Object.entries(b).filter(([, t]) => t > alt), [o.id, Date.now()]]) }); if (Kue.err) { Kue.err = ''; safeRender(); } } catch (e) { if (!Kue.err) { Kue.err = e.message; notify(`Achtung: ${l.length} ${l.length === 1 ? 'Bestellung ist' : 'Bestellungen sind'} nicht am Küchenmonitor angekommen. ${e.message}`, 'orders'); safeRender(); } break; } }
   Kue.busy = false;
 }
 setInterval(sendKitchen, 5000);
 function toggleKitchen(on) { setGeraet({ kueche: on ? nowIso() : '' }); Kue.err = ''; toast(on ? 'Neue Bestellungen gehen ab jetzt an den Küchenmonitor' : 'Ausgeschaltet'); render(); }
-async function testKitchen() { try { await pc('/__bon', { text: 'TESTBON - HausPilot\n----------------------------\n1x Testgericht (bitte wegklicken)\n' }); toast('Testbon ist angekommen'); } catch (e) { toast(e.message); } refresh('bridge'); }
+async function testKitchen() { try { await pc('/__bon', { text: 'TESTBON - HausPilot\n----------------------------\n1x Testgericht (bitte wegklicken)\n', adr: kueAdr() }); toast('Testbon ist angekommen'); } catch (e) { toast(e.message); } refresh('bridge'); }
 
 // ---------- Unterweisungen: Team hin, Nachweise zurück
 const SCHULB = { 'Küche': 'Küche', Service: 'Service', 'Frühstück': 'Service', Housekeeping: 'Housekeeping', Wartung: 'Technik', Rezeption: '' };
@@ -2285,11 +2304,12 @@ function linksPage() {
   const pcs = onPc() ? lazyBox(need('bridge'), 'bridge', d => {
     if (d.no) return ''; const has = id => hasApp(id), rooms = Object.keys(d.docs).filter(k => k.startsWith('raeume/')).length, plans = Object.keys(d.docs).filter(k => k.startsWith('plaene/')).length, people = new Set(d.n.map(x => x.person)).size;
     return `<section class="card gapb"><h2>Auf diesem PC</h2>
-      ${has('bestuhlung') ? row('Feiern und Festwerk', 'ok', `Bestätigte Feiern gehen mit Datum, Personen, Raum und Gästen an Festwerk. In Festwerk gibt es ${cnt(plans, 'Plan', 'Pläne')} und ${cnt(rooms, 'Raum', 'Räume')}.`, b('Feiern', "go('parties')") + (own && rooms ? b('Räume an GuestFlow', 'roomsToGf()') : '')) : ''}
-      ${has('kuechenmonitor') ? row('Gäste-App und Küchenmonitor', g.kueche ? Kue.err || !d.kueche ? 'bad' : 'ok' : 'off', g.kueche ? Kue.err ? esc(Kue.err) : d.kueche ? 'Neue Bestellungen erscheinen von selbst als Bon. HausPilot muss dafür offen sein.' : 'Der Küchenmonitor läuft gerade nicht.' : 'Neue Bestellungen als Bon anzeigen. Nur an einem PC einschalten, sonst kommen sie doppelt.', (d.kueche ? b('Testbon', 'testKitchen()') : b('Starten', "openApp('kuechenmonitor')")) + b(g.kueche ? 'Ausschalten' : 'Einschalten', `toggleKitchen(${!g.kueche})`, g.kueche ? '' : 'primary')) : ''}
+      ${has('bestuhlung') ? row('Feiern und Festwerk', 'ok', `Änderungen an Datum, Uhrzeit, Personen und Status gehen in beide Richtungen. Raum und Menü kommen aus Festwerk zurück. In Festwerk gibt es ${cnt(plans, 'Plan', 'Pläne')} und ${cnt(rooms, 'Raum', 'Räume')}.`, b('Feiern', "go('parties')") + (own && rooms ? b('Räume an GuestFlow', 'roomsToGf()') : '')) : ''}
+      ${has('kuechenmonitor') || kueAdr() ? row('Küchenmonitor: Verkauf und „ist aus“', Kum.ok ? 'ok' : 'off', Kum.ok ? 'Verkaufte Gerichte kommen an, und was die Küche als „aus“ antippt, verschwindet überall.' : esc(Kum.err || 'Wird geprüft …'), b('Einrichten', "go('verkauf')", Kum.ok ? '' : 'primary')) : ''}
+      ${has('kuechenmonitor') || kueAdr() ? row('Gäste-App und Küchenmonitor', g.kueche ? Kue.err || !d.kueche ? 'bad' : 'ok' : 'off', g.kueche ? Kue.err ? esc(Kue.err) : d.kueche ? 'Neue Bestellungen erscheinen von selbst als Bon. HausPilot muss dafür offen sein.' : 'Der Küchenmonitor läuft gerade nicht.' : 'Neue Bestellungen als Bon anzeigen. Nur an einem PC einschalten, sonst kommen sie doppelt.', (d.kueche ? b('Testbon', 'testKitchen()') : b('Starten', "openApp('kuechenmonitor')")) + b(g.kueche ? 'Ausschalten' : 'Einschalten', `toggleKitchen(${!g.kueche})`, g.kueche ? '' : 'primary')) : ''}
       ${has('dienstplan') ? row('Dienstplan', dp() ? Dps.err ? 'bad' : 'ok' : 'off', dp() ? Dps.err ? esc(Dps.err) : 'Schichten, Krankmeldungen und Kegeltermine sind überall gleich.' : 'Dein eigener Dienstplan aus dem Ordner DPApp.', b(dp() ? 'Dienstplan' : 'Verbinden', "go('roster')", dp() ? '' : 'primary')) : ''}
       ${has('unterweisungen') ? row('Mitarbeiter und Unterweisungen', people || d.team?.length ? 'ok' : 'off', `${cnt(d.n.length, 'Nachweis', 'Nachweise')} von ${cnt(people, 'Person', 'Personen')}. Den Stand siehst du unter „Mitarbeiter“.`, own ? b('Mitarbeiter übergeben', 'teamToTraining()') : '') : ''}
-      ${has('rechnungen') ? row('Feiern und Rechnungen', 'ok', 'Bei jeder Feier: „Angebot schreiben“ legt einen Entwurf mit allen Angaben an.', b('Feiern', "go('parties')")) : ''}
+      ${has('rechnungen') ? row('Feiern und Rechnungen', Bel.err ? 'bad' : 'ok', Bel.err ? esc(Bel.err) : '„Angebot schreiben“ legt einen Entwurf an. Ob Angebot, Rechnung und Geld da sind, steht dann bei der Feier.', b('Rechnungen', "go('belege')")) : ''}
       ${has('speisekarten') ? row('Speisekarte, Aushang und GuestFlow', 'ok', 'Du änderst in HausPilot. Karte, Aushang und Gäste-App ziehen von selbst nach.', own ? b('Speisekarte', "go('menu')") : '') : ''}
       ${Local.list?.some(a => PCLIST.pruefungen[0].test(a.name.normalize('NFC'))) && own ? row('Dienstplan und Prüftermine aus Excel', 'ok', 'Namen, Waren und Termine direkt übernehmen.', b('Einlesen', "Imp.kind='pruefungen';Imp.rows=Imp.res=null;go('import')")) : ''}</section>`; }) : '<div class="notice amber">Die Verbindungen zu Festwerk, Küchenmonitor, Rechnungen und Unterweisungen gibt es nur in HausPilot-Programm am PC.</div>';
   const net = own ? `<section class="card"><h2>Über das Internet</h2>${row('GuestFlow', 'ok', 'Buchungen, Reservierungen, Bestellungen, Wartung, Lager, HACCP und Dienstplan laufen gemeinsam.')}${lazyBox(need('links'), 'links', ({ k, a }) => row('Kontora', k.letzter_abruf ? 'ok' : 'off', k.verbunden ? `${k.offene_auftraege === 1 ? '1 Auftrag wartet' : (k.offene_auftraege || 0) + ' Aufträge warten'}${k.letzter_abruf ? ' · zuletzt abgeholt ' + fmt(k.letzter_abruf) : ' · Schlüssel erzeugt, Kontora hat noch nichts abgeholt'}` : 'Tagesabschlüsse, Feiern und Zimmerrechnungen gehen in die Buchhaltung.', b(k.verbunden ? 'Neuer Schlüssel' : 'Verbinden', 'kontoraKey()', k.verbunden ? '' : 'primary')) +
@@ -2468,15 +2488,15 @@ function setDp(data) { Lazy.dp = { hotel: S.hotelId, data, at: Date.now() }; }
 function dpPage(d) {
   const mo = monday(week), days = [0, 1, 2, 3, 4, 5, 6].map(i => plusDays(mo, i)), me = String(dpMe(d)), t = d.stand.times || {}, miss = d.leitung ? d.stand.employees.filter(e => !d.zuordnung[e.id]) : [], noTeam = d.leitung ? Object.values(d.zuordnung).filter(id => !teamOf(id)).length : 0, b = (l, f, c = '') => `<button class="btn ${c}" onclick="${f}">${l}</button>`;
   const cell = (e, x) => { const a = dpArt(d, x, e.id); return d.leitung ? `<select class="dp dp-${a}" aria-label="${esc(e.name)} am ${dmy(x)}" onchange="setDpShift(${Number(e.id)},'${x}',this.value)">${['X', 'F', 'S', 'K', 'U'].map(k => `<option value="${k}" ${k === a ? 'selected' : ''}>${DPN[k]}</option>`).join('')}</select>` : `<span class="dp dp-${a}">${DPN[a]}</span>`; };
-  return head(tr('roster'), `Kalenderwoche ${isoWeek(mo)} · ab ${dmy(mo)}`, `<div class="btnrow noprint">${b('Vorige', 'week--;render()')}${b('Diese Woche', 'week=0;render()')}${b('Nächste', 'week++;render()')}${b(tr('print'), 'window.print()')}${sickBtn()}</div>`) + `<div id="entryForm"></div>${dutyCards()}` +
+  return head(tr('roster'), `Kalenderwoche ${isoWeek(mo)} · ab ${dmy(mo)}`, `<div class="btnrow noprint">${b('Vorige', 'week--;render()')}${b('Diese Woche', 'week=0;render()')}${b('Nächste', 'week++;render()')}${b(tr('print'), 'window.print()')}${d.leitung && may('team') ? b('Handykalender', "go('kalender')") : ''}${sickBtn()}</div>`) + `<div id="entryForm"></div>${dutyCards()}` +
     (miss.length ? `<div class="notice amber noprint"><b>Noch nicht als Mitarbeiter angelegt</b>${esc(listDe(miss.map(e => e.name)))}. Erst dann kann die App ihnen Zimmer zuteilen und Ersatz suchen.${canDelete() ? ` <button class="linkbtn" onclick="dpCreate()">Mit PIN anlegen</button>` : ''}</div>` : '') +
     (noTeam && canDelete() ? `<div class="notice amber noprint">${noTeam === 1 ? 'Eine Person hat' : noTeam + ' Personen haben'} noch kein Team. <button class="linkbtn" onclick="go('team')">Zuordnen</button></div>` : '') +
     `<section class="card">${hasApp('dienstplan') ? `<div class="btnrow noprint gapb">${b('Dienstplan-Programm öffnen', "openApp('dienstplan')", 'primary')}<span class="muted">Dort kannst du die Woche als PDF per WhatsApp schicken. Beide sind immer auf demselben Stand.</span></div>` : ''}
     <div class="scroll"><table class="roster dpt"><thead><tr><th>Name</th>${days.map(x => `<th class="${x === ymd() ? 'now' : ''}">${dmy(x)}${(d.stand.kegelTermine || []).filter(k => k.date === x).map(k => `<small class="kg">${esc(k.title)}</small>`).join('')}</th>`).join('')}</tr></thead><tbody>${d.stand.employees.map(e => `<tr class="${String(e.id) === me ? 'mine' : ''}"><th>${esc(e.name)}</th>${days.map(x => `<td>${cell(e, x)}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="8">Noch niemand im Dienstplan.</td></tr>'}</tbody></table></div>
-    <p class="muted">Früh ${esc(t.F || '')} · Spät ${esc(t.S || '')}</p>${canDelete() ? '<p class="noprint"><button class="linkbtn" onclick="dpCut()">Verbindung zum Dienstplan trennen</button></p>' : ''}</section>` + dkCard(d, mo);
+    <p class="muted">Früh ${esc(t.F || '')} · Spät ${esc(t.S || '')}</p>${canDelete() ? '<p class="noprint"><button class="linkbtn" onclick="dpCut()">Verbindung zum Dienstplan trennen</button> · <label class="linkbtn filebtn">Alte Sicherung einlesen<input type="file" accept=".json,application/json" onchange="dpImport(this)"></label></p>' : ''}</section>` + dkCard(d, mo);
 }
-async function setDpShift(id, tag, art) { const r = await act((c, H) => c.rpc('hb_dp_setzen', { p_hotel: H, p_id: id, p_tag: tag, p_art: art }), tr('saved_')); if (!r) { render(); return; } setDp(r); addAudit('Dienstplan geändert'); refresh('duty'); refresh('crew'); scheduleReload(); dpSync(); }
-async function dpCut() { if (await loeschOk('Verbindung trennen? Dein Dienstplan-Programm behält alle Daten. In HausPilot und auf den Tablets verschwindet der Plan.') && await act((c, H) => c.rpc('hb_dp_trennen', { p_hotel: H }), 'Getrennt')) { try { localStorage.removeItem('hb-dp-base'); } catch {} setDp({ version: 0, leitung: true }); render(); } }
+async function setDpShift(id, tag, art) { const r = await act((c, H) => c.rpc('hb_dp_setzen', { p_hotel: H, p_id: id, p_tag: tag, p_art: art }), tr('saved_')); if (!r) { render(); return; } setDp(r); dpPing(); addAudit('Dienstplan geändert'); refresh('duty'); refresh('crew'); scheduleReload(); dpSync(); }
+async function dpCut() { if (await loeschOk('Verbindung trennen? Dein Dienstplan-Programm behält alle Daten. In HausPilot und auf den Tablets verschwindet der Plan.') && await act((c, H) => c.rpc('hb_dp_trennen', { p_hotel: H }), 'Getrennt')) { try { localStorage.removeItem('hb-dp-base'); } catch {} S.setup.dp_aus = true; persist('settings'); setDp({ version: 0, leitung: true }); dpPing(); render(); } }
 function dpConnect(d) {
   if (!isAdmin() || S.role !== 'owner' || !d || d.version) return ''; if (d.fehlt) return '<div class="notice amber">Die Verbindung zu deinem Dienstplan ist vorbereitet, aber in der Datenbank noch nicht freigeschaltet.</div>';
   return `<section class="card highlight gapb noprint"><h2>Deinen Dienstplan verbinden</h2><p>Danach arbeitet HausPilot mit deinem eigenen Dienstplan. Schichten, Krankmeldungen und Kegeltermine stehen dann überall gleich.</p><p><b>1.</b> Öffne deinen bisherigen Dienstplan wie gewohnt und tippe dort bei „Datensicherung“ auf „Exportieren“.</p><p><b>2.</b> Wähle die gespeicherte Datei hier aus (dienstplan_backup_….json).</p><div class="btnrow"><label class="btn primary filebtn">Datei auswählen<input type="file" accept=".json,application/json" onchange="dpImport(this)"></label><button class="btn" onclick="dpEmpty()">Ohne alte Daten beginnen</button></div></section>`;
@@ -2484,13 +2504,15 @@ function dpConnect(d) {
 const dpNorm = s => ({ employees: s.employees.filter(e => e && /^\d{1,15}$/.test(e.id) && String(e.name || '').trim()).map(e => ({ id: Number(e.id), name: String(e.name).trim().slice(0, 80), sollWoche: Number(e.sollWoche) || 0 })), shifts: s.shifts || {}, comments: s.comments || {}, times: { F: '06:00 - 14:30', S: '14:00 - 22:30', ...(s.times || {}) }, kegelTermine: (Array.isArray(s.kegelTermine) ? s.kegelTermine : []).filter(k => k && /^\d{1,15}$/.test(k.id)).map(k => ({ id: Number(k.id), date: String(k.date), title: String(k.title || 'Kegelbahn').slice(0, 120) })) });
 async function dpImport(inp) {
   let s; try { s = JSON.parse(await inp.files[0].text()); } catch {} inp.value = ''; if (!Array.isArray(s?.employees)) { toast('Das ist keine Sicherung aus deinem Dienstplan.'); return; } s = dpNorm(s);
-  const n = Object.values(s.shifts).filter(x => 'FSKU'.includes(x)).length; if (confirm(`${s.employees.length} Mitarbeiter, ${n} Einträge und ${s.kegelTermine.length} Kegeltermine für „${S.property}“ übernehmen?`)) dpStart(s);
+  const n = Object.values(s.shifts).filter(x => 'FSKU'.includes(x)).length; if (confirm(`${s.employees.length} Mitarbeiter, ${n} Einträge und ${s.kegelTermine.length} Kegeltermine für „${S.property}“ übernehmen?${dp() ? '\n\nDer jetzige Dienstplan wird dadurch ersetzt.' : ''}`)) dpStart(s);
 }
 async function dpEmpty() { const l = await act((c, H) => c.from('employees').select('full_name, active, wochenstunden').eq('hotel_id', H).order('full_name').then(r => ({ ...r, data: { l: r.data || [] } }))); if (l) dpStart(dpNorm({ employees: l.l.filter(e => e.active).map((e, i) => ({ id: i + 1, name: e.full_name, sollWoche: e.wochenstunden || 40 })) })); }
 async function dpStart(s) {
+  if (dp()) { const t = await sbClient().rpc('hb_dp_trennen', { p_hotel: S.hotelId }); if (t.error) { toast('Der alte Plan konnte nicht ersetzt werden.'); return; } }
+  if (S.setup.dp_aus) { delete S.setup.dp_aus; persist('settings'); }
   const r = await act((c, H) => c.rpc('hb_dp_speichern', { p_hotel: H, p_stand: s, p_version: 0 })); if (!r) return; if (!r.ok) { toast('Es gibt schon einen verbundenen Dienstplan.'); refresh('dp'); return; }
   if (onPc() && !demoHotel() && hasApp('dienstplan')) try { const l = await pc('/__dp'), w = await pc('/__dp', { v: l.v, hotel: S.hotelId, state: r.stand }); if (w.ok) dpBase(r.stand); } catch (e) { toast(e.message); }
-  setDp(r); addAudit('Dienstplan verbunden'); toast('Dienstplan ist verbunden'); ['duty', 'crew', 'kegel'].forEach(refresh); scheduleReload(); render();
+  setDp(r); dpPing(); addAudit('Dienstplan verbunden'); toast('Dienstplan ist verbunden'); ['duty', 'crew', 'kegel'].forEach(refresh); scheduleReload(); render();
 }
 async function dpCreate() {
   const d = dp(), miss = d.stand.employees.filter(e => !d.zuordnung[e.id]).map(e => e.name); if (!confirm(`${miss.length === 1 ? 'Eine Person' : miss.length + ' Personen'} mit eigener PIN anlegen? Die Liste mit den PINs siehst du nur einmal.`)) return;
@@ -2506,15 +2528,514 @@ function dpMerge(b, l, r) {
 const dpBase = s => { try { if (s) localStorage.setItem('hb-dp-base', JSON.stringify({ hotel: S.hotelId, state: s })); const b = JSON.parse(localStorage.getItem('hb-dp-base')); return b?.hotel === S.hotelId ? b.state : null; } catch { return null; } };
 const Dps = { busy: false, err: '' };
 async function dpSync() {
-  const d = dp(); if (!onPc() || demoHotel() || !d?.leitung || !d.stand || Dps.busy || !hasApp('dienstplan')) return; Dps.busy = true; const H = S.hotelId;
-  try {
+  const d = dp(); if (!onPc() || demoHotel() || !d?.leitung || !d.stand || !hasApp('dienstplan')) return; if (Dps.busy) { Dps.noch = true; return; } Dps.busy = true; const H = S.hotelId;
+  try { await dpAllein(async () => {
     const L = await pc('/__dp'); if (L.hotel && L.hotel !== H) { Dps.err = 'Der Dienstplan auf diesem PC gehört zu einem anderen Hotel.'; return; }
     let C = must(await sbClient().rpc('hb_dp_lesen', { p_hotel: H, p_version: d.version })); if (H !== S.hotelId) return; if (!C.version) { setDp(C); return; } if (C.stand) { setDp(C); safeRender(); } else C = d;
-    let M = C.stand; if (L.state && L.hotel) { M = dpMerge(dpBase() || L.state, L.state, C.stand); if (!eqv(M, C.stand)) { const r = must(await sbClient().rpc('hb_dp_speichern', { p_hotel: H, p_stand: M, p_version: C.version })); if (!r.ok) return; setDp(r); M = r.stand; ['duty', 'crew', 'kegel'].forEach(refresh); scheduleReload(); } }
-    if (!eqv(M, L.state) || !L.hotel) { const w = await pc('/__dp', { v: L.v, hotel: H, state: M }); if (!w.ok) return; } dpBase(M); Dps.err = '';
-  } catch (e) { Dps.err = e.message || 'Abgleich nicht möglich'; } finally { Dps.busy = false; }
+    let M = C.stand; if (L.state && L.hotel) { M = dpMerge(dpBase() || L.state, L.state, C.stand); if (!eqv(M, C.stand)) { const r = must(await sbClient().rpc('hb_dp_speichern', { p_hotel: H, p_stand: M, p_version: C.version })); if (!r.ok) { Dps.noch = true; return; } setDp(r); M = r.stand; dpPing(); await dpNamen(dpBase(), L.state, r); if (!ABGLEICH) { ['duty', 'crew', 'kegel'].forEach(refresh); scheduleReload(); } } }
+    if (!eqv(M, L.state) || !L.hotel) { const w = await pc('/__dp', { v: L.v, hotel: H, state: M }); if (!w.ok) { Dps.noch = true; return; } } dpBase(M); Dps.err = '';
+  }); } catch (e) { Dps.err = e.message || 'Abgleich nicht möglich'; } finally { Dps.busy = false; if (Dps.noch) { Dps.noch = false; setTimeout(dpSync, 150); } }
 }
-setInterval(dpSync, 10000);
+// ---------- v31: Dienstplan in Echtzeit
+// Am PC meldet das Windows-Programm jede Änderung sofort (?warte=1), andere Geräte rufen sich über den Kanal „dp-…“ zu.
+// Der Zuruf enthält keine Daten, gelesen wird immer neu vom Server.
+const dpAllein = fn => navigator.locks ? navigator.locks.request('hb-dp', fn) : fn();
+const dpSchlaf = ms => new Promise(r => setTimeout(r, ms));
+let dpKan = null, dpFernT = 0;
+function dpKanal() { dpKanalZu(); dpKan = sbClient().channel('dp-' + S.hotelId); dpKan.on('broadcast', { event: 'neu' }, () => { clearTimeout(dpFernT); dpFernT = setTimeout(() => { if (onPc() && dp()) dpSync(); else if (Lazy.dp) refresh('dp'); }, 250); }); dpKan.subscribe(); }
+function dpKanalZu() { if (dpKan) { try { sbClient()?.removeChannel(dpKan); } catch {} dpKan = null; } }
+function dpPing() { try { dpKan?.send?.({ type: 'broadcast', event: 'neu', payload: {} })?.catch?.(() => {}); } catch {} }
+const dpStatus = () => { const z = Lazy.dp?.hotel === S.hotelId ? Lazy.dp.data : null; return demoHotel() ? 'Im Beispielhotel wird nichts abgeglichen.' : !z ? 'Wird verbunden …' : Dps.err || (!z.version ? 'Der Dienstplan ist in HausPilot noch nicht verbunden.' : !z.leitung ? 'Dieses Konto darf den Dienstplan nicht ändern.' : 'ok'); };
+async function dpLoop() {
+  let v = -1;
+  for (;;) {
+    if (ABGLEICH) { let s = null; try { s = (await sbClient().auth.getSession()).data.session; } catch {} if (!s) { Cloud.user = null; Cloud.ready = false; await dpSchlaf(5000); continue; } if (!Cloud.user) try { await cloudInit(); } catch {} }
+    if (!cloudUp() || Cloud.kiosk || !hasApp('dienstplan')) { await dpSchlaf(1500); continue; }
+    if (Lazy.dp?.hotel !== S.hotelId || Lazy.dp.error && !Lazy.dp.data) { Lazy.dp = { hotel: S.hotelId }; await refresh('dp'); }
+    await dpAuto(); const st = dpStatus(), ok = st === 'ok';
+    try { const r = await pc(`/__dp?v=${v}&s=${encodeURIComponent(st)}${ok ? '&warte=1' : ''}`); if (r.v !== v) { v = r.v; if (ok) await dpSync(); } } catch { await dpSchlaf(3000); }
+    if (!ok) await dpSchlaf(2000);
+  }
+}
+(function dpTakt() { setTimeout(async () => { try { await dpSync(); } catch {} dpTakt(); }, 5000); })();
+if (onPc()) setTimeout(dpLoop, 1500);
+// Beim ersten Mal von selbst verbinden: mit dem Plan aus dem Programm oder, wenn dort nichts steht, mit den Mitarbeitern.
+const dpVersucht = new Set();
+async function dpAuto() {
+  const z = Lazy.dp?.data, H = S.hotelId; if (ABGLEICH || !z || z.version || z.fehlt || !z.leitung || !isAdmin() || demoHotel() || S.setup.dp_aus || dpVersucht.has(H)) return; dpVersucht.add(H);
+  try {
+    const L = await pc('/__dp'); if (L.hotel && L.hotel !== H) { Dps.err = 'Der Dienstplan auf diesem PC gehört zu einem anderen Hotel.'; return; }
+    let s = L.state?.employees?.length ? dpNorm(L.state) : null;
+    if (!s) { const e = must(await sbClient().from('employees').select('full_name, active, wochenstunden').eq('hotel_id', H)).filter(x => x.active).sort((a, b) => a.full_name.localeCompare(b.full_name, 'de', { numeric: true })); if (!e.length) { dpVersucht.delete(H); return; } s = dpNorm({ ...(L.state || {}), employees: e.map((x, i) => ({ id: i + 1, name: x.full_name, sollWoche: x.wochenstunden || 40 })) }); }
+    if (H === S.hotelId) await dpStart(s);
+  } catch (e) { console.warn('Dienstplan verbinden', e); dpVersucht.delete(H); }
+}
+// Mitarbeiter umbenannt, neu oder gelöscht: gleich im Dienstplan nachziehen
+async function dpTeam(fn) {
+  const H = S.hotelId; for (let i = 0; i < 3; i++) {
+    let c; try { c = await LOAD.dp(sbClient(), H); } catch { return; } if (H !== S.hotelId || !c?.version || !c.leitung || !c.stand) return; const s = structuredClone(c.stand); if (fn(s, id => Object.keys(c.zuordnung || {}).find(k => c.zuordnung[k] === id)) === false) return;
+    const r = await sbClient().rpc('hb_dp_speichern', { p_hotel: H, p_stand: s, p_version: c.version }); if (r.error) return console.warn(r.error); if (r.data?.ok) { setDp(r.data); dpPing(); dpSync(); return; }
+  }
+}
+const dpName = (id, n) => dpTeam((s, k) => { const e = s.employees.find(x => String(x.id) === k(id)); if (!e || e.name === n) return false; e.name = n; });
+const dpDazu = namen => dpTeam(s => { let id = Math.max(0, ...s.employees.map(e => +e.id || 0)); const neu = namen.filter(n => !s.employees.some(e => same(e.name) === same(n))); if (!neu.length) return false; neu.forEach(n => s.employees.push({ id: ++id, name: n, sollWoche: 40 })); });
+const dpWeg = id => dpTeam((s, k) => { const x = k(id); if (!x) return false; s.employees = s.employees.filter(e => String(e.id) !== x); });
+// Im Dienstplan-Programm umbenannt: auch bei Stempeluhr und Mitarbeitern
+async function dpNamen(alt, neu, d) { if (!alt || !isAdmin()) return; for (const e of neu.employees) { const a = alt.employees?.find(x => x.id === e.id), id = d.zuordnung?.[e.id]; if (a && id && a.name !== e.name && e.name.trim()) { await sbClient().from('employees').update({ full_name: e.name.trim().slice(0, 80) }).eq('id', id); ['team', 'times'].forEach(k => delete Lazy[k]); } } }
+// Läuft unsichtbar im Dienstplan-Fenster mit, damit der Abgleich auch ohne offenes HausPilot-Fenster geht
+async function abgleichStart() { S = { ...seed(), ...loadPrefs(), mode: 'cloud' }; await loadLocal(); await cloudInit(); }
+async function abgleichBereit() { const { data } = await sbClient().from('hb_einstellungen').select('setup').eq('hotel_id', S.hotelId).maybeSingle(); S.setup = { ...S.setup, ...(data?.setup || {}) }; Cloud.ready = true; dpKanal(); }
+
+// ================================================================
+// v32: Festwerk, Rechnungen und Küchenmonitor melden zurück
+// ================================================================
+const merk = (k, v) => { try { if (v !== undefined) localStorage.setItem(k, JSON.stringify(v)); return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+const takt = (ms, fn) => { let an = false; setInterval(async () => { if (an || ABGLEICH || Hin_ruht() || !cloudUp() || Cloud.kiosk || !onPc() || demoHotel()) return; an = true; try { await fn(); } catch (e) { console.warn(e); } an = false; }, ms); };
+
+// ---------- Festwerk zurück zur Feier
+// Je Feld merkt sich der PC den letzten gemeinsamen Stand [HausPilot, Festwerk]. Wer davon abweicht, hat geändert.
+// Haben beide geändert, entscheidet ein Mensch.
+const FWF = {
+  datum: ['Datum', p => p.datum || '', o => o.date || '', v => dmy(v)], uhrzeit: ['Uhrzeit', p => fwTime(p.uhrzeit), o => o.flow?.s || '', v => v || 'offen'], personen: ['Personen', p => +p.personen || 0, o => +o.n || 0, v => v],
+  raum: ['Raum', p => p.raum || '', o => o.flow?.o || '', v => v || 'offen'], status: ['Status', p => FWST[p.status] || 'angefragt', o => o.status === 'erledigt' ? 'bestaetigt' : o.status || 'angefragt', v => ({ bestaetigt: 'Bestätigt', abgesagt: 'Abgesagt' }[v] || 'Angefragt')]
+};
+const fwOkay = { datum: v => /^20\d\d-\d\d-\d\d$/.test(v), uhrzeit: v => !!v, personen: v => v >= 1 && v <= 1000, raum: v => !!v, status: v => v === 'bestaetigt' };
+function fwVergleich(p, o, base = {}) {
+  const nimm = {}, gib = [], offen = [], neu = {};
+  for (const [k, [, hp, fw]] of Object.entries(FWF)) {
+    const h = hp(p), f = fw(o), b = base[k]; if (same(String(h)) === same(String(f)) || (!b && !h)) { neu[k] = [h, f]; continue; }
+    const hd = !b || h !== b[0], fd = !b || f !== b[1]; if (!hd && !fd) { neu[k] = b; continue; }
+    if (b && fd && !hd && fwOkay[k](f)) { nimm[k] = f; neu[k] = [f, f]; } else if (b && hd && !fd && k !== 'raum') { gib.push(k); neu[k] = b; } else { offen.push({ k, h, f }); if (b) neu[k] = b; }
+  }
+  return { nimm, gib, offen, neu };
+}
+const FwA = { offen: {}, laeuft: false }, fwMerk = v => merk('hb-fw-' + S.hotelId, v);
+const fwGaenge = ['Vorspeise', 'Suppe', 'Salat', 'Fischgang', 'Hauptgang', 'Beilage', 'Käse', 'Dessert', 'Kuchen und Gebäck', 'Frühstück', 'Sonstiges'];
+// Menü und Kostformen für die Küche. Allergien ohne Namen der Gäste.
+function fwPlan(o) {
+  let m = (o.menu || []).map(e => ({ c: e.c || 'Sonstiges', n: String(e.n || '').trim(), d: e.d || '', t: e.t || '', al: (e.al || []).filter(a => a !== '-') }));
+  if (!o.menu) m = [...(o.buf?.st || []).flatMap(b => (b.it || []).flatMap(i => i.f || [])).map(f => ({ c: 'Sonstiges', n: String(f.n || '').trim(), d: f.d || '', t: f.t || '', al: (f.al || []).filter(a => a !== '-') })), ...String(o.flow?.m || '').split('\n').filter(l => l.trim()).map(l => ({ c: 'Sonstiges', n: l.split(',')[0].trim(), d: l.split(',').slice(1).join(',').trim(), t: '', al: [] }))];
+  const da = new Set(); m = m.filter(e => e.n && !da.has(same(e.n)) && da.add(same(e.n))).sort((a, b) => fwGaenge.indexOf(a.c) - fwGaenge.indexOf(b.c)).slice(0, 80);
+  const G = o.guests || [], z = {}; G.forEach(g => { if (g.a?.trim()) { const a = g.a.trim().slice(0, 80); z[a] = (z[a] || 0) + 1; } });
+  return { n: +o.n || 0, raum: o.flow?.o || '', menue: m, vegan: G.filter(g => g.e === 'vegan').length, veg: G.filter(g => g.e === 'vegetarisch').length, allergien: Object.entries(z).slice(0, 40), hinweis: String(o.flow?.h || '').slice(0, 1500) };
+}
+const portionen = pl => { const g = {}; pl.menue.forEach(e => g[e.c] = (g[e.c] || 0) + 1); return pl.menue.map(e => [e, Math.ceil(pl.n / g[e.c])]); };
+function planEinkauf(pl) { const x = {}; if (!Lazy.rez?.data) return []; portionen(pl).forEach(([e, n]) => rezVon(e.n)?.zutaten.forEach(z => x[z.i] = (x[z.i] || 0) + z.m * n)); return Object.entries(x).map(([i, m]) => [artikel(i), m]).filter(y => y[0]).sort((a, b) => a[0].name.localeCompare(b[0].name, 'de')); }
+const planKost = pl => [pl.vegan && `${pl.vegan}× vegan`, pl.veg && `${pl.veg}× vegetarisch`, ...pl.allergien.map(([a, n]) => `${n}× ${a}`)].filter(Boolean);
+function kuecheText(p, pl) {
+  const k = planKost(pl), e = planEinkauf(pl).map(([i, m]) => `${i.name} ${menge(m, i.einheit)}`); let t = `${pl.n} Personen${pl.raum ? ', ' + pl.raum : ''}. ${partyMark(p)}\n` + portionen(pl).map(([d, n]) => `${n}× ${d.n}`).join('\n') + (k.length ? `\nBeachten: ${k.join(', ')}` : '');
+  if (e.length) t += `\nZutaten: ${e.join(', ')}`; return t.length > 990 ? t.slice(0, 960) + ' … Rest unter „Feiern“' : t;
+}
+LOAD.fplan = async (c, H) => Object.fromEntries(must(await c.from('hb_feier_plan').select('feier_id, plan').eq('hotel_id', H).limit(500)).map(x => [x.feier_id, x.plan]));
+async function fwAbgleich() {
+  if (!hasApp('bestuhlung') || !mayBook()) return; const H = S.hotelId, c = sbClient(), docs = (await pc('/__festwerk')).docs || {}; if (!Object.keys(docs).some(k => k.startsWith('plaene/gf-'))) return;
+  const L = await LOAD.parties(c, H), plaene = await LOAD.fplan(c, H), base = fwMerk(), offen = {}; let neu = false, laeuft = null; if (H !== S.hotelId) return;
+  if (!Lazy.rez?.data && may('verkauf')) await refresh('rez');
+  for (const p of L) {
+    const o = fwDoc(docs['plaene/' + fwId(p)]); if (!o) continue; const v = fwVergleich(p, o, base[p.id]);
+    if (Object.keys(v.nimm).length) {
+      const x = must(await c.from('feier_anfragen').update({ ...v.nimm }).eq('id', p.id).select('id')); if (!x.length) continue; Object.assign(p, v.nimm); neu = true;
+      const was = Object.entries(v.nimm).map(([k, f]) => `${FWF[k][0]} ${FWF[k][3](f)}`).join(', '); addAudit(`Aus Festwerk übernommen: ${p.anlass || 'Feier'} am ${dmy(p.datum)}, ${was}`); toast(`Aus Festwerk übernommen: ${p.name || p.anlass}, ${was}`);
+    }
+    base[p.id] = v.neu; if (v.offen.length) offen[p.id] = v.offen;
+    if (v.gib.length && !v.offen.length && o.status !== 'erledigt') {
+      laeuft ??= !!(await pc('/__bruecke')).festwerk; if (laeuft) { const { data } = await c.from('feier_anmeldungen').select('*').eq('feier_id', p.id).order('created_at'), r = fwBuild(p, docs, data || []); if (r.sets.length) await pc('/__festwerk', { sets: r.sets }); for (const k of v.gib) base[p.id][k] = [FWF[k][1](p), FWF[k][1](p)]; neu = true; }
+    }
+    const pl = fwPlan(o), alt = plaene[p.id], { kt, ...ohne } = alt || {}; let t = kt; const dran = p.status === 'bestaetigt' && p.datum >= ymd() && pl.menue.length > 0;
+    if (dran) { const text = kuecheText(p, pl); t = text.length + '-' + [...text].reduce((h, x) => (h * 33 ^ x.codePointAt(0)) >>> 0, 5381).toString(36); if (t !== kt) kuecheAufgabe(p, text, !!kt); }
+    if (t !== kt || !eqv(pl, ohne)) { must(await c.from('hb_feier_plan').upsert({ feier_id: p.id, hotel_id: H, plan: t ? { ...pl, kt: t } : pl, updated_at: nowIso() }, { onConflict: 'feier_id' }).select('feier_id')); neu = true; }
+  }
+  fwMerk(base); const vor = JSON.stringify(FwA.offen); FwA.offen = offen; if (neu) { delete Lazy.bridge; delete Lazy.fplan; if (Lazy.parties) refresh('parties'); } if (neu || vor !== JSON.stringify(offen)) safeRender();
+}
+function kuecheAufgabe(p, text, wieder) {
+  let d = plusDays(p.datum, -2); if (d < ymd()) d = ymd(); const alt = S.tasks.find(t => t.id === p.id), neu = { id: p.id, title: `${wieder ? 'Geändert: ' : ''}Küche für ${p.anlass || 'Feier'} am ${dmy(p.datum)}`.slice(0, 150), desc: text, team: 'Küche', priority: 'Normal', status: 'offen', room: '', due: new Date(d + 'T10:00').toISOString(), created: alt?.created || nowIso() };
+  if (alt) { Object.assign(alt, neu); delete alt.doneAt; persist('task', alt); } else { S.tasks.unshift(neu); persist('task', neu); }
+}
+takt(15000, fwAbgleich);
+async function fwEntscheiden(id, von) {
+  const p = Lazy.parties?.data?.find(x => x.id === id), l = FwA.offen[id]; if (!p || !l) return; const base = fwMerk(), b = base[id] ||= {};
+  try {
+    if (von === 'fw') {
+      const x = {}; for (const { k, f } of l) if (k === 'status' ? f === 'bestaetigt' || f === 'abgesagt' : fwOkay[k](f)) x[k] = f; if (x.status === 'abgesagt' && !confirm('Die Feier in HausPilot auch absagen?')) return;
+      if (Object.keys(x).length) must(await sbClient().from('feier_anfragen').update(x).eq('id', id).select('id')); for (const { k, h, f } of l) b[k] = k in x ? [f, f] : [h, f];
+    } else {
+      const docs = (await pc('/__festwerk')).docs || {}, r = fwBuild(p, docs, []); if (r.sets.length) await pc('/__festwerk', { sets: r.sets }); for (const { k, h, f } of l) b[k] = k === 'raum' ? [h, f] : [h, h];
+    }
+    fwMerk(base); delete FwA.offen[id]; addAudit(`Feier abgeglichen: ${p.anlass || 'Feier'} am ${dmy(p.datum)}, Stand aus ${von === 'fw' ? 'Festwerk' : 'HausPilot'}`); toast('Beide sind wieder gleich'); refresh('parties'); delete Lazy.bridge; render();
+  } catch (e) { toast(e.message || 'Das hat nicht geklappt.'); }
+}
+const fwOffenBox = p => { const l = FwA.offen[p.id]; return l && mayBook() ? `<div class="notice amber gap"><b>In Festwerk steht etwas anderes</b>${l.map(({ k, h, f }) => `${FWF[k][0]}: hier ${esc(FWF[k][3](h))}, in Festwerk ${esc(FWF[k][3](f))}`).join('<br>')}${l.some(x => x.k === 'raum') ? '<br><small>Den Raum in Festwerk änderst du dort, weil die Tische dazugehören.</small>' : ''}<div class="btnrow gap"><button class="btn primary" onclick="fwEntscheiden('${esc(p.id)}','fw')">Festwerk stimmt</button><button class="btn" onclick="fwEntscheiden('${esc(p.id)}','hp')">HausPilot stimmt</button></div></div>` : ''; };
+function planBox(p) {
+  const pl = Lazy.fplan?.data?.[p.id]; if (!pl?.menue?.length) return ''; const k = planKost(pl), e = planEinkauf(pl);
+  return `<details class="fplan"><summary>Menü aus Festwerk: ${cnt(pl.menue.length, 'Gericht', 'Gerichte')}${k.length ? ', Kostformen beachten' : ''}</summary>${portionen(pl).map(([d, n]) => `<div>${n}× <b>${esc(d.n)}</b>${d.d ? ' ' + esc(d.d) : ''}${d.t ? ` <span class="tag green">${esc(d.t)}</span>` : ''}${d.al.length ? ` <span class="muted">Allergene: ${esc(d.al.join(', '))}</span>` : ''}</div>`).join('')}${k.length ? `<p><b>Beachten:</b> ${esc(k.join(', '))}</p>` : ''}${e.length ? `<p><b>Zutaten:</b> ${e.map(([i, m]) => `${esc(i.name)} ${menge(m, i.einheit)}`).join(', ')}</p>` : ''}<p class="muted">Bei ${pl.n} Personen, je Gang gleichmäßig auf die Gerichte verteilt.</p></details>`;
+}
+
+// ---------- Rechnungen zurück zur Feier
+const cent = s => { if (typeof s === 'number') return Math.round(s); let x = String(s || '').replace(/[€\s]/g, ''); if (!x) return 0; if (x.includes(',')) x = x.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, ''); const n = Number(x); return Number.isFinite(n) ? Math.round(n * 100 + Math.sign(n) * 1e-6) : 0; };
+// Gleiche Rechnung wie im Programm „Rechnungen und Gutscheine“: Pauschalen zu 85 % mit 7 % und zu 15 % mit 19 %
+function belegSumme(d) {
+  const r = {}; let ges = 0; (d.pos || []).forEach(p => { const m = Number(String(p.m == null || p.m === '' ? 1 : p.m).replace(',', '.')) || 0, x = Math.round(m * cent(p.p) + Math.sign(m * cent(p.p)) * 1e-6); ges += x; if (p.s === 'p') { const s = Math.round(x * .85); r[7] = (r[7] || 0) + s; r[19] = (r[19] || 0) + x - s; } else r[+p.s] = (r[+p.s] || 0) + x; });
+  const z = d.klein ? [{ satz: 0, brutto: ges / 100, art: 'gastro' }] : Object.entries(r).filter(x => x[1]).map(([s, b]) => ({ satz: +s, brutto: b / 100, art: 'gastro' })); return { ges, z };
+}
+function belegZeile(b, alle, feiern, H) {
+  const d = b.d, s = belegSumme(d), rech = d.art === 'rechnung', offen = rech ? s.ges - cent(d.bezahlt) : 0, bez = rech && b.fertig ? b.bez || (offen <= 0 ? d.datum : null) : null;
+  const f = feiern.find(x => x.id === d.feier) || feiern.find(x => d.von && x.datum === d.von && d.kunde && same(x.name || '') === same(d.kunde));
+  return { hotel_id: H, nr: b.nr, feier_id: f?.id || null, art: d.art, fertig: b.fertig, datum: d.datum || null, kunde: String(d.kunde || '').slice(0, 200), betreff: String(d.betreff || '').slice(0, 200), cent: s.ges, offen: bez ? 0 : Math.max(0, offen), faellig: rech && d.datum ? plusDays(d.datum, +d.frist || 0) : null, bezahlt_am: bez || null, storniert: alle.some(x => x.fertig && x.d.storno === b.nr), zeilen: s.z };
+}
+const BELF = 'hotel_id, nr, feier_id, art, fertig, datum, kunde, betreff, cent, offen, faellig, bezahlt_am, storniert, zeilen';
+LOAD.belege = async (c, H) => must(await c.from('hb_belege').select(BELF).eq('hotel_id', H).order('datum', { ascending: false }).limit(2000));
+const Bel = { err: '' };
+async function belegAbgleich() {
+  if (!isAdmin() || !hasApp('rechnungen')) return; const H = S.hotelId, c = sbClient();
+  try {
+    const l = (await pc('/__belege')).b || [], sig = H + JSON.stringify(l); if (sig === Bel.sig && !Bel.err && Date.now() - Bel.at < 300000) return; if (!l.length && !Lazy.belege?.data?.length) { Bel.err = ''; return; }
+    const da = await LOAD.belege(c, H), feiern = must(await c.from('feier_anfragen').select('id, name, datum, status').eq('hotel_id', H).limit(3000)); if (H !== S.hotelId) return;
+    const soll = l.filter(b => ['angebot', 'bestaetigung', 'rechnung', 'storno'].includes(b.d.art)).map(b => belegZeile(b, l, feiern, H)), alt = new Map(da.map(x => [x.nr, x])), neu = soll.filter(x => !eqv(x, alt.get(x.nr))), nrn = new Set(soll.map(x => x.nr)), weg = da.filter(x => !x.fertig && !nrn.has(x.nr)).map(x => x.nr);
+    for (let i = 0; i < neu.length; i += 100) must(await c.from('hb_belege').upsert(neu.slice(i, i + 100).map(x => ({ ...x, updated_at: nowIso() })), { onConflict: 'hotel_id,nr' }).select('nr')); if (weg.length) must(await c.from('hb_belege').delete().eq('hotel_id', H).in('nr', weg).select('nr'));
+    for (const x of neu) { const f = x.fertig && x.art === 'angebot' && !alt.get(x.nr)?.fertig && feiern.find(y => y.id === x.feier_id); if (f && ['neu', 'in_bearbeitung'].includes(f.status)) { must(await c.from('feier_anfragen').update({ status: 'angebot' }).eq('id', f.id).select('id')); f.status = 'angebot'; } }
+    const err = Bel.err; Bel.err = ''; Bel.sig = sig; Bel.at = Date.now(); if (neu.length || weg.length || err) { await refresh('belege'); if (Lazy.parties) refresh('parties'); safeRender(); }
+  } catch (e) { Bel.err = e.message || 'Abgleich nicht möglich'; }
+}
+takt(12000, belegAbgleich);
+const beWert = c => eur(c / 100), beUeber = x => x.art === 'rechnung' && x.fertig && !x.storniert && !x.bezahlt_am && x.faellig && x.faellig < ymd();
+const beStand = x => x.art === 'rechnung' ? !x.fertig ? ['', 'Rechnung im Entwurf'] : x.storniert ? ['', `Rechnung ${x.nr} storniert`] : x.bezahlt_am ? ['green', `Bezahlt am ${dmy(x.bezahlt_am)}`] : beUeber(x) ? ['red', `Überfällig seit ${dmy(x.faellig)}: ${beWert(x.offen)}`] : ['amber', `Rechnung offen: ${beWert(x.offen)}`] : x.art === 'angebot' ? [x.fertig ? 'amber' : '', x.fertig ? `Angebot ${x.nr} geschrieben` : 'Angebot im Entwurf'] : ['green', x.fertig ? `Bestätigung ${x.nr}` : 'Bestätigung im Entwurf'];
+function belegTag(p) {
+  if (!canDelete() || !hatBelege()) return ''; const l = (Lazy.belege?.data || []).filter(x => x.feier_id === p.id && x.art !== 'storno'); if (!l.length) return '';
+  const g = x => (x.art === 'rechnung' ? x.storniert ? 0 : 10 : x.art === 'bestaetigung' ? 4 : 2) + (x.fertig ? 1 : 0), x = [...l].sort((a, b) => g(b) - g(a) || (b.nr > a.nr ? 1 : -1))[0], [c, t] = beStand(x); return `<button class="tag ${c} linktag" onclick="go('belege')">${esc(t)}</button>`;
+}
+const hatBelege = () => isCloud() && isAdmin() && may('belege') && !!need('belege');
+function belegePage() {
+  const kon = S.setup.belege_kontora === 'an';
+  return head(tr('belege'), 'Aus „Rechnungen und Gutscheine“', onPc() && hasApp('rechnungen') ? `<button class="btn primary" onclick="openApp('rechnungen')">Rechnung schreiben</button>` : '') + (Bel.err ? `<div class="notice red">${esc(Bel.err)}</div>` : '') + lazyBox(fresh('belege'), 'belege', d => {
+    const R = d.filter(x => x.art === 'rechnung' && x.fertig && !x.storniert), of = R.filter(x => !x.bezahlt_am).sort((a, b) => (a.faellig || '').localeCompare(b.faellig || '')), bz = R.filter(x => x.bezahlt_am).sort((a, b) => b.bezahlt_am.localeCompare(a.bezahlt_am)), an = d.filter(x => x.art === 'angebot' && !d.some(y => y.feier_id && y.feier_id === x.feier_id && y.art === 'rechnung' && !y.storniert)), sum = l => beWert(l.reduce((n, x) => n + x.offen, 0));
+    const row = (x, btn = '') => { const [c, t] = beStand(x); return `<div class="row"><div><b>${esc(x.kunde || 'Ohne Namen')} · ${beWert(x.cent)}</b><small>${[x.fertig && esc(x.nr), esc(x.betreff || ''), x.datum && 'vom ' + dmy(x.datum)].filter(Boolean).join(' · ')}</small></div><div class="btnrow"><span class="tag ${c}">${esc(t)}</span>${btn}</div></div>`; };
+    return `<section class="card"><h2>${of.length ? `Offen: ${sum(of)}` : 'Offene Rechnungen'}</h2>${of.map(x => row(x, onPc() ? `<button class="btn" onclick="belegBez('${esc(x.nr)}')">Bezahlt</button>` : '')).join('') || '<div class="empty">Keine offenen Rechnungen</div>'}</section>
+    <section class="card gap"><h2>Angebote ohne Rechnung</h2>${an.slice(0, 40).map(x => row(x)).join('') || '<div class="empty">Keine</div>'}</section>
+    <section class="card gap"><h2>Zuletzt bezahlt</h2>${bz.slice(0, 20).map(x => row(x)).join('') || '<div class="empty">Noch keine</div>'}</section>`; })
+    + `<section class="card gap"><h2>Kontora</h2><label class="check"><input type="checkbox" ${kon ? 'checked' : ''} onchange="belegKontora(this)"> Bezahlte Rechnungen als Einnahme an Kontora geben</label><p class="muted">Nur einschalten, wenn diese Rechnungen nicht auch über die Kasse laufen. Sonst zählt Kontora das Geld doppelt.</p></section>`;
+}
+function belegKontora(el) { if (el.checked && !confirm('Laufen diese Rechnungen wirklich nicht auch über die Kasse oder den Tagesabschluss? Sonst stehen sie in Kontora doppelt.')) { el.checked = false; return; } S.setup.belege_kontora = el.checked ? 'an' : ''; persist('settings'); addAudit('Rechnungen an Kontora ' + (el.checked ? 'eingeschaltet' : 'ausgeschaltet')); toast(tr('saved_')); render(); }
+async function belegBez(nr) { const x = Lazy.belege.data.find(y => y.nr === nr); if (!x || !confirm(`Rechnung ${nr} über ${beWert(x.offen)} ist heute bezahlt?`)) return; try { await pc('/__belege', { nr, datum: ymd() }); addAudit(`Rechnung ${nr} bezahlt`); toast('Eingetragen'); await belegAbgleich(); } catch (e) { toast(/läuft nicht/.test(e.message) ? '„Rechnungen und Gutscheine“ läuft nicht. Bitte einmal öffnen.' : e.message); } }
+
+// ---------- Küchenmonitor: Verkauf rein, „ist aus“ rein, Speisekarte raus
+const Kum = { ok: null, err: '', wunschOk: [], menu: null, at: 0, version: '' };
+const kueAn = () => onPc() && !demoHotel() && (hasApp('kuechenmonitor') || !!geraet().kueIp), kueAdr = () => geraet().kueIp || '';
+async function kueMenue(neu) {
+  if (!neu && Kum.menu && Kum.H === S.hotelId && Date.now() - Kum.at < 15000) return Kum.menu; const H = S.hotelId, m = must(await sbClient().from('menu_items').select(KCOLS).eq('hotel_id', H).limit(2000)), st = new Map(), heute = kJetzt();
+  kSort(m).filter(x => kDrauf(x.id, heute)).forEach(x => { const n = kStamm(x), s = same(n); if (!st.has(s)) st.set(s, { n, g: x.menu_categories?.name || 'Sonstiges', l: [] }); st.get(s).l.push(x); }); Kum.at = Date.now(); Kum.H = H; return Kum.menu = st;
+}
+async function kueAbgleich() {
+  if (!kueAn()) return; const H = S.hotelId, vor = Kum.ok + Kum.err; try {
+    const st = await kueMenue(), seit = merk('hb-kue-' + H), adr = kueAdr(), key = adr || 'hier', karte = [...st.values()].map(x => ({ n: x.n, g: x.g, aus: x.l.every(m => !m.is_available) }));
+    const r = await pc('/__kueche', { adr, karte, ok: Kum.wunschOk, ...(seit[key] ? { seit: seit[key] } : {}) }); Kum.wunschOk = []; Kum.version = r.version || ''; if (H !== S.hotelId) return;
+    if (r.bons?.length) { const x = must(await sbClient().rpc('hb_verkauf_buchen', { p_hotel: H, p_bons: r.bons })); merk('hb-kue-' + H, { ...seit, [key]: r.bons.at(-1).zeit }); if (x?.neu) { if (Lazy.verkauf) refresh('verkauf'); if (x.artikel && Lazy.stock) refresh('stock'); } }
+    if (r.wunsch?.length) {
+      for (const w of r.wunsch) { const x = st.get(same(w.n)); if (x) for (const m of x.l) if (m.is_available === w.aus) { must(await sbClient().from('menu_items').update({ is_available: !w.aus }).eq('id', m.id).select('id')); m.is_available = !w.aus; } if (x) addAudit(`Küche: ${x.n} ${w.aus ? 'ist aus' : 'wieder da'}`); Kum.wunschOk.push(w.id); if (x) notify(`Küche meldet: ${x.n} ${w.aus ? 'ist aus' : 'ist wieder da'}.`, 'menu'); }
+      if (Lazy.menu) refresh('menu'); karteSync(); setTimeout(() => kueAbgleich().catch(() => {}), 300);
+    }
+    Kum.ok = true; Kum.err = '';
+  } catch (e) { Kum.ok = false; Kum.err = e.message || 'Keine Verbindung'; } if (vor !== Kum.ok + Kum.err) safeRender();
+}
+takt(5000, kueAbgleich);
+
+// ---------- Verkauf, Rezepte und Bestellvorschlag
+LOAD.verkauf = async (c, H) => must(await c.rpc('hb_verkauf_stand', { p_hotel: H, p_tage: 28 })) || { liste: [] };
+LOAD.rez = async (c, H) => { const [r, i] = await Promise.all([c.from('hb_rezepte').select('schluessel, name, zutaten, wie, geprueft').eq('hotel_id', H).order('name').limit(1000), c.rpc('inventur_liste', { p_hotel: H })]); return { r: must(r), i: must(i) || [] }; };
+const artikel = id => Lazy.rez?.data?.i.find(x => x.id === id);
+function rezVon(name) { const l = Lazy.rez?.data?.r || [], n = same(name), z = l.find(x => x.schluessel === n) || l.filter(x => n.startsWith(x.schluessel + ' ')).sort((a, b) => b.schluessel.length - a.schluessel.length)[0]; return z?.wie ? l.find(x => x.schluessel === z.wie) : z; }
+const EINH = { g: ['kg', .001], gramm: ['kg', .001], kg: ['kg', 1], kilo: ['kg', 1], ml: ['l', .001], cl: ['l', .01], l: ['l', 1], liter: ['l', 1], 'stück': ['st', 1], stk: ['st', 1], st: ['st', 1], 'scheibe': ['st', 1], scheiben: ['st', 1] };
+const einh = u => EINH[same(String(u || 'Stück')).replace(/\.$/, '')] || [same(String(u)), 1];
+const zahlTxt = n => Number(n).toLocaleString('de-DE', { maximumFractionDigits: 3 });
+const menge = (m, u) => { const [b] = einh(u); return b === 'kg' && einh(u)[1] === 1 && m < 1 ? zahlTxt(Math.round(m * 1000)) + ' g' : b === 'l' && einh(u)[1] === 1 && m < 1 ? zahlTxt(Math.round(m * 1000)) + ' ml' : `${zahlTxt(m)} ${u}`; };
+// „250 g Kartoffeln“ → Menge in der Einheit des Artikels
+function zutatLesen(z, items) {
+  const m = /^([\d.,]+)\s*([a-zäöüß]+\.?)?\s+(.+)$/i.exec(z.trim()); if (!m) return { fehler: `„${z.trim()}“ verstehe ich nicht. Bitte so: 250 g Kartoffeln` }; let u = m[2] || 'Stück', n = m[3].trim(); if (m[2] && !EINH[same(m[2]).replace(/\.$/, '')]) { n = m[2] + ' ' + n; u = 'Stück'; }
+  const w = num(m[1]), [b, f] = einh(u); if (!(w > 0)) return { fehler: `Bei „${n}“ fehlt die Menge.` }; const i = items.find(x => same(x.name) === same(n)); if (!i) return { neu: { name: n.slice(0, 100), unit: { kg: 'kg', l: 'Liter', st: 'Stück' }[b] }, m: +(w * f).toFixed(5) };
+  const [ib, jf] = einh(i.einheit); if (ib !== b) return { fehler: `„${i.name}“ wird im Lager in ${i.einheit} gezählt. Bitte die Menge so angeben.` }; return { i: i.id, m: +(w * f / jf).toFixed(5) };
+}
+const rezText = r => r.zutaten.map(z => { const i = artikel(z.i); return i ? `${menge(z.m, i.einheit)} ${i.name}` : ''; }).filter(Boolean).join('\n');
+function rezForm(name) { const r = (Lazy.rez?.data?.r || []).find(x => x.schluessel === same(name)); openForm(`<input type="hidden" name="alt" value="${esc(r?.schluessel || '')}">` + fld('Gericht', `<input name="name" required maxlength="120" value="${esc(r?.name || name || '')}" ${r ? 'readonly' : ''}>`) + fld('Zutaten für eine Portion, jede in eine eigene Zeile', `<textarea name="z" rows="8" placeholder="250 g Rumpsteak\n200 g Pommes\n1 Stück Zitrone">${esc(r ? rezText(r) : '')}</textarea>`, 'wide'), 'rezSpeichern(event)'); }
+async function rezSpeichern(e) {
+  const f = formVals(e), items = Lazy.rez.data.i, l = String(f.z || '').split('\n').filter(x => x.trim()).map(x => zutatLesen(x, items)), bad = l.find(x => x.fehler), neu = [...new Map(l.filter(x => x.neu).map(x => [same(x.neu.name), x.neu])).values()]; if (bad) { toast(bad.fehler); return; } if (!l.length) { toast('Bitte mindestens eine Zutat eintragen.'); return; }
+  if (neu.length && !confirm(`Im Lager gibt es noch nicht: ${neu.map(x => x.name).join(', ')}. Jetzt mit Bestand 0 anlegen?`)) return; const done = busyForm(e), H = S.hotelId;
+  try {
+    const da = await artAnlegen(neu, H), z = {}; l.forEach(x => { const i = x.i || da.get(same(x.neu.name)); z[i] = +((z[i] || 0) + x.m).toFixed(5); });
+    must(await sbClient().from('hb_rezepte').upsert({ hotel_id: H, schluessel: f.alt || same(f.name), name: f.name.trim(), zutaten: Object.entries(z).map(([i, m]) => ({ i, m })), wie: null, geprueft: true, updated_at: nowIso() }, { onConflict: 'hotel_id,schluessel' }).select('schluessel')); formTouched = false; document.querySelector('#entryForm form')?.remove(); toast('Rezept gespeichert'); delete Lazy.stock; await refresh('rez'); refresh('verkauf'); render();
+  } catch (x) { toast('Nicht gespeichert: ' + (x.message || '')); done(); }
+}
+async function artAnlegen(l, H) { if (!l.length) return new Map(); return new Map(must(await sbClient().from('inventory_items').insert(l.map(x => ({ hotel_id: H, name: x.name, unit: x.unit, category: 'sonstiges', current_stock: 0, min_stock: 0 }))).select('id, name')).map(x => [same(x.name), x.id])); }
+async function rezOk(k) { await act((c, H) => c.from('hb_rezepte').update({ geprueft: true }).eq('hotel_id', H).eq('schluessel', k).select('schluessel'), 'Als geprüft markiert', 'rez'); }
+async function rezWeg(k) { if (await loeschOk('Dieses Rezept löschen? Vom Lager wird dafür nichts mehr abgezogen.')) act((c, H) => c.from('hb_rezepte').delete().eq('hotel_id', H).eq('schluessel', k).select('schluessel'), 'Gelöscht', 'rez', 'verkauf'); }
+async function rezWie(name, k) { if (!k) return; await act((c, H) => c.from('hb_rezepte').upsert({ hotel_id: H, schluessel: same(name), name: name.slice(0, 120), zutaten: [], wie: k, geprueft: true, updated_at: nowIso() }, { onConflict: 'hotel_id,schluessel' }).select('schluessel'), 'Zugeordnet', 'rez', 'verkauf'); }
+function rezLesen(d) { // Zellen aus dem Speisen-Kalkulator
+  const W = new Map(), R = new Map(), zl = c => Object.keys(c).filter(k => /^A\d+$/.test(k)).map(k => +k.slice(1)).filter(n => n > 4).sort((a, b) => a - b); for (const n of zl(d.waren)) W.set(same(String(d.waren['A' + n])), { v: Math.min(.8, Math.max(0, +d.waren['E' + n] || 0)) });
+  for (const n of zl(d.rezepte)) { const g = String(d.rezepte['A' + n]).trim(), z = String(d.rezepte['B' + n] || '').trim(), m = +d.rezepte['C' + n], u = String(d.rezepte['D' + n] || 'Stück'); if (!g || !z || !(m > 0)) continue; const [b, f] = einh(u); if (!R.has(same(g))) R.set(same(g), { name: g, z: [] }); R.get(same(g)).z.push({ n: z, b, m: m * f / (1 - (W.get(same(z))?.v || 0)) }); } return R;
+}
+async function rezHolen(el) {
+  el.disabled = true; try {
+    const H = S.hotelId, R = rezLesen(await pc('/__rezepte')); await refresh('rez'); const da = Lazy.rez.data, hat = new Set(da.r.map(x => x.schluessel)), neu = [...R].filter(([k]) => !hat.has(k)); if (!neu.length) { toast('Alle Rezepte sind schon da.'); return; }
+    const id = new Map(), fehlt = new Map(); for (const [, r] of neu) for (const z of r.z) { const i = da.i.find(x => same(x.name) === same(z.n) && einh(x.einheit)[0] === z.b); if (i) id.set(same(z.n), [i.id, einh(i.einheit)[1]]); else if (!da.i.some(x => same(x.name) === same(z.n))) fehlt.set(same(z.n), { name: z.n.slice(0, 100), unit: { kg: 'kg', l: 'Liter' }[z.b] || 'Stück' }); }
+    if (!confirm(`${neu.length} Rezepte aus dem Speisen-Kalkulator übernehmen?${fehlt.size ? ` Dabei werden ${fehlt.size} Zutaten im Lager mit Bestand 0 angelegt.` : ''}`)) return; (await artAnlegen([...fehlt.values()], H)).forEach((i, k) => id.set(k, [i, 1]));
+    must(await sbClient().from('hb_rezepte').upsert(neu.map(([k, r]) => { const z = {}; r.z.forEach(x => { const i = id.get(same(x.n)); if (i) z[i[0]] = +((z[i[0]] || 0) + x.m / i[1]).toFixed(5); }); return { hotel_id: H, schluessel: k, name: r.name.slice(0, 120), zutaten: Object.entries(z).map(([i, m]) => ({ i, m })), geprueft: false }; }), { onConflict: 'hotel_id,schluessel', ignoreDuplicates: true }).select('schluessel'));
+    addAudit(`${neu.length} Rezepte übernommen`); toast(`${neu.length} Rezepte übernommen`); delete Lazy.stock; await refresh('rez'); refresh('verkauf'); render();
+  } catch (e) { toast(e.message || 'Das hat nicht geklappt.'); } finally { el.disabled = false; }
+}
+function abzugAn(an) { if (an && !confirm('Ab jetzt zieht jeder neue Bon seine Zutaten vom Bestand ab. Am besten vorher einmal zählen. Einschalten?')) { render(); return; } S.setup.lagerabzug = an ? nowIso() : ''; persist('settings'); addAudit('Lagerabzug ' + (an ? 'eingeschaltet' : 'ausgeschaltet')); toast(an ? 'Eingeschaltet' : 'Ausgeschaltet'); render(); }
+// Verbrauch der letzten 4 Wochen → reicht der Bestand für die nächsten Tage?
+const vorTage = () => +S.setup.bestelltage || 7;
+function bestellVorschlag(v, rz, orders, jetzt = Date.now()) {
+  const tage = v.erster ? (jetzt - new Date(v.erster)) / 864e5 : 0; if (tage < 3) return { tage, l: [] }; const ver = {};
+  v.liste.forEach(x => { const r = x.r && rz.r.find(y => y.schluessel === x.r); if (r) r.zutaten.forEach(z => ver[z.i] = (ver[z.i] || 0) + z.m * x.m); }); const best = {}; (orders || []).forEach(o => o.positionen.forEach(p => { if (p.inventory_item_id) best[p.inventory_item_id] = (best[p.inventory_item_id] || 0) + +p.menge; }));
+  const l = []; for (const [id, m] of Object.entries(ver)) { const i = rz.i.find(x => x.id === id); if (!i || !(m > 0)) continue; const tag = m / Math.min(28, Math.max(1, tage)), fehlt = tag * vorTage() + (+i.mindest || 0) - i.bestand - (best[id] || 0); if (fehlt <= 0) continue; const st = einh(i.einheit)[0] === 'st' ? 1 : .5; l.push({ i, tag, n: Math.ceil(fehlt / st - 1e-9) * st, reicht: Math.floor(i.bestand / tag) }); } return { tage, l: l.sort((a, b) => a.reicht - b.reicht || a.i.name.localeCompare(b.i.name, 'de')) };
+}
+async function vorBestellen(id, alle) { const { l } = bestellVorschlag(Lazy.verkauf.data, Lazy.rez.data, Lazy.stock?.data?.orders), w = alle ? l : l.filter(x => x.i.id === id); if (!w.length || alle && !confirm(`${cnt(w.length, 'Artikel', 'Artikel')} auf die Bestellliste setzen? Bestellt wird erst, wenn du es dort abschickst.`)) return; await act(async c => { let r; for (const x of w) { r = await c.rpc('bestellentwurf_hinzufuegen', { p_item: x.i.id, p_menge: x.n }); if (r.error) return r; } return r; }, 'Auf der Bestellliste', 'stock'); }
+let rezQ = '';
+function verkaufPage() {
+  const zv = fresh('verkauf'), zr = need('rez'), zs = need('stock'), own = canDelete(), an = !!S.setup.lagerabzug, g = geraet(), warte = !zr.data || !zs.data && !zs.error;
+  const kue = onPc() ? `<section class="card gapb"><h2>Küchenmonitor</h2><div class="row"><div><b>${Kum.ok ? 'Verbunden' : kueAn() ? 'Nicht verbunden' : 'Noch nicht eingerichtet'}</b><small>${Kum.ok ? 'Verkaufte Gerichte und „ist aus“ kommen von selbst.' : kueAn() ? esc(Kum.err || 'Wird geprüft …') : 'Trag die Adresse vom Küchen-PC ein.'}</small></div><span class="tag ${Kum.ok ? 'green' : 'amber'}">${g.kueIp ? esc(g.kueIp) : 'Dieser PC'}</span></div>${own ? `<form class="btnrow gap" onsubmit="kueIpSpeichern(event)"><input name="ip" inputmode="decimal" placeholder="Adresse vom Küchen-PC, z. B. 192.168.2.40" value="${esc(g.kueIp || '')}" aria-label="Adresse vom Küchen-PC"><button class="btn">Speichern</button></form><p class="muted">Die Adresse steht im Küchenmonitor unter Einstellungen. Läuft er an diesem PC, bleibt das Feld leer.</p>` : ''}</section>` : '';
+  return head(tr('verkauf'), 'Was geht raus, was muss nachbestellt werden', `<div class="btnrow"><button class="btn" onclick="go('stock')">Lager</button>${own ? `<button class="btn primary" onclick="rezForm('')">+ Rezept</button>` : ''}</div>`) + '<div id="entryForm"></div>' + kue + lazyBox(zv, 'verkauf', v => {
+    if (warte) return '<section class="card"><div class="empty">Wird geladen …</div></section>'; const rz = zr.data, vor = bestellVorschlag(v, rz, zs.data?.orders), heute = v.liste.filter(x => x.h && !x.b), ohne = v.liste.filter(x => !x.b && !x.r && x.m > 0), echte = rz.r.filter(x => !x.wie), pruef = echte.filter(x => !x.geprueft).length;
+    return `<section class="card gapb"><h2>Bestellvorschlag für ${cnt(vorTage(), 'Tag', 'Tage')}</h2>${!echte.length ? '<div class="empty">Dafür fehlen noch die Rezepte.</div>' : vor.tage < 3 ? '<div class="empty">Kommt, sobald drei Tage lang Bons angekommen sind.</div>' : vor.l.map(x => `<div class="row"><div><b>${esc(x.i.name)}: ${zahlTxt(x.n)} ${esc(x.i.einheit)}</b><small>Bestand ${zahlTxt(x.i.bestand)} ${esc(x.i.einheit)}, reicht ${x.reicht < 1 ? 'keinen Tag' : cnt(x.reicht, 'Tag', 'Tage')} · am Tag etwa ${menge(x.tag, x.i.einheit)}${x.i.lieferant ? ' · ' + esc(x.i.lieferant) : ''}</small></div><button class="btn" onclick="vorBestellen('${esc(x.i.id)}')">Auf die Liste</button></div>`).join('') + (vor.l.length > 1 ? '<button class="btn primary gap" onclick="vorBestellen(null,true)">Alle auf die Bestellliste</button>' : '') || '<div class="empty">Es ist genug da.</div>'}
+      ${own ? `<label class="check gap"><input type="checkbox" ${an ? 'checked' : ''} onchange="abzugAn(this.checked)"> Verkaufte Gerichte vom Bestand abziehen</label><div class="btnrow"><label>Vorrat für <select class="mini" onchange="S.setup.bestelltage=+this.value;persist('settings');render()">${[3, 5, 7, 10, 14].map(n => `<option value="${n}" ${n === vorTage() ? 'selected' : ''}>${n} Tage</option>`).join('')}</select></label></div>` : ''}${an && pruef ? `<div class="notice amber gap">${cnt(pruef, 'Rezept ist', 'Rezepte sind')} noch nicht geprüft. Die Mengen aus dem Kalkulator sind Platzhalter, der Bestand wird dadurch ungenau.</div>` : ''}</section>
+    <div class="grid"><section class="card s6"><h2>Heute verkauft</h2>${heute.sort((a, b) => b.h - a.h).map(x => `<div class="row"><b>${esc(x.n)}</b><span>${zahlTxt(x.h)}×</span></div>`).join('') || '<div class="empty">Noch nichts</div>'}</section><section class="card s6"><h2>Verkauft, aber ohne Rezept</h2>${ohne.slice(0, 30).map(x => `<div class="row"><div><b>${esc(x.n)}</b><small>${zahlTxt(x.m)}× in 4 Wochen</small></div>${own ? `<div class="btnrow"><button class="btn" data-n="${esc(x.n)}" onclick="rezForm(this.dataset.n)">Rezept</button>${echte.length ? `<select class="mini" data-n="${esc(x.n)}" aria-label="Ist dasselbe wie" onchange="rezWie(this.dataset.n,this.value)"><option value="">Ist dasselbe wie …</option>${echte.map(r => `<option value="${esc(r.schluessel)}">${esc(r.name)}</option>`).join('')}</select>` : ''}</div>` : ''}</div>`).join('') || '<div class="empty">Alles zugeordnet</div>'}</section></div>
+    <section class="card gap"><h2>Rezepte: ${echte.length}${pruef ? `, davon ${pruef} zu prüfen` : ''}</h2>${own && onPc() ? '<div class="btnrow gapb"><button class="btn" onclick="rezHolen(this)">Aus dem Speisen-Kalkulator übernehmen</button></div>' : ''}${echte.length ? `<input class="search" id="rezq" placeholder="Gericht suchen" value="${esc(rezQ)}" oninput="rezQ=this.value;filterRows(this,'#rezrows .row')"><div id="rezrows">${[...echte].sort((a, b) => a.geprueft - b.geprueft || a.name.localeCompare(b.name, 'de')).map(r => `<div class="row" data-q="${esc(r.name.toLowerCase())}" ${rezQ && !r.name.toLowerCase().includes(rezQ.toLowerCase()) ? 'hidden' : ''}><div><b>${esc(r.name)}</b><small>${esc(rezText(r).replace(/\n/g, ', ')) || 'ohne Zutaten'}</small></div>${own ? `<div class="btnrow">${r.geprueft ? '' : `<button class="btn primary" data-k="${esc(r.schluessel)}" onclick="rezOk(this.dataset.k)">Stimmt so</button>`}<button class="btn" data-k="${esc(r.schluessel)}" onclick="rezForm(this.dataset.k)">Ändern</button><button class="btn danger" data-k="${esc(r.schluessel)}" onclick="rezWeg(this.dataset.k)">Löschen</button></div>` : ''}</div>`).join('')}</div>` : `<div class="empty">${own ? onPc() ? 'Im Speisen-Kalkulator stehen schon Rezepte. Übernimm sie und lass die Küche die Mengen prüfen.' : 'Am PC kannst du sie aus dem Speisen-Kalkulator übernehmen.' : 'Noch keine'}</div>`}</section>`; });
+}
+function kueIpSpeichern(e) { e.preventDefault(); const ip = e.target.ip.value.trim(); if (ip && !/^(10|127|192\.168|172\.(1[6-9]|2\d|3[01]))(\.\d{1,3}){1,3}$/.test(ip)) { toast('Das ist keine Adresse aus dem Hausnetz. Sie beginnt meist mit 192.168.'); return; } setGeraet({ kueIp: ip }); formTouched = false; Kum.ok = null; Kum.err = ''; toast(tr('saved_')); render(); kueAbgleich(); }
+function v32Alerts() {
+  const out = []; if (hatBelege()) { const l = (Lazy.belege?.data || []).filter(beUeber); if (l.length) out.push({ level: 'amber', title: `${cnt(l.length, 'Rechnung', 'Rechnungen')} überfällig`, text: `Zusammen ${beWert(l.reduce((n, x) => n + x.offen, 0))}`, go: 'belege', key: 'belege' }); }
+  const n = Object.keys(FwA.offen).length; if (n && may('parties')) out.push({ level: 'amber', title: 'Festwerk und HausPilot sind verschieden', text: `Bei ${cnt(n, 'Feier', 'Feiern')} bitte entscheiden, was stimmt.`, go: 'parties', key: 'fwoffen' }); return out;
+}
+
+// ================================================================
+// v33: Hintergrund, Sicherung außer Haus, Ausfallmeldung, kurzes Menü
+// ================================================================
+
+// ---------- Hintergrund: unsichtbares Fenster im gleichen Browser-Profil. Es ruht, solange ein sichtbares offen ist (Sperre „hb-vorn“).
+const Hin = { vorn: true, seit: 0 };
+if (!HINTERGRUND && !ABGLEICH && navigator.locks) navigator.locks.request('hb-vorn', { mode: 'shared' }, () => new Promise(() => {}));
+async function hinTakt() {
+  const l = await navigator.locks.query(), vorn = l.held.some(x => x.name === 'hb-vorn');
+  if (vorn) { Hin.vorn = true; Hin.war = true; return; } if (Hin.war) return location.reload(); // frisch anfangen: Hotel, Anmeldung und Stand können sich geändert haben
+  if (!Hin.seit) { Hin.seit = Date.now(); return; } if (Date.now() - Hin.seit < 6000) return; // kurz warten, beim Neuladen ist das sichtbare Fenster gleich wieder da
+  let s = null; try { s = (await sbClient()?.auth.getSession())?.data?.session; } catch {} if (!s) { Cloud.user = null; Cloud.ready = false; Hin.vorn = true; return; } if (!Cloud.user && !Hin.an) { Hin.an = true; try { await cloudInit(); } catch {} Hin.an = false; } Hin.vorn = !Cloud.ready;
+}
+async function hinUpdate() {
+  if (Hin.vorn && !Hin.war) return; try { const own = parseInt(document.querySelector('.ver').textContent.slice(1)), v = parseInt((await fetch('/__hb').then(r => r.text())).split(' ')[1]); if (v > own) return location.reload(); if (!Hin.vorn && !Outbox.jobs.length && await fetch('/__update', { headers: HBH }).then(r => r.text()) === '1') await fetch('/__restart', { method: 'POST', headers: HBH }); } catch {}
+}
+if (HINTERGRUND) { document.title = 'HausPilot Hintergrund'; ECHTTAKT(() => hinTakt().catch(() => {}), 2000); ECHTTAKT(hinUpdate, 10 * 60000); }
+if (onPc() && !ABGLEICH) { const puls = () => { if (HINTERGRUND) fetch('/__puls', { method: 'POST', headers: HBH }).catch(() => {}); }; ECHTTAKT(puls, 30000); puls(); }
+
+// ---------- Sicherung: Der PC packt, hier wird verschlüsselt (AES-GCM) und in den privaten Speicher gelegt.
+const Sich = { err: '', laeuft: false }, SBK = 'hb-sicherung', b64 = b => { let s = ''; for (const x of new Uint8Array(b)) s += String.fromCharCode(x); return btoa(s); }, vb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function sichSchluessel(neu) {
+  const c = sbClient(), H = S.hotelId, lies = async () => must(await c.from('hb_sicherung_schluessel').select('schluessel').eq('hotel_id', H).maybeSingle())?.schluessel; let k = await lies();
+  if (!k && neu) { await c.from('hb_sicherung_schluessel').insert({ hotel_id: H, schluessel: b64(crypto.getRandomValues(new Uint8Array(32))) }); k = await lies(); } if (!k) throw Error('Der Schlüssel zur Sicherung fehlt.'); return crypto.subtle.importKey('raw', vb64(k), 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function verschluesseln(k, buf) { const iv = crypto.getRandomValues(new Uint8Array(12)), z = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, buf), o = new Uint8Array(16 + z.byteLength); o.set([72, 66, 83, 49]); o.set(iv, 4); o.set(new Uint8Array(z), 16); return o; }
+async function entschluesseln(k, buf) { const b = new Uint8Array(buf); if (String.fromCharCode(...b.slice(0, 4)) !== 'HBS1') throw Error('Die Datei ist keine Sicherung.'); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(4, 16) }, k, b.slice(16)); }
+LOAD.sicher = async (c, H) => must(await c.from('hb_sicherung').select('id, tag, pfad, bytes, dateien, hash, created_at, geprueft_at').eq('hotel_id', H).order('created_at', { ascending: false }).limit(60));
+async function sichern(hand) {
+  if (Sich.laeuft || !onPc() || !cloudUp() || !isAdmin() || demoHotel() || !kHaus()) return; Sich.laeuft = true; if (hand) render(); const c = sbClient(), H = S.hotelId;
+  try {
+    const l = await LOAD.sicher(c, H), st = await pc('/__sicherung?nur=stand');
+    if (l[0]?.hash === st.hash) must(await c.from('hb_sicherung').update({ geprueft_at: nowIso() }).eq('id', l[0].id).select('id'));
+    else {
+      const r = await fetch('/__sicherung', { headers: HBH, cache: 'no-store' }); if (!r.ok) throw Error((await r.text()).trim()); const hash = r.headers.get('X-Hash'), roh = await r.arrayBuffer(), k = await sichSchluessel(true), zu = await verschluesseln(k, roh), id = crypto.randomUUID(), pfad = `${H}/${ymd()}-${id.slice(0, 8)}.hbs`;
+      const u = await c.storage.from(SBK).upload(pfad, new Blob([zu], { type: 'application/octet-stream' })); if (u.error) throw Error('Die Sicherung ließ sich nicht hochladen.');
+      const z = await c.storage.from(SBK).download(pfad); if (z.error || !eqBytes(await entschluesseln(k, await z.data.arrayBuffer()), roh)) throw Error('Die Sicherung ist nicht richtig angekommen.'); // zur Probe zurückgeholt
+      must(await c.from('hb_sicherung').insert({ id, hotel_id: H, tag: ymd(), pfad, bytes: zu.byteLength, dateien: st.dateien, hash }).select('id')); await sichAufraeumen(c, H);
+    }
+    Sich.err = ''; merk('hb-sich-' + H, { am: ymd() }); if (hand) toast('Sicherung ist fertig'); await refresh('sicher');
+  } catch (e) { Sich.err = e.message || 'Sicherung nicht möglich'; if (hand) toast(Sich.err); } finally { Sich.laeuft = false; safeRender(); }
+}
+const eqBytes = (a, b) => { const x = new Uint8Array(a), y = new Uint8Array(b); if (x.length !== y.length) return false; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; return true; };
+// Es bleiben: alles aus den letzten 30 Tagen und die letzte Sicherung jedes Monats für ein Jahr. Die neueste nie löschen.
+function sichWeg(l, heute = ymd()) { const alt = plusDays(heute, -30), jahr = plusDays(heute, -366), mon = new Set(); return l.filter((x, i) => { const m = x.tag.slice(0, 7), erste = !mon.has(m); mon.add(m); return i > 0 && x.tag < alt && !(erste && x.tag > jahr); }); }
+async function sichAufraeumen(c, H) { const w = sichWeg(await LOAD.sicher(c, H)); if (!w.length) return; const r = await c.storage.from(SBK).remove(w.map(x => x.pfad)), da = new Set((r.data || []).map(x => x.name)), ids = w.filter(x => da.has(x.pfad)).map(x => x.id); if (ids.length) await c.from('hb_sicherung').delete().in('id', ids); }
+async function sichHolen(id, el) {
+  const x = Lazy.sicher.data.find(y => y.id === id); if (!x) return; el.disabled = true; try { const r = await sbClient().storage.from(SBK).download(x.pfad); if (r.error) throw Error('Die Sicherung ließ sich nicht laden.'); const roh = await entschluesseln(await sichSchluessel(false), await r.data.arrayBuffer()), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([roh], { type: 'application/zip' })); a.download = `HausPilot-Sicherung ${x.tag}.zip`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); addAudit(`Sicherung vom ${dmy(x.tag)} heruntergeladen`); }
+  catch (e) { toast(e.message || 'Das hat nicht geklappt.'); } el.disabled = false;
+}
+takt(10 * 60000, async () => { if (new Date().getHours() >= 3 && merk('hb-sich-' + S.hotelId).am !== ymd()) await sichern(); });
+setTimeout(() => { if (onPc() && cloudUp() && !Hin_ruht() && merk('hb-sich-' + S.hotelId).am !== ymd() && new Date().getHours() >= 3) sichern(); }, 120000);
+
+// ---------- Lebenszeichen für die Ausfallmeldung: nur von dem PC, an dem es eingeschaltet wurde
+takt(60000, async () => { if (geraet().wache !== S.hotelId || !S.setup.wache?.an) return; must(await sbClient().rpc('hb_puls_melden', { p_hotel: S.hotelId, p_kueche: Kum.ok === true })); });
+LOAD.puls = async (c, H) => must(await c.from('hb_puls').select('teil, zuletzt, gemeldet_at').eq('hotel_id', H));
+LOAD.hinter = async () => onPc() ? pc('/__hintergrund') : { no: true };
+async function hinSetzen(an) { try { await pc('/__hintergrund', { an }); toast(an ? 'Eingeschaltet' : 'Ausgeschaltet. HausPilot muss jetzt offen bleiben.'); addAudit('Abgleich im Hintergrund ' + (an ? 'eingeschaltet' : 'ausgeschaltet')); } catch (e) { toast(e.message); } refresh('hinter'); }
+async function wacheSpeichern(e) {
+  const f = new FormData(e.target); e.preventDefault(); const tage = f.getAll('tag').map(Number), an = !!f.get('an'); if (an && !tage.length) { toast('Bitte mindestens einen Tag ankreuzen.'); return; } if (an && f.get('von') === f.get('bis')) { toast('Bitte Anfang und Ende verschieden eintragen.'); return; }
+  S.setup.wache = { an, von: f.get('von'), bis: f.get('bis'), tage }; formTouched = false; persist('settings'); if (onPc() && an) { setGeraet({ wache: S.hotelId }); if (cloudUp()) await sbClient().rpc('hb_puls_melden', { p_hotel: S.hotelId, p_kueche: Kum.ok === true }).then(r => r.error && toast('Noch nicht verbunden. Es wird gleich noch einmal versucht.')); }
+  addAudit('Ausfallmeldung ' + (an ? 'eingeschaltet' : 'ausgeschaltet')); toast(tr('saved_')); refresh('puls'); render();
+}
+function betriebPage() {
+  const w = S.setup.wache || { an: false, von: '10:00', bis: '22:00', tage: [1, 2, 3, 4, 5, 6, 7] }, z = fresh('sicher'), hier = geraet().wache === S.hotelId, mb = b => b < 1e6 ? Math.max(1, Math.round(b / 1000)) + ' KB' : zahlTxt(Math.round(b / 1e5) / 10) + ' MB';
+  return head(tr('betrieb'), 'Damit nichts verloren geht und nichts stehen bleibt') + `<section class="card gapb"><h2>Sicherung außer Haus</h2><p>Rechnungen, Festwerk, Unterweisungen, Dienstplan und deine Excel-Listen werden einmal am Tag verschlüsselt online abgelegt.</p>${Sich.err ? `<div class="notice red">${esc(Sich.err)}</div>` : ''}${onPc() ? `<div class="btnrow gap"><button class="btn primary" ${Sich.laeuft ? 'disabled' : ''} onclick="sichern(true)">${Sich.laeuft ? 'Wird gesichert …' : 'Jetzt sichern'}</button></div>` : ''}${lazyBox(z, 'sicher', l => l.slice(0, 8).map((x, i) => `<div class="row"><div><b>${longDate(x.tag)}</b><small>${cnt(x.dateien, 'Datei', 'Dateien')}, ${mb(x.bytes)}${i ? '' : ` · zuletzt geprüft ${fmt(x.geprueft_at)}`}</small></div><button class="btn" onclick="sichHolen('${esc(x.id)}',this)">Herunterladen</button></div>`).join('') || '<div class="empty">Noch keine Sicherung</div>')}<p class="muted">Lesen kannst nur du mit deinem Inhaber-Konto. Merk dir das Passwort gut, ohne das Konto kommt niemand an die Sicherung.</p></section>
+  ${onPc() ? `<section class="card gapb"><h2>Abgleich im Hintergrund</h2>${lazyBox(fresh('hinter', 15000), 'hinter', h => `<label class="check"><input type="checkbox" ${h.an ? 'checked' : ''} onchange="hinSetzen(this.checked)"> Startet mit dem PC und läuft ohne offenes Fenster</label><p class="muted">${!h.an ? 'Dienstplan, Festwerk, Rechnungen und Küchenmonitor gleichen sich nur ab, solange HausPilot offen ist.' : h.lebt ? 'Läuft. Du kannst HausPilot schließen, solange du angemeldet bleibst.' : 'Wird gerade gestartet …'}</p>`)}</section>` : ''}
+  ${neuKarte()}${fernKarte()}<section class="card gapb"><h2>Nachricht aufs Handy bei Ausfall</h2><form onsubmit="wacheSpeichern(event)"><label class="check"><input type="checkbox" name="an" ${w.an ? 'checked' : ''}> Melden, wenn Büro-PC oder Küchenmonitor länger als 10 Minuten weg ist</label><div class="formgrid">${fld('Von', `<input type="time" name="von" required value="${esc(w.von)}">`)}${fld('Bis', `<input type="time" name="bis" required value="${esc(w.bis)}">`)}</div><div class="wtage">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((t, i) => `<label><input type="checkbox" name="tag" value="${i + 1}" ${(w.tage || []).includes(i + 1) ? 'checked' : ''}> ${t}</label>`).join('')}</div><button class="btn primary gap">Speichern</button></form>
+  ${w.an ? lazyBox(fresh('puls', 30000), 'puls', l => l.map(x => { const da = Date.now() - new Date(x.zuletzt) < 10 * 60000; return `<div class="row"><div><b>${x.teil === 'pc' ? 'Büro-PC' : 'Küchenmonitor'}</b><small>zuletzt ${fmt(x.zuletzt)}</small></div><span class="tag ${da ? 'green' : 'red'}">${da ? 'Da' : 'Meldet sich nicht'}</span></div>`; }).join('') || '<div class="notice amber gap">Es hat sich noch kein PC gemeldet. Öffne diese Seite einmal am Büro-PC und tippe auf „Speichern“.</div>') : ''}<p class="muted">${w.an && onPc() && !hier ? 'Dieser PC wird nicht überwacht. Ist es der Büro-PC, tippe hier auf „Speichern“. ' : ''}Am Handy musst du unter „Nachrichten einstellen“ die Meldung „Büro-PC oder Küchenmonitor ausgefallen“ angehakt haben.</p></section>`;
+}
+function v33Alerts() { if (!canDelete() || demoHotel() || !kHaus() || !may('betrieb')) return []; const l = need('sicher').data; if (!l) return []; const t = l[0] ? Math.floor((Date.now() - new Date(l[0].geprueft_at)) / 864e5) : null; return t === null || t > 3 ? [{ level: 'amber', title: t === null ? 'Noch keine Sicherung' : `Seit ${t} Tagen keine Sicherung`, text: 'Bitte HausPilot am Büro-PC einschalten.', go: 'betrieb', key: 'sicher' }] : []; }
+
+// ---------- Kurzes Menü: Wichtiges vorn, der Rest unter „Mehr“
+const MENUE0 = { owner: ['overview', 'day_', 'resto', 'tasks', 'parties', 'roster', 'clock', 'belege'], 'Büro': ['overview', 'day_', 'resto', 'inbox', 'parties', 'tasks', 'roster', 'clock'], Rezeption: ['overview', 'day_', 'rooms', 'resto', 'inbox', 'tasks', 'handover', 'clock'], Housekeeping: ['overview', 'rooms', 'tasks', 'service', 'lost', 'clock'], Wartung: ['overview', 'service', 'tasks', 'checks', 'rooms', 'clock'], 'Frühstück': ['overview', 'day_', 'orders', 'haccp', 'tasks', 'clock'], Service: ['overview', 'resto', 'orders', 'menu', 'parties', 'tasks', 'reinigung', 'clock'], 'Küche': ['overview', 'orders', 'menu', 'parties', 'haccp', 'reinigung', 'stock', 'clock'] };
+const menueKey = () => S.role === 'owner' ? 'owner' : S.staffTeam, menueVon = k => { const l = S.setup.menue?.[k]; return Array.isArray(l) && l.length ? l : MENUE0[k] || MENUE0.Rezeption; };
+let NavAuf = false, MenueTeam = 'owner';
+function navVorn(nav) { const l = menueVon(menueKey()).filter(k => nav.includes(k)); return nav.length <= 9 ? nav : l.length ? l : nav.slice(0, 6); }
+function menueKarte() {
+  if (!isCloud() || !canDelete()) return ''; const k = MenueTeam, l = menueVon(k), alle = k === 'owner' ? NAVGROUPS.flatMap(g => g[1]) : STAFFNAV[k] || [];
+  return `<section class="card s12" id="menue"><h2>Menü</h2><p>Was hier angehakt ist, steht vorn. Alles andere liegt unter „Mehr“.</p><select aria-label="Team" onchange="MenueTeam=this.value;render()">${Object.keys(MENUE0).map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${x === 'owner' ? tr('roleOwner') : x}</option>`).join('')}</select><div class="mwahl gap">${alle.map(p => `<label class="check"><input type="checkbox" ${l.includes(p) ? 'checked' : ''} onchange="menueSetzen('${p}',this.checked)"> ${tr(p)}</label>`).join('')}</div>${S.setup.menue?.[k] ? '<button class="btn gap" onclick="menueZurueck()">Vorschlag wiederherstellen</button>' : ''}</section>`;
+}
+function menueSetzen(p, an) { const k = MenueTeam, l = menueVon(k).filter(x => x !== p); if (an) l.push(p); if (l.length > 10) { toast('Höchstens 10, sonst wird es wieder unübersichtlich.'); return render(); } if (!l.length) { toast('Mindestens eine Seite muss vorn stehen.'); return render(); } S.setup.menue = { ...(S.setup.menue || {}), [k]: l }; persist('settings'); render(); }
+function menueZurueck() { S.setup.menue = { ...(S.setup.menue || {}) }; delete S.setup.menue[MenueTeam]; persist('settings'); toast(tr('saved_')); render(); }
+
+// ================================================================
+// v34: Handykalender, Reinigungsplan, Einarbeitung, Zugriff von zu Hause
+// ================================================================
+const qrSvg = t => { const q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); }, istLeitung = () => ['admin', 'reception'].includes(Cloud.profile?.role);
+
+// ---------- Dienstplan im Handykalender: je Mitarbeiter ein geheimer Link (Edge Function hb-kalender)
+const KALURL = 'https://novaworks-it.de/guestflow/buero/kalender.html#';
+let kalDruck = '';
+LOAD.kalender = async (c, H) => { const [e, k] = await Promise.all([c.from('employees').select('id, full_name, active').eq('hotel_id', H).eq('active', true).limit(500), c.from('hb_kalender').select('employee_id, token, created_at, abruf_at').eq('hotel_id', H)]), m = new Map((must(k) || []).map(x => [x.employee_id, x])); return must(e).map(x => ({ ...x, k: m.get(x.id) })).sort((a, b) => a.full_name.localeCompare(b.full_name, 'de', { numeric: true })); };
+const kalNeu = ids => act((c, H) => c.from('hb_kalender').insert(ids.map(employee_id => ({ employee_id, hotel_id: H }))).select('employee_id'), ids.length === 1 ? 'Link ist fertig' : `${ids.length} Links sind fertig`, 'kalender');
+async function kalWeg(id) { const e = Lazy.kalender.data.find(x => x.id === id); if (!e || !await loeschOk(`Kalender-Link von ${e.full_name} sperren? Die Schichten verschwinden dann vom Handy. Für einen neuen Link muss die Person noch einmal scannen.`)) return; await act((c, H) => c.from('hb_kalender').delete().eq('hotel_id', H).eq('employee_id', id).select('employee_id'), 'Link ist gesperrt', 'kalender'); addAudit(`Kalender-Link gesperrt: ${e.full_name}`); }
+function kalZettel(e) {
+  return `<section class="card papersheet kalz"><div class="kalqr">${qrSvg(KALURL + e.k.token)}</div><div><h2>Dein Dienstplan im Handy</h2><p><b>${esc(e.full_name)}</b> · ${esc(S.property)}</p><ol><li>Kamera öffnen und den Code scannen.</li><li><b>iPhone:</b> „Kalender abonnieren“ antippen und bestätigen.</li><li><b>Android:</b> „Link kopieren“ antippen. Danach an einem Computer calendar.google.com öffnen, bei „Weitere Kalender“ auf + und „Per URL“ gehen und den Link einfügen. Er erscheint dann auch am Handy.</li></ol><p>Änderungen kommen von selbst, bei Google kann das bis zu einem Tag dauern. Wird eine Schicht kurzfristig geändert, sagen wir dir Bescheid.</p><p class="muted">Der Code gilt nur für dich. Bitte nicht weitergeben.</p></div></section>`;
+}
+function kalenderPage() {
+  const z = fresh('kalender');
+  return head('Dienstplan im Handykalender', 'Jeder sieht nur seine eigenen Schichten', `<div class="btnrow noprint">${kalDruck ? `<button class="btn primary" onclick="window.print()">${tr('print')}</button><button class="btn" onclick="kalDruck='';render()">Fertig</button>` : `<button class="btn" onclick="go('roster')">Dienstplan</button>`}</div>`) + lazyBox(z, 'kalender', d => {
+    const mit = d.filter(e => e.k), ohne = d.filter(e => !e.k); if (kalDruck) return mit.filter(e => kalDruck === 'alle' || e.id === kalDruck).map(kalZettel).join('') || emptyBox();
+    return `${!dp() ? '<div class="notice amber">Der Dienstplan ist noch nicht verbunden. Die Kalender bleiben leer, bis dort Schichten stehen.</div>' : ''}<section class="card"><p>Jede Person bekommt einen Zettel mit einem Code. Einmal scannen, dann stehen die Schichten im eigenen Handykalender. Krank und Urlaub erscheinen dort nicht.</p><div class="btnrow gapb">${ohne.length ? `<button class="btn primary" onclick="kalNeu(Lazy.kalender.data.filter(e=>!e.k).map(e=>e.id))">${mit.length ? `Für ${cnt(ohne.length, 'weitere Person', 'weitere Personen')} anlegen` : 'Für alle anlegen'}</button>` : ''}${mit.length ? `<button class="btn ${ohne.length ? '' : 'primary'}" onclick="kalDruck='alle';render()">Alle Zettel drucken</button>` : ''}</div>
+    ${d.map(e => `<div class="row"><div><b>${esc(e.full_name)}</b><small>${!e.k ? 'Noch kein Link' : e.k.abruf_at ? 'Zuletzt abgeholt ' + fmt(e.k.abruf_at) : 'Noch nicht eingerichtet'}</small></div><div class="btnrow">${e.k ? `<span class="tag ${e.k.abruf_at ? 'green' : 'amber'}">${e.k.abruf_at ? 'Verbunden' : 'Wartet'}</span><button class="btn" onclick="kalDruck='${esc(e.id)}';render()">Zettel</button><button class="btn danger" onclick="kalWeg('${esc(e.id)}')">Sperren</button>` : `<button class="btn" onclick="kalNeu(['${esc(e.id)}'])">Anlegen</button>`}</div></div>`).join('') || '<div class="empty">Noch keine Mitarbeiter</div>'}</section>`; });
+}
+
+// ---------- Reinigungsplan: abhaken mit Namen, Monatsblatt für die Kontrolle
+const TAKT = { taeglich: 'Täglich', woechentlich: 'Wöchentlich', monatlich: 'Monatlich' };
+const REINV = [['Küche', 'Küche', [['Arbeitsflächen und Schneidebretter', 'Reinigen und desinfizieren', 'taeglich'], ['Herd, Grill und Fritteuse außen', 'Fett entfernen, nachwischen', 'taeglich'], ['Boden und Abläufe', 'Kehren, nass wischen, Siebe leeren', 'taeglich'], ['Spülbecken und Armaturen', '', 'taeglich'], ['Mülleimer', 'Leeren und auswischen', 'taeglich'], ['Spülmaschine', 'Siebe reinigen, Innenraum ausspülen', 'taeglich'], ['Kühlschränke und Kühlhaus', 'Ausräumen, auswischen, Dichtungen prüfen', 'woechentlich'], ['Regale und Trockenlager', '', 'woechentlich'], ['Dunstabzug und Fettfilter', 'Filter reinigen', 'woechentlich'], ['Tiefkühler', 'Abtauen, wenn sich Eis gebildet hat, und auswischen', 'monatlich'], ['Wände, Türen und Lichtschalter', '', 'monatlich']]],
+  ['Theke und Gastraum', 'Service', [['Theke und Zapfanlage außen', '', 'taeglich'], ['Kaffeemaschine', 'Reinigungsprogramm nach Anleitung des Herstellers', 'taeglich'], ['Tische, Stühle und Speisekarten', '', 'taeglich'], ['Boden im Gastraum', '', 'taeglich'], ['Getränkekühlung', 'Auswischen, Dichtungen prüfen', 'woechentlich'], ['Kegelbahn', '', 'woechentlich']]],
+  ['Toiletten', 'Service', [['WC, Urinale und Waschbecken', 'Reinigen und desinfizieren', 'taeglich'], ['Seife, Papier und Handtücher', 'Auffüllen', 'taeglich'], ['Boden, Türgriffe und Spiegel', '', 'taeglich']]],
+  ['Frühstück', 'Frühstück', [['Buffet und Spuckschutz', '', 'taeglich'], ['Saft- und Milchspender', 'Zerlegen und reinigen', 'taeglich']]],
+  ['Haus', 'Housekeeping', [['Flure und Treppen', '', 'taeglich'], ['Wäscheraum', 'Flusensieb leeren, Boden wischen', 'woechentlich'], ['Wenig genutzte Duschen und Waschbecken', 'Heiß und kalt einige Minuten laufen lassen', 'woechentlich']]]];
+const Rei = { wer: '', mon: '' };
+LOAD.rein = async (c, H) => { const [p, n] = await Promise.all([c.from('hb_reinigung').select('id, bereich, name, wie, takt, team').eq('hotel_id', H).eq('aktiv', true).order('sortierung').order('name').limit(300), c.from('hb_reinigung_nachweis').select('id, punkt_id, tag, person, notiz, created_at').eq('hotel_id', H).gte('tag', plusDays(ymd(), -35)).order('created_at', { ascending: false }).limit(5000)]); return { p: must(p), n: must(n) }; };
+LOAD.reinblatt = async (c, H, m) => { const e = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate(); return must(await c.from('hb_reinigung_nachweis').select('punkt_id, tag, person, notiz, hb_reinigung(bereich, name, takt)').eq('hotel_id', H).gte('tag', m + '-01').lte('tag', `${m}-${e}`).order('tag').limit(8000)); };
+const reinSeit = (t, h = ymd()) => t === 'monatlich' ? h.slice(0, 8) + '01' : t === 'woechentlich' ? plusDays(h, -((new Date(h + 'T12:00').getDay() + 6) % 7)) : h;
+const reinDone = (p, n) => n.find(x => x.punkt_id === p.id && x.tag >= reinSeit(p.takt)), reinMein = p => S.role === 'owner' || buero() || p.team === S.staffTeam || S.staffTeam === 'Rezeption';
+const reinWer = () => Person.now?.name || Rei.wer || (/@/.test(Cloud.profile?.full_name || '') || geraet().tablet ? '' : Cloud.profile?.full_name) || '';
+async function reinHaken(id, el) {
+  const w = reinWer().trim(); if (!w) { toast('Bitte zuerst oben deinen Namen eintragen.'); document.getElementById('reinwer')?.focus(); return; } el.disabled = true; const nid = newRef();
+  const r = await sbClient().from('hb_reinigung_nachweis').insert({ id: nid, hotel_id: S.hotelId, punkt_id: id, person: w.slice(0, 80) }).then(x => x, e => ({ error: e })); if (r.error) { el.disabled = false; toast('Nicht gespeichert. Bitte die Verbindung prüfen und noch einmal tippen.'); return; }
+  Lazy.rein.data.n.unshift({ id: nid, punkt_id: id, tag: ymd(), person: w, created_at: nowIso() }); render();
+}
+async function reinZurueck(id) { const r = await sbClient().from('hb_reinigung_nachweis').delete().eq('id', id).select('id'); if (r.error || !r.data?.length) { toast('Zurücknehmen geht nur in den ersten 15 Minuten.'); return; } Lazy.rein.data.n = Lazy.rein.data.n.filter(x => x.id !== id); toast('Zurückgenommen'); render(); }
+const reinIdeen = d => { const da = new Set(d.p.map(x => same(x.bereich + '|' + x.name))); return REINV.map(([b, t, l]) => [b, t, l.filter(x => !da.has(same(b + '|' + x[0])))]).filter(x => x[2].length); };
+function reinVorschlag() { const l = reinIdeen(Lazy.rein.data); if (!l.length) { toast('Alle Vorschläge sind schon drin.'); return; } openForm(`<div class="wide"><h2>Womit fangen wir an?</h2><p class="muted">Haken weg, was es bei euch nicht gibt. Vergleiche die Liste bitte mit eurem HACCP-Konzept.</p>${l.map(([b, , p], i) => `<h3>${esc(b)}</h3>${p.map((x, j) => `<label class="check"><input type="checkbox" name="v" value="${i}|${j}" checked> ${esc(x[0])} <span class="muted">${TAKT[x[2]].toLowerCase()}</span></label>`).join('')}`).join('')}</div>`, 'reinIdeenOk(event)'); }
+async function reinIdeenOk(e) { e.preventDefault(); const l = reinIdeen(Lazy.rein.data), w = [...new FormData(e.target).getAll('v')].map(x => x.split('|').map(Number)), done = busyForm(e); if (!w.length) { toast('Bitte mindestens einen Punkt ankreuzen.'); return done(); } if (!await act((c, H) => c.from('hb_reinigung').insert(w.map(([i, j], n) => ({ hotel_id: H, bereich: l[i][0], team: l[i][1], name: l[i][2][j][0], wie: l[i][2][j][1] || null, takt: l[i][2][j][2], sortierung: n }))).select('id'), `${w.length} Punkte angelegt`, 'rein')) done(); }
+function reinForm(id) { const p = Lazy.rein.data.p.find(x => x.id === id) || {}, opt = (l, v) => l.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join(''); openForm(`<input type="hidden" name="id" value="${esc(id || '')}">` + fld('Was wird gereinigt?', `<input name="name" required maxlength="120" value="${esc(p.name || '')}">`) + fld('Bereich', `<input name="bereich" required maxlength="40" list="reinb" value="${esc(p.bereich || '')}"><datalist id="reinb">${[...new Set([...Lazy.rein.data.p.map(x => x.bereich), ...REINV.map(x => x[0])])].map(b => `<option value="${esc(b)}">`).join('')}</datalist>`) + fld('Wie oft?', `<select name="takt">${opt(Object.entries(TAKT), p.takt)}</select>`) + fld('Wer?', `<select name="team">${opt(TEAMS.map(t => [t, t]), p.team || 'Küche')}</select>`) + fld('Womit und wie? (freiwillig)', `<input name="wie" maxlength="300" value="${esc(p.wie || '')}" placeholder="Mittel, Dosierung, Einwirkzeit">`, 'wide'), 'reinSpeichern(event)'); }
+async function reinSpeichern(e) { const f = formVals(e), done = busyForm(e), x = { name: f.name, bereich: f.bereich, takt: f.takt, team: f.team, wie: f.wie || null }; if (!await act((c, H) => f.id ? c.from('hb_reinigung').update(x).eq('id', f.id).select('id') : c.from('hb_reinigung').insert({ ...x, hotel_id: H }).select('id'), tr('saved_'), 'rein')) done(); }
+async function reinWeg(id) { const p = Lazy.rein.data.p.find(x => x.id === id); if (await loeschOk(`„${p.name}“ aus dem Reinigungsplan nehmen? Die alten Nachweise bleiben im Monatsblatt.`)) act(c => c.from('hb_reinigung').update({ aktiv: false }).eq('id', id).select('id'), 'Entfernt', 'rein'); }
+let reinAendern = false;
+function reinigungPage() {
+  return head(tr('reinigung'), 'Antippen, wenn es sauber ist', `<div class="btnrow"><button class="btn" onclick="go('reinblatt')">Monatsblatt</button>${canDelete() ? `<button class="btn" onclick="reinAendern=!reinAendern;render()">${reinAendern ? 'Fertig' : 'Plan ändern'}</button><button class="btn primary" onclick="reinForm('')">+ Punkt</button>` : ''}</div>`) + '<div id="entryForm"></div>' + lazyBox(fresh('rein'), 'rein', d => {
+    if (!d.p.length) return `<section class="card"><div class="empty">${canDelete() ? 'Noch kein Plan. Ich habe die üblichen Punkte für Küche, Gastraum, Toiletten, Frühstück und Haus vorbereitet.' : 'Die Leitung hat noch keinen Plan angelegt.'}</div>${canDelete() ? '<button class="btn primary" onclick="reinVorschlag()">Vorschlag ansehen</button>' : ''}</section>`;
+    const P = d.p.filter(reinMein), offen = P.filter(p => !reinDone(p, d.n)).length, bs = [...new Set(P.map(p => p.bereich))]; if (!P.length) return '<section class="card"><div class="empty">Für dein Team steht nichts im Plan.</div></section>';
+    return `${Person.now ? '' : `<section class="card gapb"><div class="field"><label for="reinwer">Dein Name</label><input id="reinwer" maxlength="80" value="${esc(reinWer())}" oninput="Rei.wer=this.value" placeholder="Steht nachher im Nachweis"></div></section>`}<div class="notice ${offen ? 'amber' : 'green'} gapb">${offen ? `Noch offen: ${offen} von ${P.length}` : 'Alles sauber. Für heute ist nichts mehr offen.'}</div>
+    ${bs.map(b => `<section class="card gapb"><h2>${esc(b)}</h2>${P.filter(p => p.bereich === b).map(p => { const n = reinDone(p, d.n), jung = n && Date.now() - new Date(n.created_at) < 14 * 60000; return `<div class="row"><div><b>${esc(p.name)}</b><small>${TAKT[p.takt]}${p.wie ? ' · ' + esc(p.wie) : ''}${S.role === 'owner' ? ' · ' + esc(p.team) : ''}</small></div><div class="btnrow">${reinAendern && canDelete() ? `<button class="btn" onclick="reinForm('${esc(p.id)}')">Ändern</button><button class="btn danger" onclick="reinWeg('${esc(p.id)}')">Entfernen</button>` : n ? `<span class="tag green">✓ ${esc(n.person)}, ${n.tag === ymd() ? reinUhr(n.created_at) : dmy(n.tag)}</span>${jung ? `<button class="linkbtn" onclick="reinZurueck('${esc(n.id)}')">Zurück</button>` : ''}` : `<button class="btn primary" onclick="reinHaken('${esc(p.id)}',this)">Erledigt</button>`}</div></div>`; }).join('')}</section>`).join('')}${canDelete() && reinIdeen(d).length ? '<button class="linkbtn" onclick="reinVorschlag()">Weitere Vorschläge ansehen</button>' : ''}`; });
+}
+const reinUhr = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+function reinblattPage() {
+  const m = Rei.mon || ymd().slice(0, 7), key = 'reinblatt|' + m, n = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate(), pz = need('rein');
+  return head('Reinigungsnachweis', `${esc(S.property)} · ${new Date(m + '-15').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}`, `<div class="btnrow noprint"><input type="month" class="mini" aria-label="Monat" value="${m}" max="${ymd().slice(0, 7)}" onchange="Rei.mon=this.value;render()"><button class="btn primary" onclick="window.print()">${tr('print')}</button><button class="btn" onclick="go('reinigung')">Zurück</button></div>`) + lazyBox(need(key), key, d => {
+    const g = new Map(); (pz.data?.p || []).forEach(p => g.set(p.id, { ...p, t: {} })); d.forEach(x => { if (!g.has(x.punkt_id)) g.set(x.punkt_id, { ...(x.hb_reinigung || {}), t: {} }); (g.get(x.punkt_id).t[+x.tag.slice(8)] ||= new Set()).add(x.person); }); if (!d.length) return '<section class="card"><div class="empty">In diesem Monat gibt es keine Einträge.</div></section>';
+    const leute = [...new Set(d.map(x => x.person))].sort((a, b) => a.localeCompare(b, 'de')), kz = new Map(), be = new Set(); leute.forEach(p => { const b = initials(p) || '?'; let k = b, i = 2; while (be.has(k)) k = b + i++; be.add(k); kz.set(p, k); }); // zwei gleiche Kürzel bekommen eine Nummer
+    return [...new Set([...g.values()].map(p => p.bereich))].map(b => `<section class="card gapb papersheet"><h2>${esc(b || '')}</h2><div class="scroll"><table class="paper reinb"><thead><tr><th>Was</th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}</tr></thead><tbody>${[...g.values()].filter(p => p.bereich === b).map(p => `<tr><td>${esc(p.name)} <small>${(TAKT[p.takt] || '').toLowerCase()}</small></td>${Array.from({ length: n }, (_, i) => `<td>${[...(p.t[i + 1] || [])].map(x => esc(kz.get(x))).join(' ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('') + `<section class="card papersheet"><p><b>Kürzel:</b> ${leute.map(p => `${esc(kz.get(p))} = ${esc(p)}`).join(', ')}</p><p class="signline">Geprüft: ______________________________</p></section>`; });
+}
+function v34Alerts() { if (!may('reinigung')) return []; const d = fresh('rein', 300000).data; if (!d?.p.length) return []; const h = new Date().getHours(), P = d.p.filter(p => reinMein(p) && !reinDone(p, d.n)), t = P.filter(p => p.takt === 'taeglich').length, wt = new Date().getDay(), w = P.filter(p => p.takt === 'woechentlich').length, out = []; if (t && h >= 21) out.push({ level: 'amber', title: `Reinigung offen: ${cnt(t, 'Punkt', 'Punkte')}`, text: 'Vor Feierabend noch abhaken', go: 'reinigung', key: 'rein' }); if (w && (wt === 0 || wt === 6)) out.push({ level: 'amber', title: `Wochenreinigung offen: ${cnt(w, 'Punkt', 'Punkte')}`, text: 'Bis Sonntag erledigen', go: 'reinigung', key: 'reinw' }); return out; }
+
+// ---------- Einarbeitung: kurze Anleitung je Team, die Leitung hakt ab
+const EIN = [
+  ['Erster Tag', null, [['hygiene', 'Gesundheitszeugnis', 'Wer mit offenen Lebensmitteln arbeitet, braucht vor dem ersten Tag die Belehrung vom Gesundheitsamt. Beim ersten Antritt darf sie höchstens 3 Monate alt sein. Bescheinigung kopieren und ablegen.'], ['rundgang', 'Rundgang', 'Umkleide, Pausenraum, Lager, Kühlhaus, Müll, Notausgänge, Feuerlöscher und Verbandkasten zeigen.'], ['notfall', 'Notfall', 'Wer wird angerufen, wo hängt das Notfallblatt, wo ist der Sammelplatz?', 'sheet'], ['stempeln', 'Stempeln', 'Beim Kommen und Gehen am Stempel-Tablet den eigenen Code eintippen. Den Code nicht weitergeben. Vergessen? Sofort der Leitung sagen.', 'clock'], ['plan', 'Dienstplan', 'Schichten stehen im Dienstplan. Mit dem Zettel für den Handykalender hat man sie auch am eigenen Handy.', 'roster'], ['krank', 'Krank melden', 'Vor Schichtbeginn anrufen, nicht nur schreiben. Dann bleibt Zeit, Ersatz zu suchen.'], ['unterweisung', 'Unterweisungen', 'Arbeitsschutz, Brandschutz und Hygiene ansehen, Fragen beantworten und unterschreiben.', 'schulung']]],
+  ['Küche', 'Küche', [['k_monitor', 'Küchenmonitor', 'Bons kommen von selbst. „Fertig“ erst antippen, wenn der Teller rausgeht. Versehentlich getippt? Unten auf „Rückgängig“.'], ['k_aus', 'Gericht ist aus', 'Am Küchenmonitor „Ist aus“ öffnen und das Gericht antippen. Es verschwindet auf der Karte draußen und in der Gäste-App. Trotzdem dem Service zurufen.'], ['k_allergie', 'Allergien', 'Steht „Allergie“ auf dem Bon, immer nachfragen und mit sauberem Brett und Messer arbeiten.', 'menu'], ['k_temp', 'Temperaturen', 'Jeden Tag alle Kühlgeräte messen und eintragen. Zu warm? Maßnahme dazuschreiben und nachmessen.', 'haccp'], ['k_mhd', 'Haltbarkeit', 'Zuerst verbrauchen, was zuerst abläuft. Weggeworfenes eintragen.', 'mhd'], ['k_ware', 'Ware annehmen', 'Temperatur, Verpackung und Datum prüfen, dann mit dem Scanner einbuchen.', 'scanner'], ['k_rein', 'Reinigen', 'Punkte vom Reinigungsplan mit dem eigenen Namen abhaken.', 'reinigung']]],
+  ['Service', 'Service', [['s_reserv', 'Reservierungen', 'Vor Schichtbeginn die Tische des Tages ansehen.', 'resto'], ['s_karte', 'Speisekarte', 'Karte, Allergene und Empfehlung des Tages kennen. Was aus ist, steht rot dabei.', 'menu'], ['s_kasse', 'Kasse', 'Bestellen, umbuchen, stornieren und kassieren einmal zusammen üben.'], ['s_app', 'Bestellungen aus der App', 'Gäste können am Tisch über den QR-Code bestellen. Die Bestellung steht unter „Bestellungen“.', 'orders'], ['s_feier', 'Feiern', 'Menü, Personenzahl und Allergien stehen bei der Feier.', 'parties'], ['s_jugend', 'Jugendschutz', 'Bier und Wein ab 16, Schnaps und Mixgetränke mit Schnaps ab 18. Im Zweifel Ausweis zeigen lassen.'], ['s_rein', 'Reinigen', 'Theke, Gastraum und Toiletten nach Plan abhaken.', 'reinigung']]],
+  ['Rezeption', 'Rezeption', [['r_tag', 'Tagesliste', 'Anreisen, Abreisen und Frühstück von heute.', 'day_'], ['r_checkin', 'Anreise', 'Name prüfen, Schlüssel geben, Frühstückszeit und WLAN nennen.', 'day_'], ['r_post', 'Gästepostfach', 'Anfragen beantworten und auf „Erledigt“ setzen.', 'inbox'], ['r_wunsch', 'Wünsche und Beschwerden', 'Immer eintragen, dann geht nichts verloren.', 'complaints'], ['r_ueber', 'Übergabe', 'Am Schichtende schreiben, was die nächste Schicht wissen muss.', 'handover']]],
+  ['Housekeeping', 'Housekeeping', [['h_zimmer', 'Zimmer', 'QR-Code im Zimmer scannen und den Status setzen: schmutzig, in Arbeit, sauber.', 'rooms'], ['h_ablauf', 'Reihenfolge', 'Lüften, Müll, Bett, Staub, Bad, Boden, Kontrolle.'], ['h_mangel', 'Mangel melden', 'Kaputtes gleich mit Foto unter „Wartung“ melden.', 'service'], ['h_fund', 'Fundsachen', 'Eintragen, mit Zimmer und Datum beschriften und abgeben.', 'lost'], ['h_chemie', 'Reinigungsmittel', 'Nie mischen, Handschuhe tragen, Dosierung vom Etikett nehmen.']]],
+  ['Frühstück', 'Frühstück', [['f_zahl', 'Wie viele Gäste?', 'Die Zahl für morgen steht auf der Übersicht.', 'overview'], ['f_buffet', 'Buffet', 'Kaltes kalt halten, Allergene beschriften, laufend auffüllen.'], ['f_temp', 'Temperaturen', 'Kühlung und warme Speisen messen und eintragen.', 'haccp'], ['f_rein', 'Reinigen', 'Buffet und Spender nach Plan abhaken.', 'reinigung']]],
+  ['Wartung', 'Wartung', [['w_liste', 'Mängel', 'Offene Meldungen ansehen, erledigen und abhaken.', 'service'], ['w_pruef', 'Prüftermine', 'Nachweis hochladen, wenn eine Prüfung gemacht wurde.', 'checks'], ['w_strom', 'Absperren', 'Hauptschalter, Wasser und Gas zeigen.']]]
+];
+const Ein = { wer: '', team: '' };
+LOAD.einarb = async (c, H) => { const [e, h] = await Promise.all([c.from('employees').select('id, full_name').eq('hotel_id', H).eq('active', true).limit(500), c.from('hb_einarbeitung').select('employee_id, punkt, von, am').eq('hotel_id', H).limit(5000)]); return { e: must(e).sort((a, b) => a.full_name.localeCompare(b.full_name, 'de', { numeric: true })), h: must(h) }; };
+const einListe = t => EIN.filter(([, x]) => !x || x === t);
+async function einHaken(p, el) { const an = el.checked, id = Ein.wer; el.disabled = true; const r = await (an ? sbClient().from('hb_einarbeitung').insert({ employee_id: id, punkt: p, hotel_id: S.hotelId, von: (Person.now?.name || Cloud.profile?.full_name || '').slice(0, 80) }) : sbClient().from('hb_einarbeitung').delete().eq('employee_id', id).eq('punkt', p)).then(x => x, e => ({ error: e })); if (r.error) toast('Nicht gespeichert. Bitte noch einmal versuchen.'); else { const h = Lazy.einarb.data.h; Lazy.einarb.data.h = an ? [...h, { employee_id: id, punkt: p, von: Cloud.profile?.full_name, am: nowIso() }] : h.filter(x => !(x.employee_id === id && x.punkt === p)); } render(); }
+function einarbPage() {
+  const L = istLeitung() && S.role === 'owner' || istLeitung() && buero(), z = L ? need('einarb') : null, d = z?.data, team = Ein.team || (S.role === 'owner' || buero() ? (Ein.wer && teamOf(Ein.wer)) || 'Küche' : S.staffTeam), l = einListe(team), n = l.flatMap(x => x[2]).length, hat = p => d?.h.find(x => x.employee_id === Ein.wer && x.punkt === p), wer = d?.e.find(e => e.id === Ein.wer);
+  const pro = e => { const t = teamOf(e.id) || 'Küche', q = einListe(t).flatMap(x => x[2]).map(x => x[0]), k = d.h.filter(x => x.employee_id === e.id && q.includes(x.punkt)).length; return [k, q.length]; };
+  return head(tr('einarb'), wer ? esc(wer.full_name) : 'Das Wichtigste für neue Leute, kurz erklärt', `<div class="btnrow noprint">${wer ? `<button class="btn" onclick="Ein.wer='';Ein.team='';render()">Zurück</button>` : ''}<button class="btn" onclick="window.print()">${tr('print')}</button></div>`) + (L || S.role === 'owner' || buero() ? `<div class="filters noprint">${TEAMS.map(t => `<button class="btn ${t === team ? 'primary' : ''}" onclick="Ein.team='${t}';render()">${t}</button>`).join('')}</div>` : '') +
+    (wer ? `<div class="notice ${l.flatMap(x => x[2]).every(x => hat(x[0])) ? 'green' : ''} gapb">${l.flatMap(x => x[2]).filter(x => hat(x[0])).length} von ${n} gezeigt</div>` : '') + l.map(([t, , p]) => `<section class="card gapb papersheet"><h2>${esc(t)}</h2>${p.map(([k, a, b, s]) => { const h = wer && hat(k); return `<div class="row"><div>${wer ? `<label class="check"><input type="checkbox" ${h ? 'checked' : ''} onchange="einHaken('${k}',this)"> <b>${esc(a)}</b></label>` : `<b>${esc(a)}</b>`}<p class="msgtext">${esc(b)}</p>${h ? `<small>${esc(h.von || '')} · ${fmt(h.am)}</small>` : ''}</div>${s && may(s) ? `<button class="btn noprint" onclick="go('${s}')">Öffnen</button>` : ''}</div>`; }).join('')}</section>`).join('') +
+    (L && !wer ? `<section class="card noprint"><h2>Wer ist wie weit?</h2>${lazyBox(z, 'einarb', x => x.e.map(e => { const [k, q] = pro(e); return `<div class="row"><div><b>${esc(e.full_name)}</b><small>${esc(teamOf(e.id) || 'Team noch nicht festgelegt')}</small></div><div class="btnrow"><span class="tag ${k === q ? 'green' : k ? 'amber' : ''}">${k} von ${q}</span><button class="btn" onclick="Ein.wer='${esc(e.id)}';Ein.team='';render();scrollTo(0,0)">Abhaken</button></div></div>`; }).join('') || '<div class="empty">Noch keine Mitarbeiter</div>')}</section>` : '');
+}
+
+// ---------- Zugriff von zu Hause
+const fernKarte = () => `<section class="card gapb"><h2>Zugriff von zu Hause</h2><p>HausPilot geht schon überall: <b>novaworks-it.de/guestflow/buero</b>. Für Festwerk und Rechnungen holst du dir den Bildschirm vom Büro-PC nach Hause. Das geht kostenlos mit Chrome Remote Desktop.</p><details><summary>So richtest du es am Büro-PC ein, etwa 10 Minuten</summary><ol><li>In Chrome mit deinem Google-Konto anmelden. Schalte dort vorher die Bestätigung in zwei Schritten ein.</li><li><b>remotedesktop.google.com/access</b> öffnen, „Fernzugriff einrichten“ wählen und das Programm installieren.</li><li>Dem PC einen Namen geben und eine PIN mit mindestens 6 Ziffern festlegen. Nimm nicht die Stempel-PIN.</li><li>In Windows unter Einstellungen → System → Netzbetrieb den Standby bei Netzstrom auf „Nie“ stellen. Ein schlafender PC ist nicht erreichbar.</li><li>Zu Hause die gleiche Seite öffnen, den PC antippen und die PIN eingeben. Am Handy geht es mit der App „Chrome Remote Desktop“.</li></ol></details><div class="btnrow gap"><a class="btn primary" href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">Seite öffnen</a></div><p class="muted">Ruft jemand an und will Zugriff auf deinen PC, leg auf. Das macht keine echte Firma.</p></section>`;
+
+// ================================================================
+// v35: Neue Versionen von selbst (PC und Tablets). Gilt nur mit gültiger Unterschrift, siehe hb_version und Bucket hb-version.
+// Der PC mit der neuesten Fassung legt sie online ab, alle anderen Geräte holen sie und wechseln nachts oder beim Einschalten.
+// ================================================================
+const PRUEF = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEefSUOitPnPr/JwlJEJkmGsTCPOsNNDY6NoPvzFkxQk5jjl5hHA7NJ61ckfrgJDKslCIMZn3zkBuO8zz/FYHG3g==';
+const Neu = { laeuft: false, err: '', beruehrt: 0, start: Date.now(), weg: 0 }, eigeneV = () => parseInt((document.querySelector('.ver')?.textContent || '').slice(1)) || 0, NEUKEY = 'hb-neu-versuch';
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { Neu.beruehrt = Date.now(); }, { passive: true, capture: true }));
+const hexSha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+async function paketEcht(paket, unterschrift) {
+  try { const k = await crypto.subtle.importKey('spki', vb64(PRUEF), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, vb64(unterschrift), new TextEncoder().encode('HausPilot-Paket\n' + paket)) ? JSON.parse(paket) : null; } catch { return null; }
+}
+const neuHotel = () => Cloud.kiosk ? geraet().kiosk?.hotelId : S.hotelId, neuUrl = (H, v, n) => `${SB_URL}/storage/v1/object/public/hb-version/${H}/${v}/${n}`;
+LOAD.version = async (c, H) => must(await c.from('hb_version').select('version, paket, unterschrift, exe, auto, created_at').eq('hotel_id', H).maybeSingle());
+// PC mit der neueren Fassung: online ablegen. Die Zeile kommt zuletzt, vorher sieht niemand etwas davon.
+async function neuAblegen(H, war) {
+  const p = await fetch('paket.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null); if (!p) return; const m = await paketEcht(p.paket, p.unterschrift); if (!m || m.version !== eigeneV()) return; const c = sbClient(), lager = c.storage.from('hb-version');
+  const hoch = async (n, b) => { const { error } = await lager.upload(`${H}/${m.version}/${n}`, b, { contentType: b.type || 'application/octet-stream', cacheControl: '31536000' }); if (error && !/exist|duplicate/i.test(error.message)) throw error; };
+  for (const [n, h] of Object.entries(m.dateien)) { const b = await fetch(n, { cache: 'no-store' }).then(r => r.blob()); if (await hexSha(await b.arrayBuffer()) !== h) throw Error('Datei verändert: ' + n); await hoch(n, b); }
+  const e = await fetch('/__selbst', { headers: HBH }); if (e.ok) await hoch('HausPilot.exe', new Blob([await e.arrayBuffer()], { type: 'application/octet-stream' }));
+  must(await c.from('hb_version').upsert({ hotel_id: H, version: m.version, paket: p.paket, unterschrift: p.unterschrift, exe: e.ok, created_at: nowIso() }, { onConflict: 'hotel_id' })); addAudit(`Version ${m.version} für alle Geräte bereitgestellt`);
+  if (war && war < m.version) try { const alt = [...Object.keys(m.dateien), 'HausPilot.exe'].map(n => `${H}/${war - 1}/${n}`); await lager.remove(alt); } catch {} // die vorige bleibt liegen, die davor kommt weg
+}
+// Tablet: Dateien holen, einzeln prüfen und in den Zwischenspeicher legen. Den Wechsel macht sw.js beim nächsten Laden.
+async function neuHolen(H, z) {
+  const m = await paketEcht(z.paket, z.unterschrift); if (!m || m.version !== z.version) throw Error('Unterschrift stimmt nicht'); const name = 'hb-neu-' + m.version, fertig = new URL('__fertig', location.href).href; if (await caches.has(name) && await (await caches.open(name)).match(fertig)) return m.version;
+  await caches.delete(name); const ca = await caches.open(name);
+  for (const [n, h] of Object.entries(m.dateien)) { const r = await fetch(neuUrl(H, m.version, n)); if (!r.ok) throw Error('Datei fehlt: ' + n); const b = await r.arrayBuffer(); if (await hexSha(b) !== h) throw Error('Datei beschädigt: ' + n); await ca.put(new URL(n, location.href).href, new Response(b, { headers: { 'Content-Type': { js: 'text/javascript; charset=utf-8', html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json' }[n.split('.').pop()] || 'application/octet-stream' } })); }
+  await ca.put(fertig, new Response(String(m.version))); return m.version;
+}
+async function neuSchauen() {
+  if (Neu.laeuft || ABGLEICH || S.mode === 'local' || !Cloud.user || !(Cloud.kiosk || cloudUp()) || Hin_ruht() || demoHotel() || !(Cloud.kiosk || kHaus())) return; const H = neuHotel(), own = eigeneV(); if (!H || !own) return; Neu.laeuft = true;
+  try {
+    const z = await LOAD.version(sbClient(), H); Neu.err = ''; Neu.auto = z ? z.auto : false;
+    if (onPc() && isAdmin() && (!z || z.version < own)) await neuAblegen(H, z?.version);
+    else if (z && z.version > own && z.auto) {
+      if (onPc()) { if (z.exe && !Upd.state && await fetch('/__update', { headers: HBH }).then(r => r.text()) === '0') { const r = await fetch(neuUrl(H, z.version, 'HausPilot.exe')); if (!r.ok) throw Error('Programm fehlt'); const a = await fetch('/__neu', { method: 'POST', headers: { ...HBH, 'Content-Type': 'application/octet-stream' }, body: await r.arrayBuffer() }); if (!a.ok) throw Error((await a.text()).trim()); await new Promise(r => setTimeout(r, 4000)); } if (z.exe && !HINTERGRUND) { Upd.state = 'neu starten'; } }
+      else if (navigator.serviceWorker?.controller && window.caches && !Upd.state) { await neuHolen(H, z); if (merk(NEUKEY).v !== z.version) { Upd.state = 'neu laden'; Upd.v = z.version; } }
+    }
+  } catch (e) { if (!noFn(e) && !['PGRST205', '42P01'].includes(e?.code)) { Neu.err = e.message || 'Verbindung'; console.warn('Version', Neu.err); } }
+  Neu.laeuft = false; if (Upd.state && !HINTERGRUND) { drawUpdate(); neuWechseln(); }
+}
+// Von selbst nur, wenn es niemanden stört: gleich nach dem Einschalten oder nachts zwischen 2 und 5 Uhr
+const neuRuhig = () => { const h = new Date().getHours(), t = Date.now(); return !Outbox.jobs.length && !scWait().length && !editing() && !Pin.da && !Asst.busy && ((t - Neu.start < 90000 && Neu.beruehrt < Neu.start) || (h >= 2 && h < 5 && t - Math.max(Neu.beruehrt, Neu.start) > 10 * 60000)); };
+function neuWechseln() { if (!Upd.state || Upd.geht || HINTERGRUND || !Neu.auto || !neuRuhig()) return; if (Upd.v) merk(NEUKEY, { v: Upd.v }); Upd.geht = true; const b = document.querySelector('#upd .primary'); if (b) doUpdate(b).finally(() => { Upd.geht = false; }); else Upd.geht = false; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { Neu.weg = Date.now(); return; } if (Neu.weg && Date.now() - Neu.weg > 30 * 60000) { Neu.start = Date.now(); Neu.beruehrt = 0; neuSchauen(); } });
+if (!ABGLEICH) { ECHTTAKT(neuSchauen, 10 * 60000); setTimeout(neuSchauen, 5000); ECHTTAKT(neuWechseln, 60000); }
+async function neuAutoSetzen(an) { if (await act(c => c.from('hb_version').update({ auto: an }).eq('hotel_id', S.hotelId).select('hotel_id'), an ? 'Eingeschaltet' : 'Ausgeschaltet', 'version')) addAudit('Neue Versionen von selbst ' + (an ? 'eingeschaltet' : 'ausgeschaltet')); }
+function neuKarte() {
+  return `<section class="card gapb" id="neuv"><h2>Neue Versionen</h2>${lazyBox(fresh('version', 30000), 'version', z => z ? `<p>Dieses Gerät hat Version ${eigeneV()}${z.version > eigeneV() ? `, bereit steht Version ${z.version}` : '. Das ist die neueste'}.</p><label class="check"><input type="checkbox" ${z.auto ? 'checked' : ''} onchange="neuAutoSetzen(this.checked)"> PC und Tablets holen neue Versionen von selbst</label><p class="muted">Gewechselt wird gleich nach dem Einschalten oder nachts zwischen 2 und 5 Uhr, nie während jemand arbeitet. Startet eine neue Version am Tablet nicht, kommt die alte von selbst zurück.</p>` : `<div class="empty">${onPc() ? 'Die Version wird gleich für alle Geräte bereitgestellt.' : 'Öffne HausPilot einmal am PC, dann wird die Version für alle Geräte bereitgestellt.'}</div>`)}${Neu.err ? `<div class="notice amber">Der letzte Versuch hat nicht geklappt: ${esc(Neu.err)}</div>` : ''}</section>`;
+}
+
+// ---------- v31: kleine Programme als eigene Apps auf den Desktop
+const EIGENE = ['dienstplan', 'speisekarten', 'rechnungen', 'unterweisungen', 'werbung'];
+async function appsDesktop(b) { b.disabled = true; try { const r = await pc('/__verknuepfung', { ids: EIGENE.filter(hasApp) }); toast(`Auf dem Desktop: ${listDe(r.namen)}`); addAudit('Programme als Apps auf den Desktop gelegt'); } catch (e) { toast(e.message || 'Das hat nicht geklappt.'); } b.disabled = false; }
+const appsKarte = () => onPc() && canDelete() && EIGENE.some(hasApp) ? `<section class="card gap"><h2>Als eigene Apps</h2><p>Ein Symbol auf dem Desktop und ein eigenes Fenster für: ${listDe(EIGENE.filter(hasApp).map(id => allApps().find(a => a.id === id).name))}. Du kannst mehrere gleichzeitig offen haben, auch ohne HausPilot-Fenster.</p><button class="btn primary" onclick="appsDesktop(this)">Auf den Desktop legen</button></section>` : '';
+
 
 // ---------- Kegelbahn
 LOAD.kegel = async (c, H) => { const r = await c.rpc('hb_kegel_stand', { p_hotel: H }); if (noFn(r.error)) return { fehlt: true, termine: [], gaeste: [], sperren: [], clubs: [] }; return must(r); };
@@ -3105,7 +3626,7 @@ function kBlatt(menu) {
   let h = 5381; for (const x of JSON.stringify(d)) h = (h * 33 ^ x.codePointAt(0)) >>> 0; return { k: h.toString(36) + '-' + (ger.length + getr.length), ...d };
 }
 async function karteSync() {
-  if (!isCloud() || !Cloud.ready || !isAdmin() || KS.busy || (KS.at && !ksOn() && Date.now() - KS.at < 300000 && KS.H === S.hotelId && KS.tag === ymd())) return;
+  if (Hin_ruht() || !isCloud() || !Cloud.ready || !isAdmin() || KS.busy || (KS.at && !ksOn() && Date.now() - KS.at < 300000 && KS.H === S.hotelId && KS.tag === ymd())) return;
   KS.busy = true; const H = S.hotelId, vor = [KS.err, KS.da, KS.laeuft, !!KS.at].join();
   try {
     const c = sbClient(), menu = must(await c.from('menu_items').select(KCOLS).eq('hotel_id', H).limit(2000)); if (H !== S.hotelId) return; let neu = 0;
@@ -3201,7 +3722,7 @@ const startGericht = new URLSearchParams(location.search).get('gericht');
 // ---------- v23: PIN für Inhaber-Ansicht und Löschen, Rechte der Mitarbeiter
 // Geprüft wird auf dem Server (hb_pin_*). Löhne, Zahlen und Personalmappe gibt der Server ohne PIN gar nicht heraus.
 const Pin = { H: '', gesetzt: false, fehlt: false, frei: false, rechte: {}, minuten: 10, storno: false, del: 0, weiter: 0, da: null };
-const PINKEY = H => 'hb-pin-' + H, ADMINDATEN = ['lohn', 'leit', 'tablet', 'month', 'zettel', 'woche', 'report', 'closing'];
+const PINKEY = H => 'hb-pin-' + H, ADMINDATEN = ['lohn', 'leit', 'tablet', 'month', 'zettel', 'woche', 'report', 'closing', 'belege', 'sicher', 'einarb', 'kalender'];
 async function pinLaden(c, H) {
   const alt = Pin.H === H && Pin.frei; Object.assign(Pin, { H, gesetzt: false, fehlt: false, frei: false, rechte: {}, minuten: 10, storno: false, del: 0 }); let r; try { r = await c.rpc('hb_pin_stand', { p_hotel: H }); } catch (e) { r = { error: e }; }
   if (!r.error && r.data) { Object.assign(Pin, r.data, { frei: alt }); try { localStorage.setItem(PINKEY(H), JSON.stringify(r.data)); } catch {} return; }
@@ -3637,7 +4158,7 @@ function resetScenario() { S.tasks = S.tasks.filter(x => !x.id.startsWith('SIM-'
 // ---------- Einstellungen
 function settingsPage() {
   const kb = Math.round((localStorage.getItem(STORE_KEY) || '').length / 1024);
-  return head(tr('settingsTitle'), isCloud() ? '' : tr('accessNote')) + `<div class="grid">${hotelsKarte()}
+  return head(tr('settingsTitle'), isCloud() ? '' : tr('accessNote')) + `<div class="grid">${hotelsKarte()}${menueKarte()}
     ${isCloud() ? `<section class="card s6"><h2>${tr('rooms')}</h2><p>${S.rooms.length} Zimmer aus GuestFlow: ${esc(S.rooms.map(r => r.no).join(', '))}</p><p class="muted">Neue Zimmer kannst du als Liste einlesen. Ändern geht in GuestFlow unter „Zimmer &amp; Preise“.</p>${canDelete() ? `<button class="btn" onclick="Imp.kind='zimmer';Imp.rows=Imp.res=null;go('import')">Zimmer einlesen</button>` : ''}</section>` : `<section class="card s6"><h2>${tr('rooms')}</h2><form onsubmit="saveRooms(event)"><div class="field"><label>${tr('roomList')}</label><textarea name="rooms" rows="3">${esc(S.rooms.map(r => r.no).join(', '))}</textarea></div><button class="btn primary">${tr('saveRooms')}</button></form>
       <p class="muted">Vorhandene Zimmer behalten ihren Status. Neue Zimmer starten als „${tr('st_clean')}“.</p></section>`}
     <section class="card s6"><h2>${tr('settingsTitle')}</h2>

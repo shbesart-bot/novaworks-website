@@ -1,18 +1,39 @@
 // App-Shell offline verfügbar machen. Datenbank-/Login-Anfragen (supabase.co) werden NIE zwischengespeichert.
-const CACHE = "hotel-office-v30";
+const BASIS = 35, CACHE = "hotel-office-v" + BASIS;
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./supabase.min.js", "./qrcode.js", "./schulung.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); });
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && !(k.startsWith("hb-neu-") && +k.slice(7) > BASIS)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+
+// v35: Eine neuere, geprüfte Fassung liegt in „hb-neu-<Version>“ (siehe neuHolen in app.js). Sie wird statt der Website-Fassung ausgeliefert.
+// Meldet sie sich dreimal hintereinander nicht als gestartet, wird sie gesperrt und die vorige kommt zurück.
+const u = n => new URL(n, self.registration.scope).href;
+let wahl = null; // gilt bis zum nächsten Laden der Seite, damit nie Dateien aus zwei Fassungen gemischt werden
+async function waehlen(zaehlen) {
+  const l = (await caches.keys()).filter(k => k.startsWith("hb-neu-") && +k.slice(7) > BASIS).sort((a, b) => b.slice(7) - a.slice(7));
+  for (const k of l) {
+    const c = await caches.open(k); if (!await c.match(u("__fertig")) || await c.match(u("__gesperrt"))) continue;
+    if (zaehlen) { const n = +(await (await c.match(u("__versuche")))?.text() || 0); if (n >= 3) { await c.put(u("__gesperrt"), new Response("1")); continue; } await c.put(u("__versuche"), new Response(String(n + 1))); }
+    return k;
+  }
+  return "";
+}
+self.addEventListener("message", e => { if (e.data?.laeuft) e.waitUntil((async () => { if (!wahl) return; await (await caches.open(wahl)).put(u("__versuche"), new Response("0")); for (const k of await caches.keys()) if (k.startsWith("hb-neu-") && +k.slice(7) < +wahl.slice(7)) await caches.delete(k); })()); });
+const ausNetz = (req, c = CACHE) => fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(c).then(x => x.put(req, copy)); } return r; });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
   const own = url.origin === self.location.origin;
   if (!own || url.pathname.startsWith('/__') || url.search.startsWith('?v=')) return; // z. B. Supabase: immer direkt ans Netz
-  // Netz zuerst (immer aktuelle App), ohne Verbindung aus dem Zwischenspeicher
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })
-    .catch(() => caches.match(e.request).then(hit => hit || caches.match("./index.html"))));
+  const pfad = url.origin + url.pathname, start = pfad === u("./") || pfad === u("index.html"), teil = start ? u("index.html") : pfad, dabei = ASSETS.some(a => u(a) === pfad);
+  e.respondWith((async () => {
+    if (dabei) {
+      if (e.request.mode === "navigate" && start) wahl = await waehlen(true); else if (wahl === null) wahl = await waehlen(false);
+      if (wahl) { const hit = await (await caches.open(wahl)).match(teil); if (hit) return hit; }
+    }
+    // Netz zuerst (immer aktuelle App), ohne Verbindung aus dem Zwischenspeicher
+    try { return await ausNetz(e.request); } catch { return await caches.match(e.request, { cacheName: CACHE, ignoreSearch: start }) || await caches.match(u("index.html"), { cacheName: CACHE }) || Response.error(); }
+  })());
 });
-
 // Nachrichten vom Team-Push (gleicher Dienst wie die GuestFlow-Team-App)
 const PAGES = { "/orders": "orders", "/concierge": "wishes", "/maintenance": "service", "/staff-tasks": "tasks" };
 self.addEventListener("push", e => {
