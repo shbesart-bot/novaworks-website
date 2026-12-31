@@ -213,3 +213,5 @@ details.mehrk{margin-top:14px}details.mehrk>summary{cursor:pointer;font-weight:7
 @media(max-width:1180px),(pointer:coarse){.btn{min-height:48px;font-size:14px}.sidebar .linkbtn{font-size:14px}.sheetnote .linkbtn{color:var(--green)}.sheetnote{color:var(--muted)}.sheetnote .online{color:var(--b4)}}
 @media(max-width:800px){.pagehead h1{font-size:28px}.kpi b{font-size:26px}}
 @media print{:root{--bg:#fff;--card:#fff;--ink:#000}.pagehead h1{font-size:22px}}
+/* ---------- v56: Sprachen ---------- */
+@media(min-width:801px){.finder{min-width:200px}.topcontrols select{max-width:150px}}html[dir=rtl] .fab,html[dir=rtl] .asst{right:auto;left:20px}@media(max-width:800px){html[dir=rtl] .asst{left:0}}
