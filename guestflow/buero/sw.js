@@ -1,5 +1,5 @@
 // App-Shell offline verfügbar machen. Datenbank-/Login-Anfragen (supabase.co) werden NIE zwischengespeichert.
-const BASIS = 60, CACHE = "hotel-office-v" + BASIS;
+const BASIS = 63, CACHE = "hotel-office-v" + BASIS;
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./supabase.min.js", "./qrcode.js", "./schulung.js", "./standards.js", "./azubi.js", "./tag1.js", "./sprachen.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && !(k.startsWith("hb-neu-") && +k.slice(7) > BASIS)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
@@ -23,9 +23,10 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
   const own = url.origin === self.location.origin;
-  if (!own || url.pathname.startsWith('/__') || url.search.startsWith('?v=')) return; // z. B. Supabase: immer direkt ans Netz
-  const pfad = url.origin + url.pathname, start = pfad === u("./") || pfad === u("index.html"), teil = start ? u("index.html") : pfad, dabei = ASSETS.some(a => u(a) === pfad);
+  if (!own || url.pathname.startsWith('/__') || url.search.startsWith('?v=') && !/\/w-[a-z]+\.html$/.test(url.pathname)) return; // z. B. Supabase: immer direkt ans Netz
+  const pfad = url.origin + url.pathname, start = pfad === u("./") || pfad === u("index.html"), teil = start ? u("index.html") : pfad, dabei = ASSETS.some(a => u(a) === pfad), werk = /\/w-[a-z]+\.html$/.test(url.pathname);
   e.respondWith((async () => {
+    if (werk) { if (wahl === null) wahl = await waehlen(false); const c = await caches.open(wahl || CACHE), h = await c.match(pfad); if (h) return h; try { const r = await fetch(e.request); if (r.ok) c.put(pfad, r.clone()); return r; } catch { return Response.error(); } }
     if (dabei) {
       if (e.request.mode === "navigate" && start) wahl = await waehlen(true); else if (wahl === null) wahl = await waehlen(false);
       if (wahl) { const hit = await (await caches.open(wahl)).match(teil); if (hit) return hit; }
